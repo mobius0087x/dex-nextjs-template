@@ -29,7 +29,9 @@ export function useCarouselAutoScroll(mainApi?: EmblaCarouselType): UseCarouselA
     const autoScroll = mainApi?.plugins()?.autoScroll as any;
     if (!autoScroll) return;
 
-    const playOrStop = autoScroll.isPlaying() ? autoScroll.stop : autoScroll.play;
+    const playOrStop = (
+      (autoScroll as any).isPlaying() ? autoScroll.stop : autoScroll.play
+    ) as () => void;
     playOrStop();
   }, [mainApi]);
 
@@ -39,7 +41,7 @@ export function useCarouselAutoScroll(mainApi?: EmblaCarouselType): UseCarouselA
     const autoScroll = mainApi.plugins()?.autoScroll as any;
     if (!autoScroll) return;
 
-    setIsPlaying(autoScroll.isPlaying());
+    setIsPlaying((autoScroll as any).isPlaying());
     mainApi
       .on('autoScroll:play' as any, () => setIsPlaying(true))
       .on('autoScroll:stop' as any, () => setIsPlaying(false))

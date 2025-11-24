@@ -14,10 +14,9 @@ export function useCarouselAutoPlay(mainApi?: EmblaCarouselType): UseCarouselAut
       const autoplay = mainApi?.plugins()?.autoplay as any;
       if (!autoplay) return;
 
-      // Type assertion for autoplay options that may not be in type definition
-      const autoplayOptions = autoplay.options as { stopOnInteraction?: boolean };
-      const resetOrStop =
-        autoplayOptions.stopOnInteraction === false ? autoplay.reset : autoplay.stop;
+      const resetOrStop = (
+        (autoplay.options as any).stopOnInteraction === false ? autoplay.reset : autoplay.stop
+      ) as () => void;
 
       resetOrStop();
       callback();
@@ -29,7 +28,9 @@ export function useCarouselAutoPlay(mainApi?: EmblaCarouselType): UseCarouselAut
     const autoplay = mainApi?.plugins()?.autoplay as any;
     if (!autoplay) return;
 
-    const playOrStop = autoplay.isPlaying() ? autoplay.stop : autoplay.play;
+    const playOrStop = (
+      (autoplay as any).isPlaying() ? autoplay.stop : autoplay.play
+    ) as () => void;
     playOrStop();
   }, [mainApi]);
 
@@ -39,7 +40,7 @@ export function useCarouselAutoPlay(mainApi?: EmblaCarouselType): UseCarouselAut
     const autoplay = mainApi.plugins()?.autoplay as any;
     if (!autoplay) return;
 
-    setIsPlaying(autoplay.isPlaying());
+    setIsPlaying((autoplay as any).isPlaying());
     mainApi
       .on('autoplay:play' as any, () => setIsPlaying(true))
       .on('autoplay:stop' as any, () => setIsPlaying(false))
