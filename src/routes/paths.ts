@@ -9,6 +9,10 @@ const ROOTS = {
 
 export const paths = {
   faqs: '/faqs',
+  about: '/about',
+  contact: '/contact',
+  components: '/components',
+  zoneStore: '/zone-store',
   minimalStore: 'https://mui.com/store/items/minimal-dashboard/',
   // AUTH
   auth: {
@@ -20,10 +24,10 @@ export const paths = {
       resetPassword: `${ROOTS.AUTH}/amplify/reset-password`,
     },
     // NOTE: JWT auth is disabled, project uses wallet connection
-    // jwt: {
-    //   signIn: `${ROOTS.AUTH}/jwt/sign-in`,
-    //   signUp: `${ROOTS.AUTH}/jwt/sign-up`,
-    // },
+    jwt: {
+      signIn: `${ROOTS.AUTH}/jwt/sign-in`,
+      signUp: `${ROOTS.AUTH}/jwt/sign-up`,
+    },
     firebase: {
       signIn: `${ROOTS.AUTH}/firebase/sign-in`,
       verify: `${ROOTS.AUTH}/firebase/verify`,

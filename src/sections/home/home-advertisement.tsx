@@ -1,4 +1,5 @@
 import type { StackProps } from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 
 import { m } from 'framer-motion';
 
@@ -18,7 +19,6 @@ import { SvgColor } from 'src/components/svg-color';
 import { varFade, MotionViewport } from 'src/components/animate';
 
 import { FloatLine, FloatPlusIcon } from './components/svg-elements';
-import Typography from '@mui/material/Typography';
 
 // ----------------------------------------------------------------------
 
@@ -50,7 +50,8 @@ export function HomeAdvertisement({ sx, ...other }: StackProps) {
           display="flex"
         >
           <Typography sx={{ color: 'text.secondary' }}>
-            Join hundreds of projects launching their own trading platforms. Zero upfront costs, full ownership, launch in hours.
+            Join hundreds of projects launching their own trading platforms. Zero upfront costs,
+            full ownership, launch in hours.
           </Typography>
         </Box>
       </Stack>

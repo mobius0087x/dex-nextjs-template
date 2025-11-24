@@ -137,10 +137,10 @@ function ScrollContent() {
   const theme = useTheme();
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const containerRect = useClientRect(containerRef);
+  const containerRect = useClientRect();
 
   const scrollRef = useRef<HTMLDivElement>(null);
-  const scrollRect = useClientRect(scrollRef);
+  const scrollRect = useClientRect();
 
   const [startScroll, setStartScroll] = useState(false);
 
@@ -148,7 +148,7 @@ function ScrollContent() {
 
   const physics = { damping: 16, mass: 0.16, stiffness: 50 };
 
-  const scrollRange = -scrollRect.scrollWidth + containerRect.width;
+  const scrollRange = -(scrollRect as any).scrollWidth + (containerRect as any).width;
 
   const x1 = useSpring(useTransform(scrollYProgress, [0, 1], [0, scrollRange]), physics);
   const x2 = useSpring(useTransform(scrollYProgress, [0, 1], [scrollRange, 0]), physics);
@@ -174,7 +174,10 @@ function ScrollContent() {
   });
 
   return (
-    <StyledRoot ref={containerRef} sx={{ height: scrollRect.scrollWidth, minHeight: '100vh' }}>
+    <StyledRoot
+      ref={containerRef}
+      sx={{ height: (scrollRect as any).scrollWidth, minHeight: '100vh' }}
+    >
       <StyledContainer style={{ background }} data-scrolling={startScroll}>
         <StyledContent ref={scrollRef} layout>
           <StyledItem
