@@ -37,12 +37,12 @@ export function HomeGrowth({ sx, ...other }: StackProps) {
           caption="GROWTH ENGINE"
           title="Built-in Viral"
           txtGradient="Growth Mechanics"
-          sx={{ textAlign: { xs: 'center', md: 'left' } }}
+          sx={{ textAlign: { xs: 'center', md: 'center' } }}
         />
         <Box
           component={m.div}
           variants={varFade({ distance: 24 }).inUp}
-          sx={{ color: 'text.secondary' }}
+          sx={{ color: 'text.secondary',justifyContent: 'center' }}
           display="flex"
         >
           <Typography sx={{ color: 'text.secondary' }}>
@@ -50,31 +50,26 @@ export function HomeGrowth({ sx, ...other }: StackProps) {
           </Typography>
         </Box>
       </Stack>
-      <Stack
-        spacing={6}
-        sx={{
-          maxWidth: { sm: 560, md: 400 },
-          mx: { xs: 'auto', md: 'unset' },
-        }}
-      >
+      <Grid container spacing={{ xs: 4, md: 6 }}>
         {ITEMS.map((item) => (
-          <Box
-            component={m.div}
-            key={item.title}
-            variants={varFade({ distance: 24 }).inUp}
-            gap={3}
-            display="flex"
-          >
-            <SvgColor src={item.icon} sx={{ width: 40, height: 40 }} />
-            <Stack spacing={1}>
-              <Typography variant="h5" component="h6">
-                {item.title}
-              </Typography>
-              <Typography sx={{ color: 'text.secondary' }}>{item.description}</Typography>
-            </Stack>
-          </Box>
+          <Grid xs={12} md={6} key={item.title}>
+            <Box
+              component={m.div}
+              variants={varFade({ distance: 24 }).inUp}
+              gap={3}
+              display="flex"
+            >
+              <SvgColor src={item.icon} sx={{ width: 40, height: 40 }} />
+              <Stack spacing={1}>
+                <Typography variant="h5" component="h6">
+                  {item.title}
+                </Typography>
+                <Typography sx={{ color: 'text.secondary' }}>{item.description}</Typography>
+              </Stack>
+            </Box>
+          </Grid>
         ))}
-      </Stack>
+      </Grid>
     </>
   );
 
@@ -126,15 +121,9 @@ export function HomeGrowth({ sx, ...other }: StackProps) {
         {renderLines}
 
         <Container sx={{ position: 'relative' }}>
-          <Grid container columnSpacing={{ xs: 0, md: 8 }} sx={{ position: 'relative', zIndex: 9 }}>
-            <Grid xs={12} md={6} lg={7}>
-              {renderDescription}
-            </Grid>
-
-            <Grid md={6} lg={5} sx={{ display: { xs: 'none', md: 'block' } }}>
-              {renderImg}
-            </Grid>
-          </Grid>
+          <Box sx={{ position: 'relative', zIndex: 9 }}>
+            {renderDescription}
+          </Box>
 
           <CircleSvg variants={varFade().in} sx={{ display: { xs: 'none', md: 'block' } }} />
         </Container>
@@ -147,14 +136,14 @@ export function HomeGrowth({ sx, ...other }: StackProps) {
 
 const ITEMS = [
   {
+    icon: `${CONFIG.site.basePath}/assets/icons/home/ic-signals.svg`,
+    title: 'Trading Signals',
+    description: 'Social trading features turn transactions into shareable content. Users become content creators.',
+  },
+  {
     icon: `${CONFIG.site.basePath}/assets/icons/home/ic-governance.svg`,
     title: 'Multi-Level Referral',
     description: 'Customised referral mechanism is supported for your needs. Building your own growth system & get more volume & users.',
-  },
-  {
-    icon: `${CONFIG.site.basePath}/assets/icons/home/ic-token.svg`,
-    title: 'Red Packet Campaigns',
-    description: 'Task-based, invite-only, or random red packets. Viral mechanics that drive registration and engagement.',
   },
   {
     icon: `${CONFIG.site.basePath}/assets/icons/home/ic-yield.svg`,
@@ -162,8 +151,8 @@ const ITEMS = [
     description: '0.1% of fees auto-buys platform tokens. Creates sustainable value and holder incentives.',
   },
   {
-    icon: `${CONFIG.site.basePath}/assets/icons/home/ic-signals.svg`,
-    title: 'Trading Signals',
-    description: 'Social trading features turn transactions into shareable content. Users become content creators.',
+    icon: `${CONFIG.site.basePath}/assets/icons/home/ic-token.svg`,
+    title: 'Red Packet Campaigns',
+    description: 'Task-based, invite-only, or random red packets. Viral mechanics that drive registration and engagement.',
   },
 ];

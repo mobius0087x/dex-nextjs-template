@@ -13,7 +13,6 @@ import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 
@@ -96,7 +95,8 @@ export function JwtSignUpView() {
           Already have an account?
         </Typography>
 
-        <Link component={RouterLink} href={paths.auth.jwt.signIn} variant="subtitle2">
+        {/* NOTE: JWT auth is disabled, using placeholder path */}
+        <Link component={RouterLink} href="/auth/jwt/sign-in" variant="subtitle2">
           Sign in
         </Link>
       </Stack>

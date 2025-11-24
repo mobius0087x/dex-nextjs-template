@@ -8,8 +8,6 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Unstable_Grid2';
 
-import { paths } from 'src/routes/paths';
-
 import { CONFIG } from 'src/config-global';
 import { varAlpha, stylesMode } from 'src/theme/styles';
 
@@ -90,7 +88,7 @@ export function HomeZoneUI({ sx, ...other }: StackProps) {
           variant="contained"
           target="_blank"
           rel="noopener"
-          href={paths.zoneStore}
+          href="#"
           endIcon={<Iconify icon="eva:arrow-ios-forward-fill" />}
           sx={{
             color: 'grey.800',

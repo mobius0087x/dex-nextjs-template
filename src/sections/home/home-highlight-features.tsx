@@ -3,7 +3,7 @@ import type { StackProps } from '@mui/material/Stack';
 import type { MotionValue, MotionProps } from 'framer-motion';
 import type { UseClientRectReturn } from 'src/hooks/use-client-rect';
 
-import { useRef, useState, useEffect, forwardRef } from 'react';
+import { useRef, useState, forwardRef } from 'react';
 import { m, useSpring, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 
 import Box from '@mui/material/Box';
@@ -17,7 +17,9 @@ import { useClientRect } from 'src/hooks/use-client-rect';
 
 import { CONFIG } from 'src/config-global';
 import { varAlpha, stylesMode } from 'src/theme/styles';
+import PRIMARY_COLOR from 'src/theme/with-settings/primary-color.json';
 
+import { Iconify } from 'src/components/iconify';
 import { varFade, MotionViewport } from 'src/components/animate';
 
 import { SectionTitle } from './components/section-title';
@@ -26,7 +28,7 @@ import { FloatLine, FloatPlusIcon } from './components/svg-elements';
 // ----------------------------------------------------------------------
 
 export function HomeHighlightFeatures({ sx, ...other }: StackProps) {
-  const [containerRootRef, containerRoot] = useClientRect();
+  const containerRoot = useClientRect();
 
   const renderLines = (
     <>
@@ -47,7 +49,7 @@ export function HomeHighlightFeatures({ sx, ...other }: StackProps) {
 
         <Container>
           <Stack
-            ref={containerRootRef}
+            ref={containerRoot.elementRef}
             spacing={5}
             alignItems={{ xs: 'center', md: 'flex-start' }}
             sx={{ textAlign: { xs: 'center', md: 'left' } }}
@@ -126,12 +128,10 @@ function ScrollContent({ containerRoot }: ScrollContentProps) {
   const theme = useTheme();
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [scrollRectRef, scrollRect] = useClientRect();
-  const [containerRectRef, containerRect] = useClientRect();
+  const containeRect = useClientRect(containerRef);
 
-  const [scrollWidth, setScrollWidth] = useState(0);
-  const [containerWidth, setContainerWidth] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const scrollRect = useClientRect(scrollRef);
 
   const { scrollYProgress } = useScroll({ target: containerRef });
 
@@ -139,30 +139,21 @@ function ScrollContent({ containerRoot }: ScrollContentProps) {
 
   const physics = { damping: 16, mass: 0.12, stiffness: 80 };
 
-  useEffect(() => {
-    if (scrollRef.current) {
-      setScrollWidth(scrollRef.current.scrollWidth);
-    }
-  }, [scrollRect.rect]);
-
-  useEffect(() => {
-    if (containerRef.current) {
-      setContainerWidth(containerRef.current.clientWidth);
-    }
-  }, [containerRect.rect]);
-
-  const scrollRange = -scrollWidth + containerWidth / 2;
+  const scrollRange = -scrollRect.scrollWidth + containeRect.width / 2;
 
   const x = useSpring(useTransform(scrollYProgress, [0, 1], [0, scrollRange]), physics);
 
   const background: MotionValue<string> = useTransform(
     scrollYProgress,
-    [0, 0.25, 0.5, 0.75, 1],
+    [0, 0.12, 0.28, 0.48, 0.58, 0.62, 0.72, 0.92],
     [
       `transparent`,
-      `linear-gradient(180deg, ${theme.palette.primary.lighter}, ${theme.palette.primary.main})`,
-      `linear-gradient(180deg, ${theme.palette.primary.main}, ${theme.palette.primary.dark})`,
-      `linear-gradient(180deg, ${theme.palette.primary.dark}, ${theme.palette.primary.darker})`,
+      `linear-gradient(180deg, ${theme.palette.primary.light}, ${theme.palette.primary.dark})`,
+      `linear-gradient(180deg, ${PRIMARY_COLOR.cyan.light}, ${PRIMARY_COLOR.cyan.dark})`,
+      `linear-gradient(180deg, ${PRIMARY_COLOR.purple.light}, ${PRIMARY_COLOR.purple.dark})`,
+      `linear-gradient(180deg, ${PRIMARY_COLOR.blue.light}, ${PRIMARY_COLOR.blue.dark})`,
+      `linear-gradient(180deg, ${PRIMARY_COLOR.orange.light}, ${PRIMARY_COLOR.orange.dark})`,
+      `linear-gradient(180deg, ${PRIMARY_COLOR.red.light}, ${PRIMARY_COLOR.red.dark})`,
       `linear-gradient(180deg, ${theme.palette.background.neutral}, ${theme.palette.background.neutral})`,
     ]
   );
@@ -176,27 +167,9 @@ function ScrollContent({ containerRoot }: ScrollContentProps) {
   });
 
   return (
-    <StyledRoot
-      ref={(node: HTMLDivElement | null) => {
-        if (containerRef.current !== node) {
-          (containerRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
-        }
-        containerRectRef(node);
-      }}
-      sx={{ height: scrollWidth || '100vh', minHeight: '100vh' }}
-    >
+    <StyledRoot ref={containerRef} sx={{ height: scrollRect.scrollWidth, minHeight: '100vh' }}>
       <StyledContainer style={{ background }} data-scrolling={startScroll}>
-        <StyledContent
-          ref={(node: HTMLDivElement | null) => {
-            if (scrollRef.current !== node) {
-              (scrollRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
-            }
-            scrollRectRef(node);
-          }}
-          style={{ x }}
-          layout
-          sx={{ ml: `${containerRoot.rect?.left ?? 0}px` }}
-        >
+        <StyledContent ref={scrollRef} style={{ x }} layout sx={{ ml: `${containerRoot.left}px` }}>
           {ITEMS.map((item) => (
             <Item key={item.title} item={item} />
           ))}
@@ -216,7 +189,6 @@ function Item({ item, sx, ...other }: ItemProps) {
   return (
     <Box sx={{ flexShrink: 0, ...sx }} {...other}>
       <Stack direction="row" spacing={2} sx={{ mb: 6 }}>
-        {/* <Iconify width={28} icon={item.icon} sx={{ mt: '10px' }} /> */}
         <Stack spacing={2}>
           <Typography variant="h3">{item.title}</Typography>
           <Typography sx={{ color: 'text.secondary' }}>{item.subtitle}</Typography>
@@ -264,27 +236,49 @@ function Item({ item, sx, ...other }: ItemProps) {
 
 const ITEMS = [
   {
-    title: '8+ DeFi Utilities in One Platform',
+    title: 'DeFi',
     subtitle: 'Everything you need to build a thriving DEX ecosystem. Liberfi with DEX, support DEX aggregation, prediction markets, and more.',
-    // icon: 'solar:cloudy-moon-bold-duotone',
-    imgUrl: [`${CONFIG.site.basePath}/assets/images/home/bg1.png`, `${CONFIG.site.basePath}/assets/images/home/bg1.png`, `${CONFIG.site.basePath}/assets/images/home/bg1.png`],
+    imgUrl: [`${CONFIG.site.basePath}/assets/images/home/bg1.webp`],
   },
-  // {
-  //   title: 'Color presets',
-  //   subtitle: 'Express your own style with just one click.',
-  //   icon: 'solar:pallete-2-bold-duotone',
-  //   imgUrl: [
-  //     `${CONFIG.site.basePath}/assets/images/home/highlight-presets-1.webp`,
-  //     `${CONFIG.site.basePath}/assets/images/home/highlight-presets-2.webp`,
-  //     `${CONFIG.site.basePath}/assets/images/home/highlight-presets-3.webp`,
-  //     `${CONFIG.site.basePath}/assets/images/home/highlight-presets-4.webp`,
-  //     `${CONFIG.site.basePath}/assets/images/home/highlight-presets-5.webp`,
-  //   ],
-  // },
-  // {
-  //   title: 'Right-to-left',
-  //   subtitle: 'Support languages such as Arabic, Persian, and Hebrew.',
-  //   icon: 'solar:align-right-bold-duotone',
-  //   imgUrl: [`${CONFIG.site.basePath}/assets/images/home/highlight-rtl.webp`],
-  // },
+  {
+    title: 'Dex',
+    subtitle: 'Everything you need to build a thriving DEX ecosystem. Liberfi with DEX, support DEX aggregation, prediction markets, and more..',
+    imgUrl: [
+      `${CONFIG.site.basePath}/assets/images/home/bg1.webp`,
+    ],
+  },
+  {
+    title: 'Dex',
+    subtitle: 'Everything you need to build a thriving DEX ecosystem. Liberfi with DEX, support DEX aggregation, prediction markets, and more..',
+    imgUrl: [
+      `${CONFIG.site.basePath}/assets/images/home/bg1.webp`,
+    ],
+  },
+  {
+    title: 'Dex',
+    subtitle: 'Everything you need to build a thriving DEX ecosystem. Liberfi with DEX, support DEX aggregation, prediction markets, and more..',
+    imgUrl: [
+      `${CONFIG.site.basePath}/assets/images/home/bg1.webp`,
+    ],
+  },
+  {
+    title: 'Dex',
+    subtitle: 'Everything you need to build a thriving DEX ecosystem. Liberfi with DEX, support DEX aggregation, prediction markets, and more..',
+    imgUrl: [
+      `${CONFIG.site.basePath}/assets/images/home/bg1.webp`,
+    ],
+  },
+  {
+    title: 'DeFi',
+    subtitle: 'Everything you need to build a thriving DEX ecosystem. Liberfi with DEX, support DEX aggregation, prediction markets, and more.',
+    imgUrl: [`${CONFIG.site.basePath}/assets/images/home/bg1.webp`],
+  },
+  {
+    title: 'Dex',
+    subtitle: 'Everything you need to build a thriving DEX ecosystem. Liberfi with DEX, support DEX aggregation, prediction markets, and more..',
+    imgUrl: [
+      `${CONFIG.site.basePath}/assets/images/home/bg1.webp`,
+    ],
+  },
 ];
+

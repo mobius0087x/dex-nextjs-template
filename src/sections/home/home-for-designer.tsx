@@ -162,7 +162,7 @@ export function HomeForDesigner({ sx, ...other }: StackProps) {
               variant="text"
               target="_blank"
               rel="noopener"
-              href={paths.components}
+              href="#"
               endIcon={<Iconify icon="eva:arrow-ios-forward-fill" />}
               sx={{ px: 2 }}
             >

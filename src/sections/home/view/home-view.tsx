@@ -7,18 +7,13 @@ import { ScrollProgress, useScrollProgress } from 'src/components/animate/scroll
 
 import { HomeHero } from '../home-hero';
 import { HomeFAQs } from '../home-faqs';
-import { HomeZoneUI } from '../home-zone-ui';
 import { HomeMinimal } from '../home-minimal';
-import { HomePricing } from '../home-pricing';
-import { HomeForDesigner } from '../home-for-designer';
-import { HomeTestimonials } from '../home-testimonials';
 import { HomeIntegrations } from '../home-integrations';
 import { HomeAdvertisement } from '../home-advertisement';
-import { HomeHugePackElements } from '../home-hugepack-elements';
-import { HomeHighlightFeatures } from '../home-highlight-features';
-import { HomeGrowth } from '../home-growth';
-import { HomeLberfi } from '../home-lberfi';
 import { HomeCases } from '../home-cases';
+import { HomeGrowth } from '../home-growth';
+import { HomeHighlightFeatures } from '../home-highlight-features';
+import { HomeLberfi } from '../home-lberfi';
 import { HomeDeploy } from '../home-deploy';
 
 // ----------------------------------------------------------------------
@@ -44,7 +39,6 @@ export function HomeView() {
         <HomeHighlightFeatures />
 
         <HomeGrowth />
-        {/* <HomeHugePackElements /> */}
 
         {/* <HomeForDesigner /> */}
 

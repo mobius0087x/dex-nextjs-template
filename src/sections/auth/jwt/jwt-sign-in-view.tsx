@@ -13,7 +13,6 @@ import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
 
@@ -52,7 +51,7 @@ export function JwtSignInView() {
   const password = useBoolean();
 
   const defaultValues = {
-    email: 'demo@minimals.cc',
+    email: 'demo@liberfi.com',
     password: '@demo1',
   };
 
@@ -87,7 +86,8 @@ export function JwtSignInView() {
           {`Don't have an account?`}
         </Typography>
 
-        <Link component={RouterLink} href={paths.auth.jwt.signUp} variant="subtitle2">
+        {/* NOTE: JWT auth is disabled, using placeholder path */}
+        <Link component={RouterLink} href="/auth/jwt/sign-up" variant="subtitle2">
           Get started
         </Link>
       </Stack>

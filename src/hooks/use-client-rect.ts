@@ -1,48 +1,76 @@
-'use client';
+import { useRef, useMemo, useState, useEffect, useCallback, useLayoutEffect } from 'react';
 
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useEventListener } from './use-event-listener';
 
 // ----------------------------------------------------------------------
 
-export type UseClientRectReturn = {
-  rect: DOMRect | null;
-  update: () => void;
+type ScrollElValue = {
+  scrollWidth: number;
+  scrollHeight: number;
 };
 
-export function useClientRect<T extends HTMLElement = HTMLDivElement>(): [
-  (node: T | null) => void,
-  UseClientRectReturn
-] {
-  const [rect, setRect] = useState<DOMRect | null>(null);
+type DOMRectValue = {
+  top: number;
+  right: number;
+  bottom: number;
+  left: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
 
-  const ref = useRef<T | null>(null);
+export type UseClientRectReturn = DOMRectValue &
+  ScrollElValue & {
+    elementRef: React.RefObject<HTMLDivElement>;
+  };
 
-  const update = useCallback(() => {
-    if (ref.current) {
-      setRect(ref.current.getBoundingClientRect());
+export function useClientRect(inputRef?: React.RefObject<HTMLDivElement>): UseClientRectReturn {
+  const initialRef = useRef<HTMLDivElement>(null);
+
+  const elementRef = inputRef || initialRef;
+
+  const [rect, setRect] = useState<DOMRect | undefined>(undefined);
+
+  const [scroll, setScroll] = useState<ScrollElValue | undefined>(undefined);
+
+  const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+  const handleResize = useCallback(() => {
+    if (elementRef?.current) {
+      const clientRect = elementRef.current.getBoundingClientRect();
+
+      setRect(clientRect);
+
+      setScroll({
+        scrollWidth: elementRef.current?.scrollWidth,
+        scrollHeight: elementRef.current?.scrollHeight,
+      });
     }
+  }, [elementRef]);
+
+  useEventListener('resize', handleResize);
+
+  useIsomorphicLayoutEffect(() => {
+    handleResize();
   }, []);
 
-  const setRef = useCallback(
-    (node: T | null) => {
-      ref.current = node;
-      update();
-    },
-    [update]
-  );
+  const memoizedRectValue = useMemo(() => rect, [rect]);
+  const memoizedScrollValue = useMemo(() => scroll, [scroll]);
 
-  useEffect(() => {
-    const handleResize = () => {
-      update();
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, [update]);
-
-  return [setRef, { rect, update }];
+  return {
+    elementRef,
+    //
+    top: memoizedRectValue?.top ?? 0,
+    right: memoizedRectValue?.right ?? 0,
+    bottom: memoizedRectValue?.bottom ?? 0,
+    left: memoizedRectValue?.left ?? 0,
+    x: memoizedRectValue?.x ?? 0,
+    y: memoizedRectValue?.y ?? 0,
+    width: memoizedRectValue?.width ?? 0,
+    height: memoizedRectValue?.height ?? 0,
+    //
+    scrollWidth: memoizedScrollValue?.scrollWidth ?? 0,
+    scrollHeight: memoizedScrollValue?.scrollHeight ?? 0,
+  };
 }
-

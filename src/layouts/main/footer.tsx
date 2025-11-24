@@ -22,10 +22,10 @@ import { SocialIcon } from 'src/components/iconify';
 
 const LINKS = [
   {
-    headline: 'Minimal',
+    headline: 'Liberfi',
     children: [
-      { name: 'About us', href: paths.about },
-      { name: 'Contact us', href: paths.contact },
+      { name: 'About us', href: '#' },
+      { name: 'Contact us', href: '#' },
       { name: 'FAQs', href: paths.faqs },
     ],
   },
@@ -36,7 +36,7 @@ const LINKS = [
       { name: 'Privacy policy', href: '#' },
     ],
   },
-  { headline: 'Contact', children: [{ name: 'support@minimals.cc', href: '#' }] },
+  { headline: 'Contact', children: [{ name: 'support@liberfi.com', href: '#' }] },
 ];
 
 // ----------------------------------------------------------------------
@@ -80,7 +80,7 @@ export function Footer({ layoutQuery, sx }: FooterProps) {
                 [theme.breakpoints.up(layoutQuery)]: { mx: 'unset' },
               }}
             >
-              The starting point for your next project with Minimal UI Kit, built on the newest
+              Liberfi - Your trusted platform for financial services and solutions, built on the newest
               version of Material-UI ©, ready to be customized to your style.
             </Typography>
 
@@ -170,8 +170,6 @@ export function HomeFooter({ sx }: HomeFooterProps) {
         <Logo />
         <Box sx={{ mt: 1, typography: 'caption' }}>
           © All rights reserved.
-          <br /> made by
-          <Link href="https://minimals.cc/"> minimals.cc </Link>
         </Box>
       </Container>
     </Box>

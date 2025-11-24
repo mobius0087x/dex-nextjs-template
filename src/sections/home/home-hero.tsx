@@ -74,9 +74,9 @@ export function HomeHero({ sx, ...other }: StackProps) {
             ...textGradient(`to right, #FFFFFF 0%, #CAFC60 100%`),
           }}
         >
-          Build Your Robust DEX
+          Build Your Full-Stack DEX
         </Box>
-        Within 10
+        in 10
         <Box
           component="span"
           sx={{
@@ -84,7 +84,7 @@ export function HomeHero({ sx, ...other }: StackProps) {
             ml: { xs: 0.75, md: 1, xl: 1.5 },
           }}
         >
-          Mins
+          Minutes
         </Box>
       </Box>
     </MInview>
@@ -100,7 +100,7 @@ export function HomeHero({ sx, ...other }: StackProps) {
           [theme.breakpoints.up(lgKey)]: { fontSize: 20, lineHeight: '36px' },
         }}
       >
-        Massive Market & Clients start from easiest building process.
+        No Code · Complete Platform · Real-Time Data · Zero DevOps
       </Typography>
     </MInview>
   );

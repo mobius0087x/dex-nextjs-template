@@ -1,5 +1,3 @@
-import { paths } from 'src/routes/paths';
-
 import axios from 'src/utils/axios';
 
 import { STORAGE_KEY } from './constant';
@@ -59,7 +57,8 @@ export function tokenExpired(exp: number) {
     try {
       alert('Token expired!');
       sessionStorage.removeItem(STORAGE_KEY);
-      window.location.href = paths.auth.jwt.signIn;
+      // NOTE: JWT auth is disabled, redirect to home page
+      window.location.href = '/';
     } catch (error) {
       console.error('Error during token expiration:', error);
       throw error;

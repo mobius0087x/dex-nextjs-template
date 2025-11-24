@@ -8,17 +8,13 @@ import Button from '@mui/material/Button';
 import { useTheme } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 
-import { paths } from 'src/routes/paths';
-
 import { CONFIG } from 'src/config-global';
-import { varAlpha, textGradient } from 'src/theme/styles';
 
-import { Iconify } from 'src/components/iconify';
+import Typography from '@mui/material/Typography';
 import { SvgColor } from 'src/components/svg-color';
 import { varFade, MotionViewport } from 'src/components/animate';
 
 import { FloatLine, FloatPlusIcon } from './components/svg-elements';
-import Typography from '@mui/material/Typography';
 
 // ----------------------------------------------------------------------
 
@@ -34,8 +30,8 @@ export function HomeAdvertisement({ sx, ...other }: StackProps) {
   );
 
   const renderDescription = (
-    <Stack spacing={5} sx={{ zIndex: 9 }}>
-      <Stack spacing={1}>
+    <Stack spacing={5} sx={{ zIndex: 9, width: '100%', textAlign: { xs: 'center', md: 'center' } }}>
+      <Stack spacing={1} sx={{ justifyContent: 'center' }} alignItems="center" textAlign="center" >
         <Box
           component={m.h2}
           variants={varFade({ distance: 24 }).inDown}
@@ -58,7 +54,7 @@ export function HomeAdvertisement({ sx, ...other }: StackProps) {
         spacing={2}
         direction="row"
         flexWrap="wrap"
-        justifyContent={{ xs: 'center', md: 'flex-start' }}
+        justifyContent={{ xs: 'center', md: 'center' }}
       >
         <m.div variants={varFade({ distance: 24 }).inRight}>
           <Button
@@ -149,16 +145,13 @@ export function HomeAdvertisement({ sx, ...other }: StackProps) {
               overflow: 'hidden',
               bgcolor: 'grey.900',
               position: 'relative',
-              textAlign: { xs: 'center', md: 'left' },
+              textAlign: { xs: 'center', md: 'center' },
               border: `solid 1px ${theme.vars.palette.grey[800]}`,
             }}
           >
-            {/* {renderImg} */}
-
-            {renderDescription}
 
             {renderGridBg}
-
+            {renderDescription}
             {renderBlur}
           </Stack>
         </Container>

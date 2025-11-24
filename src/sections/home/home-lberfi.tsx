@@ -37,42 +37,37 @@ export function HomeLberfi({ sx, ...other }: StackProps) {
           caption=""
           title="With Liberfi"
           txtGradient="you will"
-          sx={{ textAlign: { xs: 'center', md: 'left' } }}
+          sx={{ textAlign: { xs: 'center', md: 'center' } }}
         />
         <Box
           component={m.div}
           variants={varFade({ distance: 24 }).inUp}
-          sx={{ color: 'text.secondary' }}
+          sx={{ color: 'text.secondary',justifyContent: 'center' }}
           display="flex"
         >
           <Typography sx={{ color: 'text.secondary' }}>Not just a DEX builder. A complete growth platform designed to help you scale.</Typography>
         </Box>
       </Stack>
-      <Stack
-        spacing={6}
-        sx={{
-          maxWidth: { sm: 560, md: 400 },
-          mx: { xs: 'auto', md: 'unset' },
-        }}
-      >
+      <Grid container spacing={{ xs: 4, md: 6 }}>
         {ITEMS.map((item) => (
-          <Box
-            component={m.div}
-            key={item.title}
-            variants={varFade({ distance: 24 }).inUp}
-            gap={3}
-            display="flex"
-          >
-            <SvgColor src={item.icon} sx={{ width: 40, height: 40 }} />
-            <Stack spacing={1}>
-              <Typography variant="h5" component="h6">
-                {item.title}
-              </Typography>
-              <Typography sx={{ color: 'text.secondary' }}>{item.description}</Typography>
-            </Stack>
-          </Box>
+          <Grid xs={12} md={4} key={item.title}>
+            <Box
+              component={m.div}
+              variants={varFade({ distance: 24 }).inUp}
+              gap={3}
+              display="flex"
+            >
+              <SvgColor src={item.icon} sx={{ width: 40, height: 40 }} />
+              <Stack spacing={1}>
+                <Typography variant="h5" component="h6">
+                  {item.title}
+                </Typography>
+                <Typography sx={{ color: 'text.secondary' }}>{item.description}</Typography>
+              </Stack>
+            </Box>
+          </Grid>
         ))}
-      </Stack>
+      </Grid>
     </>
   );
 
@@ -124,15 +119,9 @@ export function HomeLberfi({ sx, ...other }: StackProps) {
         {renderLines}
 
         <Container sx={{ position: 'relative' }}>
-          <Grid container columnSpacing={{ xs: 0, md: 8 }} sx={{ position: 'relative', zIndex: 9 }}>
-            <Grid xs={12} md={6} lg={7}>
-              {renderDescription}
-            </Grid>
-
-            <Grid md={6} lg={5} sx={{ display: { xs: 'none', md: 'block' } }}>
-              {renderImg}
-            </Grid>
-          </Grid>
+          <Box sx={{ position: 'relative', zIndex: 9 }}>
+            {renderDescription}
+          </Box>
 
           <CircleSvg variants={varFade().in} sx={{ display: { xs: 'none', md: 'block' } }} />
         </Container>
