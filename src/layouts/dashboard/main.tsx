@@ -5,7 +5,6 @@ import type { Breakpoint } from '@mui/material/styles';
 import type { ContainerProps } from '@mui/material/Container';
 
 import Box from '@mui/material/Box';
-import { useTheme } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 
 import { layoutClasses } from 'src/layouts/classes';
@@ -52,8 +51,6 @@ export function DashboardContent({
   maxWidth = 'lg',
   ...other
 }: DashboardContentProps) {
-  const theme = useTheme();
-
   const settings = useSettingsContext();
 
   const layoutQuery: Breakpoint = 'lg';
@@ -66,10 +63,20 @@ export function DashboardContent({
         display: 'flex',
         flex: '1 1 auto',
         flexDirection: 'column',
-        pt: 'var(--layout-dashboard-content-pt)',
-        pb: 'var(--layout-dashboard-content-pb)',
-        [theme.breakpoints.up(layoutQuery)]: {
-          px: 'var(--layout-dashboard-content-px)',
+        pt: {
+          xs: 2,
+          sm: 3,
+          md: 5,
+        },
+        pb: {
+          xs: 2,
+          sm: 3,
+          md: 6,
+        },
+        px: {
+          xs: 2,
+          sm: 3,
+          md: 4,
         },
         ...(disablePadding && {
           p: {

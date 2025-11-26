@@ -11,7 +11,6 @@ import Container from '@mui/material/Container';
 
 import { CONFIG } from 'src/config-global';
 
-import Typography from '@mui/material/Typography';
 import { SvgColor } from 'src/components/svg-color';
 import { varFade, MotionViewport } from 'src/components/animate';
 

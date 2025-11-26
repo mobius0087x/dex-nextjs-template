@@ -1,7 +1,8 @@
-import { CONFIG } from 'src/config-global';
-import { DashboardLayout } from 'src/layouts/dashboard';
+// import { CONFIG } from 'src/config-global';
+// import { DashboardLayout } from 'src/layouts/dashboard';
 
-import { AuthGuard } from 'src/auth/guard';
+// import { AuthGuard } from 'src/auth/guard';
+import { MainLayout } from 'src/layouts/main';
 
 // ----------------------------------------------------------------------
 
@@ -10,13 +11,15 @@ type Props = {
 };
 
 export default function Layout({ children }: Props) {
-  if (CONFIG.auth.skip) {
-    return <DashboardLayout>{children}</DashboardLayout>;
-  }
+  // if (CONFIG.auth.skip) {
+  //   return <DashboardLayout>{children}</DashboardLayout>;
+  // }
 
-  return (
-    <AuthGuard>
-      <DashboardLayout>{children}</DashboardLayout>
-    </AuthGuard>
-  );
+  // return (
+  //   <AuthGuard>
+  //     <DashboardLayout>{children}</DashboardLayout>
+  //   </AuthGuard>
+  // );
+  return <MainLayout>{children}</MainLayout>;
+
 }
