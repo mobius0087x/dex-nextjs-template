@@ -166,7 +166,7 @@ export function TypeSelection({ formData, onFormDataChange, onValidationChange }
         Type Selection
       </Box>
       <Typography sx={{ mt: 2, fontSize: { xs: '1rem', md: '1.2rem' } }}>
-        And, for your project {formData?.projectName || '#ProjectName'}, choose the creation
+        And, for your project <Box component="span" sx={{ color: 'primary.main' }}>{formData?.projectName || '#ProjectName'}</Box>, choose the creation
         process that you want to build. More components are on its way, stay tuned...
       </Typography>
       <Grid container spacing={4} sx={{ mt: 4 }}>
