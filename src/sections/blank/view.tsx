@@ -14,12 +14,7 @@ import { DashboardContent } from 'src/layouts/dashboard';
 
 import { StepContentItem } from 'src/components/step-content';
 
-import {
-  ProjectName,
-  StepCreateAd,
-  TypeSelection,
-  ComponentsSelection,
-} from './components';
+import { ProjectName, StepCreateAd, TypeSelection, ComponentsSelection } from './components';
 
 import type { FormData } from './types';
 
@@ -40,7 +35,7 @@ const steps = [
   },
 ];
 
-export function BlankView() {
+export function BlankView({ title }: { title: string }) {
   const [activeStep, setActiveStep] = useState(0);
   const [formData, setFormData] = useState<FormData>({
     projectName: '',
