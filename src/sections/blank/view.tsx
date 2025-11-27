@@ -18,6 +18,7 @@ import {
   ProjectName,
   StepCreateAd,
   TypeSelection,
+  ComponentsSelection,
 } from './components';
 
 import type { FormData } from './types';
@@ -34,8 +35,8 @@ const steps = [
     component: TypeSelection,
   },
   {
-    label: 'Create an ad',
-    component: StepCreateAd,
+    label: 'Components Selection',
+    component: ComponentsSelection,
   },
 ];
 

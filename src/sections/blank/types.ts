@@ -3,6 +3,7 @@
 export type FormData = {
   projectName: string;
   typeSelection?: string;
+  componentsSelection?: string;
   [key: string]: unknown;
 };
 

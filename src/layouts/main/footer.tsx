@@ -22,21 +22,38 @@ import { SocialIcon } from 'src/components/iconify';
 
 const LINKS = [
   {
-    headline: 'Liberfi',
+    headline: 'Product',
     children: [
-      { name: 'About us', href: '#' },
-      { name: 'Contact us', href: '#' },
-      { name: 'FAQs', href: paths.faqs },
+      { name: 'Platform', href: '#' },
+      { name: 'Features', href: '#' },
+      { name: 'Pricing', href: '#' },
+      { name: 'Use Cases', href: '#' },
     ],
   },
   {
-    headline: 'Legal',
+    headline: 'Resources',
     children: [
-      { name: 'Terms and condition', href: '#' },
-      { name: 'Privacy policy', href: '#' },
+      { name: 'Documentation', href: '#' },
+      { name: 'API Reference', href: '#' },
+      { name: 'FAQ', href: '#' },
+      { name: 'Blog', href: '#' },
     ],
   },
-  { headline: 'Contact', children: [{ name: 'support@liberfi.com', href: '#' }] },
+  {
+    headline: 'Company', children: [
+      { name: 'About', href: '#' },
+      { name: 'Careers', href: '#' },
+      { name: 'Contact', href: '#' },
+      { name: 'Partners', href: '#' },
+    ]
+  },
+  {
+    headline: 'Legal', children: [
+      { name: 'Privacy Policy', href: '#' },
+      { name: 'Terms of Service', href: '#' },
+      { name: 'Cookie Policy', href: '#' },
+    ]
+  },
 ];
 
 // ----------------------------------------------------------------------
@@ -80,8 +97,7 @@ export function Footer({ layoutQuery, sx }: FooterProps) {
                 [theme.breakpoints.up(layoutQuery)]: { mx: 'unset' },
               }}
             >
-              Liberfi - Your trusted platform for financial services and solutions, built on the newest
-              version of Material-UI ©, ready to be customized to your style.
+              Liberty + Finance. Build your own DeFi trading platform in days, not months.
             </Typography>
 
             <Stack
