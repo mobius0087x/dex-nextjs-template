@@ -17,7 +17,7 @@ import { SettingsDrawer, defaultSettings, SettingsProvider } from 'src/component
 
 // NOTE: JWT auth is disabled, project uses wallet connection
 // import { AuthProvider } from 'src/auth/context/jwt';
-import { MockAuthProvider } from 'src/auth/context/mock-auth-provider';
+import { AuthProvider } from 'src/auth/context/privy';
 
 // ----------------------------------------------------------------------
 
@@ -83,7 +83,7 @@ export default async function RootLayout({ children }: Props) {
 
         {/* NOTE: JWT AuthProvider is disabled, using simple mock Provider to avoid errors */}
         {/* Can be replaced with wallet connection Provider later */}
-        <MockAuthProvider>
+        <AuthProvider>
           <SettingsProvider
             settings={settings}
             caches={CONFIG.isStaticExport ? 'localStorage' : 'cookie'}
@@ -98,7 +98,7 @@ export default async function RootLayout({ children }: Props) {
               </PageLoading>
             </ThemeProvider>
           </SettingsProvider>
-        </MockAuthProvider>
+        </AuthProvider>
       </body>
     </html>
   );

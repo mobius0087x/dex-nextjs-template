@@ -11,4 +11,6 @@ export type AuthContextValue = {
   authenticated: boolean;
   unauthenticated: boolean;
   checkUserSession?: () => Promise<void>;
+  signIn?: () => Promise<void>;
+  signOut?: () => Promise<void>;
 };
