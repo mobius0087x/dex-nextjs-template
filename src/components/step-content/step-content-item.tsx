@@ -5,6 +5,9 @@ import type { ReactNode } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 
+import { paths } from 'src/routes/paths';
+import { useRouter } from 'src/routes/hooks/use-router';
+
 import { varAlpha } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
@@ -26,6 +29,16 @@ export function StepContentItem({
   onBack,
   canContinue = true,
 }: StepContentItemProps) {
+  const router = useRouter();
+
+  const handleNext = () => {
+    if (isLast) {
+      router.push(paths.dashboard.data);
+    } else {
+      onNext();
+    }
+  };
+
   return (
     <Box
       sx={{
@@ -42,7 +55,7 @@ export function StepContentItem({
       <Box sx={{ mt: 4, display: 'flex', justifyContent: 'flex-end' }}>
         <Button
           variant="contained"
-          onClick={onNext}
+          onClick={handleNext}
           disabled={!canContinue}
           sx={{ mt: 1, mr: 1 }}
           color="primary"
