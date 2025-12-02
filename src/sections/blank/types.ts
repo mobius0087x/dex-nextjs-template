@@ -9,6 +9,7 @@ export type FormData = {
   primaryLogo?: File | string | null;
   slogan?: string;
   networks?: string[];
+  repositoryName?: string;
   [key: string]: unknown;
 };
 
