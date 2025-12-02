@@ -146,7 +146,15 @@ const cardList = [
 
 
 export function ComponentsSelection({ formData, onFormDataChange, onValidationChange }: StepComponentProps) {
-  const selectedValue = formData?.componentsSelection;
+  const selectedValue = formData?.componentsSelection || '1';
+
+  React.useEffect(() => {
+    if (!formData?.componentsSelection) {
+      onFormDataChange?.({ componentsSelection: '1' });
+    }
+    onValidationChange?.(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleCardClick = (value: string) => {
     onFormDataChange?.({ componentsSelection: value });

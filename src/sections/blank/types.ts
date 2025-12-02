@@ -4,6 +4,11 @@ export type FormData = {
   projectName: string;
   typeSelection?: string;
   componentsSelection?: string;
+  branding?: string;
+  dexDisplayName?: string;
+  primaryLogo?: File | string | null;
+  slogan?: string;
+  networks?: string[];
   [key: string]: unknown;
 };
 

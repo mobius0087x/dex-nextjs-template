@@ -3,18 +3,18 @@
 import { useState, useCallback } from 'react';
 
 import Step from '@mui/material/Step';
-import StepContent from '@mui/material/StepContent';
-import StepLabel from '@mui/material/StepLabel';
-import Stepper from '@mui/material/Stepper';
 import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
+import Stepper from '@mui/material/Stepper';
+import StepLabel from '@mui/material/StepLabel';
 import Typography from '@mui/material/Typography';
+import StepContent from '@mui/material/StepContent';
 
 import { DashboardContent } from 'src/layouts/dashboard';
 
 import { StepContentItem } from 'src/components/step-content';
 
-import { ProjectName, StepCreateAd, TypeSelection, ComponentsSelection } from './components';
+import { Branding, ProjectName, TypeSelection, ComponentsSelection } from './components';
 
 import type { FormData } from './types';
 
@@ -33,14 +33,24 @@ const steps = [
     label: 'Components Selection',
     component: ComponentsSelection,
   },
+  {
+    label: 'Branding',
+    component: Branding,
+  },
 ];
 
 export function BlankView({ title }: { title: string }) {
   const [activeStep, setActiveStep] = useState(0);
   const [formData, setFormData] = useState<FormData>({
     projectName: '',
+    componentsSelection: '1',
+    branding: '1',
+    networks: ['ethereum'],
+    slogan: '',
+    dexDisplayName: '',
+    primaryLogo: null,
   });
-  const [stepValidation, setStepValidation] = useState<boolean[]>([false, false, true]);
+  const [stepValidation, setStepValidation] = useState<boolean[]>([false, false, true, true]);
 
   const handleNext = () => {
     setActiveStep((prevActiveStep) => prevActiveStep + 1);
@@ -52,8 +62,16 @@ export function BlankView({ title }: { title: string }) {
 
   const handleReset = () => {
     setActiveStep(0);
-    setFormData({ projectName: '' });
-    setStepValidation([false, false, true]);
+    setFormData({
+      projectName: '',
+      componentsSelection: '1',
+      branding: '1',
+      networks: ['ethereum'],
+      slogan: '',
+      dexDisplayName: '',
+      primaryLogo: null,
+    });
+    setStepValidation([false, false, true, true]);
   };
 
   const handleFormDataChange = useCallback((data: Partial<FormData>) => {
