@@ -56,5 +56,6 @@ export const paths = {
       five: `${ROOTS.DASHBOARD}/group/five`,
       six: `${ROOTS.DASHBOARD}/group/six`,
     },
+    success: `${ROOTS.DASHBOARD}/success`,
   },
 };

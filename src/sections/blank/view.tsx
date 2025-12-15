@@ -19,6 +19,8 @@ import { ProjectName, TypeSelection, ComponentsSelection } from './components';
 
 import type { FormData } from './types';
 import { DeployStep } from './components/deploy';
+import { FeeReferral } from './components/fee-referral';
+import { Payment } from './components/payment';
 
 // ----------------------------------------------------------------------
 
@@ -38,6 +40,14 @@ const steps = [
   {
     label: 'Branding',
     component: Branding,
+  },
+  {
+    label: 'Fee & Referral Setting',
+    component: FeeReferral,
+  },
+  {
+    label: 'Payment',
+    component: Payment,
   },
   {
     label: 'Deploy',
