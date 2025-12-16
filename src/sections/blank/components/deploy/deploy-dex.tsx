@@ -87,12 +87,6 @@ export function DeployDex() {
 
           </Stack>
           : <Stack spacing={3}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-              <Stack>
-                <Typography variant="h6">Deploy Your DEX</Typography>
-                <Typography variant="body1" color="text.secondary">Everything is ready! Click the button below to start the deployment process.</Typography>
-              </Stack>
-            </Box>
             <Box sx={{ width: '100%', borderRadius: '10px', bgcolor: 'grey.800', p: 4, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
               <Stack spacing={3} sx={{ mb: 7, mt: 8 }} alignItems="center">
                 <Iconify icon="bx:rocket" width={100} height={100} color={primary.main} />
