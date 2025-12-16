@@ -18,7 +18,7 @@ import type { StepComponentProps } from '../../types';
 // ----------------------------------------------------------------------
 
 export function ConnectGithub({ formData, onFormDataChange, onValidationChange }: StepComponentProps) {
-  const [isConnected, setIsConnected] = useState(true);
+  const [isConnected, setIsConnected] = useState(false);
   const repositoryName = formData?.repositoryName || '';
   
   const handleRepositoryNameChange = (value: string) => {

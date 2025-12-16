@@ -163,6 +163,7 @@ export function Payment() {
                     textTransform: 'uppercase',
                     letterSpacing: 0.4,
                     fontSize: { xs: 13, md: 14 },
+                    fontWeight: 700,
                   }}
                 >
                   Total Payment

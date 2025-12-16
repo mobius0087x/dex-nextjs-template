@@ -16,14 +16,26 @@ import { StepContentItem } from 'src/components/step-content';
 import { ConnectGithub } from './connect-github';
 
 import type { StepComponentProps } from '../../types';
+import { VercelConnection } from './vercel-connection';
+import { DeployDex } from './deploy-dex';
 
 // ----------------------------------------------------------------------
 
 const steps = [
   {
     label: 'GitHub Authorization',
-    description:'Connect your GitHub account and fork the template',
+    description: 'Connect your GitHub account and fork the template',
     component: ConnectGithub,
+  },
+  {
+    label: 'Vercel Connection',
+    description: 'Connect to Vercel for automated deployment',
+    component: VercelConnection,
+  },
+  {
+    label: 'Deploy DEX',
+    description: 'Launch your DEX to production',
+    component: DeployDex,
   },
 ];
 
