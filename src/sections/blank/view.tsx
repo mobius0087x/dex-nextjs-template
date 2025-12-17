@@ -26,7 +26,7 @@ import { Payment } from './components/payment';
 
 const steps = [
   {
-    label: 'Progect Name',
+    label: 'Project Name',
     component: ProjectName,
   },
   {
