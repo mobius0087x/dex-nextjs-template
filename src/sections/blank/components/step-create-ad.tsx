@@ -8,10 +8,8 @@ import type { StepComponentProps } from '../types';
 // ----------------------------------------------------------------------
 
 export function StepCreateAd({ formData, onFormDataChange, onValidationChange }: StepComponentProps) {
-  // 默认验证通过，如果需要可以添加验证逻辑
   // const isValid = true;
 
-  // 如果组件需要验证，可以在这里添加验证逻辑
   // useEffect(() => {
   //   onValidationChange?.(isValid);
   // }, [isValid, onValidationChange]);

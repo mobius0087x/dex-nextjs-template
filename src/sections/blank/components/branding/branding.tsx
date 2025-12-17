@@ -21,11 +21,11 @@ import { textGradient } from 'src/theme/styles';
 import { Upload } from 'src/components/upload';
 import { Iconify } from 'src/components/iconify';
 
-import { BooksIcon } from './icon/books';
-import { StarsIcon } from './icon/stars';
-import { NetworkSelection } from './branding/network-selection';
+import { BooksIcon } from '../icon/books';
+import { StarsIcon } from '../icon/stars';
+import { NetworkSelection } from './network-selection';
 
-import type { StepComponentProps } from '../types';
+import type { StepComponentProps } from '../../types';
 
 type TypeSelectionCardProps = {
   title: string;

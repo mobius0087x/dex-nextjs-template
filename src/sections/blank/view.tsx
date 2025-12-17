@@ -13,10 +13,14 @@ import StepContent from '@mui/material/StepContent';
 import { DashboardContent } from 'src/layouts/dashboard';
 
 import { StepContentItem } from 'src/components/step-content';
+import { Branding } from './components/branding';
 
-import { Branding, ProjectName, TypeSelection, ComponentsSelection } from './components';
+import { ProjectName, TypeSelection, ComponentsSelection } from './components';
 
 import type { FormData } from './types';
+import { DeployStep } from './components/deploy';
+import { FeeReferral } from './components/fee-referral';
+import { Payment } from './components/payment';
 
 // ----------------------------------------------------------------------
 
@@ -37,6 +41,18 @@ const steps = [
     label: 'Branding',
     component: Branding,
   },
+  {
+    label: 'Fee & Referral Setting',
+    component: FeeReferral,
+  },
+  {
+    label: 'Payment',
+    component: Payment,
+  },
+  {
+    label: 'Deploy',
+    component: DeployStep,
+  }
 ];
 
 export function BlankView({ title }: { title: string }) {
