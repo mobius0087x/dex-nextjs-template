@@ -14,31 +14,19 @@ import { varAlpha, stylesMode } from 'src/theme/styles';
 import { SvgColor } from 'src/components/svg-color';
 import { varFade, MotionViewport } from 'src/components/animate';
 
-import { SectionTitle } from './components/section-title';
-import { CircleSvg, FloatLine, FloatPlusIcon } from './components/svg-elements';
+import { SectionSubtitle, SectionTitle } from './components/section-title';
 
 // ----------------------------------------------------------------------
 
 export function HomeMinimal({ sx, ...other }: StackProps) {
-  const renderLines = (
-    <>
-      <FloatPlusIcon sx={{ top: 72, left: 72 }} />
-      <FloatPlusIcon sx={{ bottom: 72, left: 72 }} />
-      <FloatLine sx={{ top: 80, left: 0 }} />
-      <FloatLine sx={{ bottom: 80, left: 0 }} />
-      <FloatLine vertical sx={{ top: 0, left: 80 }} />
-    </>
-  );
+
 
   const renderDescription = (
     <>
       <Stack spacing={1} sx={{ mb: { xs: 4, md: 7 } }}>
-        <SectionTitle
-          caption="ZERO TO HERO"
-          title="Three keys: From"
-          txtGradient="Zero to Hero"
-          sx={{ textAlign: { xs: 'center', md: 'left' } }}
-        />
+        <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+          <SectionSubtitle title="Zero to Hero" />
+        </Box>
         <Box
           component={m.div}
           variants={varFade({ distance: 24 }).inUp}
@@ -73,39 +61,6 @@ export function HomeMinimal({ sx, ...other }: StackProps) {
     </>
   );
 
-  const renderImg = (
-    <Stack
-      component={m.div}
-      variants={varFade({ distance: 24 }).inRight}
-      alignItems="center"
-      justifyContent="center"
-      sx={{ height: 1, position: 'relative' }}
-    >
-      <Box
-        sx={{
-          left: 0,
-          width: 720,
-          borderRadius: 2,
-          position: 'absolute',
-          bgcolor: 'background.default',
-          boxShadow: (theme) =>
-            `-40px 40px 80px 0px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.16)}`,
-          [stylesMode.dark]: {
-            boxShadow: (theme) =>
-              `-40px 40px 80px 0px ${varAlpha(theme.vars.palette.common.blackChannel, 0.16)}`,
-          },
-        }}
-      >
-        {/* <Box
-          component="img"
-          alt="Home Chart"
-          src={`${CONFIG.site.basePath}/assets/images/home/home-chart.webp`}
-          sx={{ width: 720 }}
-        /> */}
-      </Box>
-    </Stack>
-  );
-
   return (
     <Stack
       component="section"
@@ -118,14 +73,13 @@ export function HomeMinimal({ sx, ...other }: StackProps) {
       {...other}
     >
       <MotionViewport>
-        {renderLines}
 
         <Container sx={{ position: 'relative' }}>
           <Box sx={{ position: 'relative', zIndex: 9 }}>
             {renderDescription}
           </Box>
 
-          <CircleSvg variants={varFade().in} sx={{ display: { xs: 'none', md: 'block' } }} />
+          {/* <CircleSvg variants={varFade().in} sx={{ display: { xs: 'none', md: 'block' } }} /> */}
         </Container>
       </MotionViewport>
     </Stack>

@@ -12,6 +12,7 @@ import Typography from '@mui/material/Typography';
 import { varAlpha, textGradient, hexToRgbChannel } from 'src/theme/styles';
 
 import { varFade } from 'src/components/animate';
+import StartIcon from 'src/assets/icons/start-icon';
 
 // ----------------------------------------------------------------------
 
@@ -99,3 +100,19 @@ export function SectionCaption({ title, variants, sx }: TextProps) {
     </Stack>
   );
 }
+
+export function SectionSubtitle({ title, variants, sx }: TextProps) {
+  return (
+    <Stack spacing={0.5} direction="row" alignItems="center" sx={{ borderRadius: 4, backgroundColor: 'rgba(202,253,92,0.08)', padding: '8px 12px' }}>
+      <StartIcon />
+      <Typography
+        component={m.p}
+        variant="body2"
+        variants={variants ?? varFade({ distance: 24 }).inUp}
+        sx={{ color: 'primary.main', ...sx }}
+      >
+        {title}
+      </Typography>
+    </Stack>
+  );
+} 
