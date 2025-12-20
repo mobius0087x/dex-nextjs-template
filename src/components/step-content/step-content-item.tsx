@@ -4,6 +4,9 @@ import type { ReactNode } from 'react';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import Stack from '@mui/material/Stack';
+import { useTheme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
 
 import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks/use-router';
@@ -30,6 +33,8 @@ export function StepContentItem({
   canContinue = true,
 }: StepContentItemProps) {
   const router = useRouter();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   const handleNext = () => {
     if (isLast) {
@@ -52,20 +57,41 @@ export function StepContentItem({
       }}
     >
       {children}
-      <Box sx={{ mt: 4, display: 'flex', justifyContent: 'flex-end' }}>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={{ xs: 2, sm: 1 }}
+        sx={{ 
+          mt: 4, 
+          justifyContent: 'flex-end',
+          width: '100%',
+        }}
+      >
         <Button
           variant="contained"
           onClick={handleNext}
           disabled={!canContinue}
-          sx={{ mt: 1, mr: 1 }}
+          sx={{ 
+            order: { xs: 1, sm: 2 },
+            width: { xs: '100%', sm: 'auto' },
+          }}
           color="primary"
+          fullWidth={isMobile}
         >
           {isLast ? 'Finish' : 'Continue'}
         </Button>
-        <Button disabled={isFirst} onClick={onBack} sx={{ mt: 1, mr: 1 }} variant="outlined">
+        <Button 
+          disabled={isFirst} 
+          onClick={onBack} 
+          sx={{ 
+            order: { xs: 2, sm: 1 },
+            width: { xs: '100%', sm: 'auto' },
+          }} 
+          variant="outlined"
+          fullWidth={isMobile}
+        >
           Back
         </Button>
-      </Box>
+      </Stack>
     </Box>
   );
 }

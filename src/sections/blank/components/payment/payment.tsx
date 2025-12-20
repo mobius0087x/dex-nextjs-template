@@ -135,9 +135,22 @@ export function Payment() {
             border: (theme) => `1px solid ${theme.palette.grey[800]}`,
           }}
         >
-          <CardContent sx={{ px: { xs: 3, md: 6 }, py: { xs: 3, md: 4 } }}>
-            <Stack spacing={3} sx={{ border: '1px solid', borderColor: 'grey.700', borderRadius: 2, p: 4 }}>
-              <Stack direction="row" justifyContent="space-between" alignItems="center">
+          <CardContent sx={{ px: { xs: 2, md: 6 }, py: { xs: 2, md: 4 } }}>
+            <Stack 
+              spacing={3} 
+              sx={{ 
+                border: '1px solid', 
+                borderColor: 'grey.700', 
+                borderRadius: 2, 
+                p: { xs: 2, md: 4 },
+              }}
+            >
+              <Stack 
+                direction={{ xs: 'column', sm: 'row' }}
+                justifyContent="space-between" 
+                alignItems={{ xs: 'flex-start', sm: 'center' }}
+                spacing={{ xs: 1, sm: 0 }}
+              >
                 <Typography
                   variant="body1"
                   color="text.primary"
@@ -155,7 +168,12 @@ export function Payment() {
               </Stack>
 
 
-              <Stack spacing={1} direction="row" justifyContent="space-between" alignItems="center">
+              <Stack 
+                spacing={1} 
+                direction={{ xs: 'column', sm: 'row' }}
+                justifyContent="space-between" 
+                alignItems={{ xs: 'flex-start', sm: 'center' }}
+              >
                 <Typography
                   variant="body2"
                   color="text.primary"
@@ -172,7 +190,7 @@ export function Payment() {
                   sx={{
                     color: 'primary.main',
                     fontWeight: 700,
-                    fontSize: { xs: '1.6rem', md: '1.8rem' },
+                    fontSize: { xs: '1.4rem', md: '1.8rem' },
                   }}
                 >
                   1000 USDV
