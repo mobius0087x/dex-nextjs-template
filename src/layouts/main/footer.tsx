@@ -10,7 +10,6 @@ import Grid from '@mui/material/Unstable_Grid2';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
-import { paths } from 'src/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { _socials } from 'src/_mock';
@@ -72,8 +71,8 @@ export function Footer({ layoutQuery, sx }: FooterProps) {
 
       <Container
         sx={{
-          pb: 5,
-          pt: 10,
+          pb: { xs: 3, md: 5 },
+          pt: { xs: 5, md: 10 },
           textAlign: 'center',
           [theme.breakpoints.up(layoutQuery)]: { textAlign: 'unset' },
         }}
@@ -83,7 +82,7 @@ export function Footer({ layoutQuery, sx }: FooterProps) {
         <Grid
           container
           sx={{
-            mt: 3,
+            mt: { xs: 2, md: 3 },
             justifyContent: 'center',
             [theme.breakpoints.up(layoutQuery)]: { justifyContent: 'space-between' },
           }}
@@ -94,6 +93,7 @@ export function Footer({ layoutQuery, sx }: FooterProps) {
               sx={{
                 mx: 'auto',
                 maxWidth: 280,
+                fontSize: { xs: '0.875rem', md: '0.875rem' },
                 [theme.breakpoints.up(layoutQuery)]: { mx: 'unset' },
               }}
             >
@@ -118,45 +118,68 @@ export function Footer({ layoutQuery, sx }: FooterProps) {
           </Grid>
 
           <Grid {...{ xs: 12, [layoutQuery]: 6 }}>
-            <Stack
-              spacing={5}
+            <Grid
+              container
+              spacing={{ xs: 3, [layoutQuery]: 5 }}
               sx={{
-                flexDirection: 'column',
-                [theme.breakpoints.up(layoutQuery)]: { flexDirection: 'row' },
+                justifyContent: { xs: 'center', [layoutQuery]: 'flex-start' },
               }}
             >
               {LINKS.map((list) => (
-                <Stack
+                <Grid
                   key={list.headline}
-                  spacing={2}
+                  xs={6}
                   sx={{
-                    width: 1,
-                    alignItems: 'center',
-                    [theme.breakpoints.up(layoutQuery)]: { alignItems: 'flex-start' },
+                    flexBasis: { xs: '50%', [layoutQuery]: 'auto' },
+                    maxWidth: { xs: '50%', [layoutQuery]: 'none' },
+                    flexGrow: { xs: 0, [layoutQuery]: 1 },
                   }}
                 >
-                  <Typography component="div" variant="overline">
-                    {list.headline}
-                  </Typography>
-
-                  {list.children.map((link) => (
-                    <Link
-                      key={link.name}
-                      component={RouterLink}
-                      href={link.href}
-                      color="inherit"
-                      variant="body2"
+                  <Stack
+                    spacing={2}
+                    sx={{
+                      width: 1,
+                      alignItems: { xs: 'center', [layoutQuery]: 'flex-start' },
+                    }}
+                  >
+                    <Typography 
+                      component="div" 
+                      variant="overline"
+                      sx={{
+                        fontSize: { xs: '0.7rem', sm: '0.75rem' },
+                      }}
                     >
-                      {link.name}
-                    </Link>
-                  ))}
-                </Stack>
+                      {list.headline}
+                    </Typography>
+
+                    {list.children.map((link) => (
+                      <Link
+                        key={link.name}
+                        component={RouterLink}
+                        href={link.href}
+                        color="inherit"
+                        variant="body2"
+                        sx={{
+                          fontSize: { xs: '0.875rem', sm: '0.875rem' },
+                        }}
+                      >
+                        {link.name}
+                      </Link>
+                    ))}
+                  </Stack>
+                </Grid>
               ))}
-            </Stack>
+            </Grid>
           </Grid>
         </Grid>
 
-        <Typography variant="body2" sx={{ mt: 10 }}>
+        <Typography 
+          variant="body2" 
+          sx={{ 
+            mt: { xs: 5, md: 10 },
+            fontSize: { xs: '0.875rem', md: '0.875rem' },
+          }}
+        >
           © All rights reserved.
         </Typography>
       </Container>

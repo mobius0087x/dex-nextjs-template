@@ -13,11 +13,11 @@ import { textGradient } from 'src/theme/styles';
 
 import { StepContentItem } from 'src/components/step-content';
 
+import { DeployDex } from './deploy-dex';
 import { ConnectGithub } from './connect-github';
+import { VercelConnection } from './vercel-connection';
 
 import type { StepComponentProps } from '../../types';
-import { VercelConnection } from './vercel-connection';
-import { DeployDex } from './deploy-dex';
 
 // ----------------------------------------------------------------------
 

@@ -68,6 +68,8 @@ function TypeSelectionCard({
               sx={{
                 color: selected ? 'primary.main' : 'text.primary',
                 transition: 'color 0.3s ease',
+                fontSize: { xs: '1.25rem', sm: '1.5rem', md: '2.125rem' },
+                textAlign: 'center',
               }}
             >
               {title}
@@ -78,25 +80,34 @@ function TypeSelectionCard({
               sx={{
                 color: selected ? 'primary.main' : 'text.secondary',
                 transition: 'color 0.3s ease',
+                fontSize: { xs: '0.875rem', sm: '1rem' },
+                textAlign: 'center',
               }}
             >
               {description}
             </Typography>
             {buttons && buttons.map((buttonRow, index) => (
-              <Stack key={index} direction="row" sx={{ width: '100%' }} spacing={1}>
+              <Stack 
+                key={index} 
+                direction={{ xs: 'column', sm: 'row' }} 
+                sx={{ width: '100%' }} 
+                spacing={1}
+              >
                 {buttonRow.map((buttonText, btnIndex) => (
                   <Button
                     key={btnIndex}
                     fullWidth
-                    size="large"
+                    size="medium"
                     variant="outlined"
                     disabled={!selected}
                     sx={{
                       borderColor: selected ? 'primary.main' : 'divider',
                       color: selected ? 'primary.main' : 'text.disabled',
-                      whiteSpace: 'nowrap',
+                      whiteSpace: { xs: 'normal', sm: 'nowrap' },
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
+                      fontSize: { xs: '0.75rem', sm: '0.875rem' },
+                      px: { xs: 1, sm: 2 },
                       '&.Mui-disabled': {
                         borderColor: selected ? 'primary.main' : 'divider',
                         color: selected ? 'primary.main' : 'text.disabled',
@@ -169,9 +180,9 @@ export function TypeSelection({ formData, onFormDataChange, onValidationChange }
         And, for your project <Box component="span" sx={{ color: 'primary.main' }}>{formData?.projectName || '#ProjectName'}</Box>, choose the creation
         process that you want to build. More components are on its way, stay tuned...
       </Typography>
-      <Grid container spacing={4} sx={{ mt: 4 }}>
+      <Grid container spacing={{ xs: 2, md: 4 }} sx={{ mt: { xs: 2, md: 4 } }}>
         {cardList.map((card, index) => (
-          <Grid key={index} item xs={12} md={4}>
+          <Grid key={index} item xs={12} sm={6} md={4}>
             <TypeSelectionCard
               title={card.title}
               description={card.description}
