@@ -52,8 +52,8 @@ export function StepContentItem({
         borderRadius: 2,
         px: { xs: 2, md: 10 },
         py: { xs: 2, md: 5 },
-        bgcolor: (theme) => varAlpha(theme.vars.palette.grey['500Channel'], 0.04),
-        border: (theme) => `dashed 1px ${theme.vars.palette.divider}`,
+        bgcolor: (t) => varAlpha(t.vars.palette.grey['500Channel'], 0.04),
+        border: (t) => `dashed 1px ${t.vars.palette.divider}`,
       }}
     >
       {children}
