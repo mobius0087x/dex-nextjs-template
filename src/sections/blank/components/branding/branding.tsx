@@ -87,14 +87,20 @@ function BrandingCard({
       )}
       <CardActionArea onClick={supported ? onClick : undefined} disabled={!supported}>
         <CardContent>
-          <Stack spacing={4} direction="row" sx={{ alignItems: 'center' }}>
+          <Stack 
+            spacing={{ xs: 2, sm: 4 }} 
+            direction={{ xs: 'column', sm: 'row' }} 
+            sx={{ alignItems: { xs: 'center', sm: 'center' } }}
+          >
             {selectedIcon}
-            <Stack direction="column" spacing={2}>
+            <Stack direction="column" spacing={2} sx={{ alignItems: { xs: 'center', sm: 'flex-start' } }}>
               <Typography
                 variant="h4"
                 sx={{
                   color: selected ? 'primary.main' : 'text.primary',
                   transition: 'color 0.3s ease',
+                  fontSize: { xs: '1.25rem', sm: '1.5rem', md: '2.125rem' },
+                  textAlign: { xs: 'center', sm: 'left' },
                 }}
               >
                 {title}
@@ -103,6 +109,8 @@ function BrandingCard({
                 variant="body1"
                 sx={{
                   color: 'text.secondary',
+                  fontSize: { xs: '0.875rem', sm: '1rem' },
+                  textAlign: { xs: 'center', sm: 'left' },
                 }}
               >
                 {description}
@@ -177,7 +185,7 @@ export function Branding({ formData, onFormDataChange, onValidationChange }: Ste
       <Typography sx={{ mt: 2, fontSize: { xs: '1rem', md: '1.2rem' } }}>
         Define how your project will appear across your generated DEX.
       </Typography>
-      <Grid container spacing={4} sx={{ mt: 4 }}>
+      <Grid container spacing={{ xs: 2, md: 4 }} sx={{ mt: { xs: 2, md: 4 } }}>
         {cardList.map((card, index) => (
           <Grid key={index} item xs={12} md={6}>
             <BrandingCard
@@ -223,38 +231,80 @@ export function Branding({ formData, onFormDataChange, onValidationChange }: Ste
         <Stack />
       </Stack>
 
-      <Box sx={{ mt: 4, display: 'flex', justifyContent: 'space-between', alignItems: 'stretch', gap: 6 }}>
+      <Stack 
+        direction={{ xs: 'column', md: 'row' }} 
+        spacing={{ xs: 3, md: 6 }}
+        sx={{ 
+          mt: 4, 
+          alignItems: { xs: 'stretch', md: 'stretch' },
+        }}
+      >
         <Stack spacing={1} sx={{ width: '100%', display: 'flex' }}>
-          <Typography variant="h5">
+          <Typography 
+            variant="h5"
+            sx={{ fontSize: { xs: '1.1rem', md: '1.5rem' } }}
+          >
             Primary Brand Colors
           </Typography>
-          <Box sx={{ display: 'flex', width: '100%', px: 3, py: 1.3, bgcolor: grey['800'], borderRadius: '10px', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Stack direction="row" spacing={1}>
+          <Box 
+            sx={{ 
+              display: 'flex', 
+              width: '100%', 
+              px: { xs: 2, md: 3 }, 
+              py: { xs: 1, md: 1.3 }, 
+              bgcolor: grey['800'], 
+              borderRadius: '10px', 
+              justifyContent: 'space-between', 
+              alignItems: 'center',
+              flexDirection: { xs: 'column', sm: 'row' },
+              gap: { xs: 1, sm: 0 },
+            }}
+          >
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
               <Box sx={{ width: '20px', height: '20px', borderRadius: '100%', backgroundColor: 'primary.main' }} />
-              <Typography variant="body1">
+              <Typography 
+                variant="body1"
+                sx={{ fontSize: { xs: '0.875rem', md: '1rem' } }}
+              >
                 Main brand color
               </Typography>
             </Stack>
             <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-              <Typography variant="body1" color="text.secondary">
+              <Typography 
+                variant="body1" 
+                color="text.secondary"
+                sx={{ 
+                  fontSize: { xs: '0.75rem', md: '1rem' },
+                  wordBreak: 'break-all',
+                }}
+              >
                 {primary.main}
               </Typography>
-              <IconButton onClick={() => copy(primary.main)}>
+              <IconButton 
+                onClick={() => copy(primary.main)}
+                size="small"
+              >
                 <Iconify icon="mdi:content-copy" />
               </IconButton>
             </Stack>
           </Box>
         </Stack>
         <Stack spacing={1} sx={{ width: '100%', display: 'flex' }}>
-          <Typography variant="h5">Slogan</Typography>
+          <Typography 
+            variant="h5"
+            sx={{ fontSize: { xs: '1.1rem', md: '1.5rem' } }}
+          >
+            Slogan
+          </Typography>
           <TextField
             fullWidth
             value={formData?.slogan || ''}
             placeholder="Enter slogan for your DEX"
             onChange={(e) => onFormDataChange?.({ slogan: e.target.value })}
+            size="small"
           />
         </Stack>
-      </Box>
+      </Stack>
 
       <NetworkSelection formData={formData} onFormDataChange={onFormDataChange} />
     </Box>

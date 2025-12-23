@@ -22,6 +22,7 @@ import { varFade, MotionContainer, AnimateCountUp } from 'src/components/animate
 
 import { HomeChip } from './components/home-chip';
 import { HeroBackground } from './components/hero-background';
+import { SectionSubtitle } from './components/section-title';
 
 // ----------------------------------------------------------------------
 
@@ -62,15 +63,17 @@ export function HomeHero({ sx, ...other }: StackProps) {
           ...theme.typography.h2,
           my: 0,
           mx: 'auto',
-          maxWidth: 780,
+          maxWidth: 880,
           fontFamily: theme.typography.fontSecondaryFamily,
           [theme.breakpoints.up(lgKey)]: { fontSize: 72, lineHeight: '90px' },
         }}
       >
+        <SectionSubtitle title="Liberfi - all in one DeFi Solution" />
         <Box
           component="span"
           sx={{
             width: 1,
+            mt: 3,
             ...textGradient(`to right, #FFFFFF 0%, #CAFC60 100%`),
           }}
         >
@@ -169,128 +172,30 @@ export function HomeHero({ sx, ...other }: StackProps) {
   );
   const renderIcons = (
     <MInview>
-      {/* <Paper
+      <Stack
         sx={{
-          p: 3,
-          borderRadius: 2,
-          marginTop: 6,
+          py: { xs: 2, md: 3 },
+          px: { xs: 2, md: 3 },
+          position: 'relative',
           border: '1px solid rgba(119, 145, 65, 0.5)',
-          background: 'transparent',
-          backdropFilter: 'blur(10px)',
-          display: 'flex',
-          justifyContent: 'center',
-          [theme.breakpoints.down('md')]: {
-            '& .MuiStack-root': {
-              flexDirection: 'column',
-              gap: 2,
-            },
-            '& .MuiDivider-root': {
-              display: 'none',
-            },
-          },
+          borderRadius: '16px',
+          backdropFilter: 'blur(35px)',
         }}
       >
-        <Stack direction="row" spacing={4} alignItems="center">
-          <Box textAlign="center">
-            <Typography variant="body2" color='darkgray'>
-              From idea to launch
-            </Typography>
-            <Typography
-              variant="h3"
-              sx={{
-                color: theme.palette.primary.main,
-                fontWeight: 600,
-              }}
-            >
-              10 Mins
-            </Typography>
-          </Box>
-
-          <Divider orientation="vertical" flexItem sx={{ borderColor: 'rgba(255,255,255,0.2)' }} />
-
-          <Box textAlign="center">
-            <Typography variant="body2" color='darkgray'>
-              Upfront cost
-            </Typography>
-            <Typography
-              variant="h3"
-              sx={{
-                color: theme.palette.primary.main,
-                fontWeight: 600,
-              }}
-            >
-              Free
-            </Typography>
-          </Box>
-
-          <Divider orientation="vertical" flexItem sx={{ borderColor: 'rgba(255,255,255,0.2)' }} />
-
-          <Box textAlign="center">
-            <Typography variant="body2" color='darkgray'>
-              Code ownership
-            </Typography>
-            <Typography
-              variant="h3"
-              sx={{
-                color: theme.palette.primary.main,
-                fontWeight: 600,
-              }}
-            >
-              100%
-            </Typography>
-          </Box>
-
-          <Divider orientation="vertical" flexItem sx={{ borderColor: 'rgba(255,255,255,0.2)' }} />
-
-          <Box textAlign="center">
-            <Typography variant="body2" color='darkgray'>
-              Revenue share
-            </Typography>
-            <Typography
-              variant="h3"
-              sx={{
-                color: theme.palette.primary.main,
-                fontWeight: 600,
-              }}
-            >
-              Lowest
-            </Typography>
-          </Box>
-        </Stack>
-      </Paper> */}
-      <Stack sx={{ py: { xs: 5, md: 8 }, position: 'relative' }}>
-
-        <Stack spacing={5} direction={{ xs: 'column', md: 'row' }} divider={verticalDivider}>
+        <Stack spacing={5} direction={{ xs: 'column', md: 'row' }} divider={verticalDivider} sx={{
+        }}>
           {[
             { label: 'From idea to launch', value: '10 Mins' },
             { label: 'Upfront cost', value: 'Free' },
             { label: 'Code ownership', value: '100%' },
             { label: 'Revenue share', value: 'Lowest' },
           ].map((item) => (
-            <Stack key={item.label} spacing={2} sx={{ textAlign: 'center', width: 1 }}>
-              <m.div variants={varFade({ distance: 24 }).inUp}>
-                <Typography
-                  color='primary'
-                  sx={{
-                    fontWeight: 'fontWeightBold',
-                    fontSize: { xs: 24, md: 36 },
-                    lineHeight: { xs: 32 / 24, md: 44 / 36 },
-                    fontFamily: theme.typography.fontSecondaryFamily,
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  {item.value}
-                </Typography>
-              </m.div>
-
+            <Stack key={item.label} spacing={1} sx={{ textAlign: 'left', width: 1 }}>
               <m.div variants={varFade({ distance: 24 }).inUp}>
                 <Box
                   component="span"
                   sx={{
-                    ...textGradient(
-                      `90deg, ${theme.vars.palette.text.primary}, ${varAlpha(theme.vars.palette.text.primaryChannel, 0.2)}`
-                    ),
-                    opacity: 0.4,
+                    color: 'text.secondary',
                     typography: 'body2',
                     fontSize: { xs: 12, md: 14 },
                     whiteSpace: 'nowrap',
@@ -298,6 +203,21 @@ export function HomeHero({ sx, ...other }: StackProps) {
                 >
                   {item.label}
                 </Box>
+              </m.div>
+
+              <m.div variants={varFade({ distance: 24 }).inUp}>
+                <Typography
+                  color='primary'
+                  sx={{
+                    fontWeight: '500',
+                    fontSize: { xs: 24, md: 40 },
+                    lineHeight: { xs: 32 / 24, md: 44 / 40 },
+                    fontFamily: theme.typography.fontSecondaryFamily,
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {item.value}
+                </Typography>
               </m.div>
             </Stack>
           ))}
@@ -364,7 +284,7 @@ export function HomeHero({ sx, ...other }: StackProps) {
           <m.div style={{ y: y5 }}>{renderIcons}</m.div>
         </Container>
 
-        <HeroBackground />
+        {/* <HeroBackground /> */}
       </Box>
     </Stack>
   );

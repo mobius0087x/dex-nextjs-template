@@ -38,7 +38,7 @@ function CustomTabPanel(props: TabPanelProps) {
       aria-labelledby={`simple-tab-${index}`}
       {...other}
     >
-      {value === index && <Box sx={{ p: 3 }}>{children}</Box>}
+      {value === index && <Box sx={{ p: { xs: 1, md: 3 } }}>{children}</Box>}
     </div>
   );
 }
@@ -76,32 +76,52 @@ function NetworkCard({ name, subtitle, icon, selected = false, onClick }: Networ
     >
       <CardActionArea>
         <CardContent>
-          <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+          <Stack 
+            direction="row" 
+            spacing={{ xs: 1.5, sm: 2 }} 
+            sx={{ alignItems: 'center' }}
+          >
             <Box
               sx={{
-                width: 48,
-                height: 48,
+                width: { xs: 40, sm: 48 },
+                height: { xs: 40, sm: 48 },
                 borderRadius: '50%',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 bgcolor: 'background.paper',
+                flexShrink: 0,
               }}
             >
               {icon}
             </Box>
-            <Stack spacing={0.5} sx={{ flex: 1 }}>
-              <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+            <Stack spacing={0.5} sx={{ flex: 1, minWidth: 0 }}>
+              <Typography 
+                variant="subtitle1" 
+                sx={{ 
+                  fontWeight: 600,
+                  fontSize: { xs: '0.875rem', sm: '1rem' },
+                }}
+              >
                 {name}
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography 
+                variant="body2" 
+                color="text.secondary"
+                sx={{ 
+                  fontSize: { xs: '0.75rem', sm: '0.875rem' },
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                }}
+              >
                 {subtitle}
               </Typography>
             </Stack>
             <Box
               sx={{
-                width: 24,
-                height: 24,
+                width: { xs: 20, sm: 24 },
+                height: { xs: 20, sm: 24 },
                 borderRadius: '50%',
                 display: 'flex',
                 alignItems: 'center',
@@ -110,12 +130,13 @@ function NetworkCard({ name, subtitle, icon, selected = false, onClick }: Networ
                   ? `2px solid ${theme.palette.primary.main}`
                   : `2px solid ${grey['600']}`,
                 bgcolor: selected ? theme.palette.primary.main : 'transparent',
+                flexShrink: 0,
               }}
             >
               {selected && (
                 <Iconify
                   icon="material-symbols:check"
-                  sx={{ width: 16, height: 16, color: 'common.black' }}
+                  sx={{ width: { xs: 12, sm: 16 }, height: { xs: 12, sm: 16 }, color: 'common.black' }}
                 />
               )}
             </Box>
@@ -202,23 +223,46 @@ export function NetworkSelection({ formData, onFormDataChange }: StepComponentPr
 
   return (
     <Stack spacing={1.5} sx={{ mt: 4 }}>
-      <Typography variant="h5">
-        Netword
+      <Typography 
+        variant="h5"
+        sx={{ fontSize: { xs: '1.1rem', md: '1.5rem' } }}
+      >
+        Network
       </Typography>
 
-      <Box sx={{ width: '100%', p: 5, borderRadius: '10px', border: `1px solid ${grey['700']}` }}>
+      <Box 
+        sx={{ 
+          width: '100%', 
+          p: { xs: 2, md: 5 }, 
+          borderRadius: '10px', 
+          border: `1px solid ${grey['700']}` 
+        }}
+      >
         <Box sx={{ width: '100%' }}>
-          <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-            <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
+          <Box sx={{ borderBottom: 1, borderColor: 'divider', overflowX: 'auto' }}>
+            <Tabs 
+              value={value} 
+              onChange={handleChange} 
+              aria-label="basic tabs example"
+              variant="scrollable"
+              scrollButtons="auto"
+              sx={{
+                '& .MuiTab-root': {
+                  fontSize: { xs: '0.75rem', sm: '0.875rem' },
+                  minWidth: { xs: 80, sm: 120 },
+                  px: { xs: 1, sm: 2 },
+                },
+              }}
+            >
               <Tab label="All Networks" {...a11yProps(0)} />
               <Tab label="Mainnet" {...a11yProps(1)} />
               <Tab label="Testnet" {...a11yProps(2)} />
             </Tabs>
           </Box>
           <CustomTabPanel value={value} index={0}>
-            <Grid container spacing={2}>
+            <Grid container spacing={{ xs: 1.5, sm: 2 }}>
               {networks.map((network) => (
-                <Grid key={network.id} item xs={6} sm={4}>
+                <Grid key={network.id} item xs={12} sm={6} md={4}>
                   <NetworkCard
                     name={network.name}
                     subtitle={network.subtitle}
@@ -231,9 +275,9 @@ export function NetworkSelection({ formData, onFormDataChange }: StepComponentPr
             </Grid>
           </CustomTabPanel>
           <CustomTabPanel value={value} index={1}>
-            <Grid container spacing={2}>
+            <Grid container spacing={{ xs: 1.5, sm: 2 }}>
               {networks.filter((network) => !network.isTestnet).map((network) => (
-                <Grid key={network.id} item xs={6} sm={4}>
+                <Grid key={network.id} item xs={12} sm={6} md={4}>
                   <NetworkCard
                     name={network.name}
                     subtitle={network.subtitle}
@@ -246,9 +290,9 @@ export function NetworkSelection({ formData, onFormDataChange }: StepComponentPr
             </Grid>
           </CustomTabPanel>
           <CustomTabPanel value={value} index={2}>
-            <Grid container spacing={2}>
+            <Grid container spacing={{ xs: 1.5, sm: 2 }}>
               {networks.filter((network) => network.isTestnet).map((network) => (
-                <Grid key={network.id} item xs={6} sm={4}>
+                <Grid key={network.id} item xs={12} sm={6} md={4}>
                   <NetworkCard
                     name={network.name}
                     subtitle={network.subtitle}
