@@ -23,6 +23,7 @@ type TextProps = {
 };
 
 type Props = StackProps & {
+  center?: boolean;
   txtGradient?: string;
   title: React.ReactNode;
   caption?: React.ReactNode;
@@ -40,20 +41,18 @@ export function SectionTitle({
   slotProps,
   txtGradient,
   description,
+  center = false,
   ...other
 }: Props) {
   const theme = useTheme();
 
   return (
     <Stack spacing={3} {...other}>
-      {caption && (
-        <SectionCaption
-          title={caption}
-          variants={slotProps?.caption?.variants}
-          sx={slotProps?.caption?.sx}
-        />
-      )}
-
+      <Box sx={{ display: 'flex', justifyContent: center ? 'center' : 'flex-start' }}>
+        {caption && (
+          <SectionSubtitle title={caption} />
+        )}
+      </Box>
       <Typography
         component={m.h2}
         variant="h2"
@@ -65,9 +64,7 @@ export function SectionTitle({
           component="span"
           sx={{
             display: 'inline-block',
-            ...textGradient(
-              `to right, #CAFD5C, ${varAlpha(hexToRgbChannel('#CAFD5C'), 0.2)}`
-            ),
+            ...textGradient(`to right, #FFFFFF 0%, #CAFC60 100%`),
           }}
         >
           {txtGradient}
@@ -103,7 +100,7 @@ export function SectionCaption({ title, variants, sx }: TextProps) {
 
 export function SectionSubtitle({ title, variants, sx }: TextProps) {
   return (
-    <Stack spacing={0.5} direction="row" alignItems="center" sx={{ borderRadius: 4, backgroundColor: 'rgba(202,253,92,0.08)', padding: '8px 12px' }}>
+    <Stack spacing={0.5} direction="row" alignItems="center" sx={{ borderRadius: 4, backgroundColor: 'rgba(202,253,92,0.08)', padding: '8px 12px', width: 'fit-content' }}>
       <StartIcon />
       <Typography
         component={m.p}

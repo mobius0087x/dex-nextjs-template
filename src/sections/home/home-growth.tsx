@@ -20,48 +20,58 @@ import { CircleSvg, FloatLine, FloatPlusIcon } from './components/svg-elements';
 // ----------------------------------------------------------------------
 
 export function HomeGrowth({ sx, ...other }: StackProps) {
-  const renderLines = (
-    <>
-      <FloatPlusIcon sx={{ top: 72, left: 72 }} />
-      <FloatPlusIcon sx={{ bottom: 72, left: 72 }} />
-      <FloatLine sx={{ top: 80, left: 0 }} />
-      <FloatLine sx={{ bottom: 80, left: 0 }} />
-      <FloatLine vertical sx={{ top: 0, left: 80 }} />
-    </>
-  );
+
 
   const renderDescription = (
     <>
       <Stack spacing={1} sx={{ mb: { xs: 4, md: 7 } }}>
         <SectionTitle
-          caption="GROWTH ENGINE"
+          center
+          caption="Growth Engine"
           title="Built-in Viral"
           txtGradient="Growth Mechanics"
           sx={{ textAlign: { xs: 'center', md: 'center' } }}
+          description="Not just a DEX. A complete growth platform with mechanisms that turn users into promoters."
         />
-        <Box
-          component={m.div}
-          variants={varFade({ distance: 24 }).inUp}
-          sx={{ color: 'text.secondary',justifyContent: 'center' }}
-          display="flex"
-        >
-          <Typography sx={{ color: 'text.secondary' }}>
-            Not just a DEX. A complete growth platform with mechanisms that turn users into promoters.
-          </Typography>
-        </Box>
       </Stack>
-      <Grid container spacing={{ xs: 4, md: 6 }}>
+
+      <Grid container spacing={{ xs: 4, md: 4 }} mt={4}>
         {ITEMS.map((item) => (
-          <Grid xs={12} md={6} key={item.title}>
+          <Grid xs={12} md={3} key={item.title}>
             <Box
               component={m.div}
               variants={varFade({ distance: 24 }).inUp}
-              gap={3}
               display="flex"
+              flexDirection="column"
+              sx={{
+                borderRadius: 2,
+                padding: '44px 30px',
+                width: '100%',
+                height: '100%',
+                background: 'linear-gradient(180deg, #131411 0%, #0B0B0B 100%)',
+              }}
             >
-              <SvgColor src={item.icon} sx={{ width: 40, height: 40 }} />
-              <Stack spacing={1}>
-                <Typography variant="h5" component="h6">
+              <SvgColor
+                src={item.icon}
+                sx={{
+                  width: 90,
+                  height: 90,
+                  color: '#CAFD5C',
+                }}
+              />
+              <Box sx={{
+                padding: '6px 10px',
+                backgroundColor: '#252525',
+                borderRadius: 2,
+                width: 'fit-content',
+                mt: 8
+              }}>
+                <Typography variant="body2" component="p" color="primary">
+                  {item.context}
+                </Typography>
+              </Box>
+              <Stack spacing={1} mt={3} sx={{ flexGrow: 1 }}>
+                <Typography variant="h6" component="h6" >
                   {item.title}
                 </Typography>
                 <Typography sx={{ color: 'text.secondary' }}>{item.description}</Typography>
@@ -73,38 +83,6 @@ export function HomeGrowth({ sx, ...other }: StackProps) {
     </>
   );
 
-  const renderImg = (
-    <Stack
-      component={m.div}
-      variants={varFade({ distance: 24 }).inRight}
-      alignItems="center"
-      justifyContent="center"
-      sx={{ height: 1, position: 'relative' }}
-    >
-      <Box
-        sx={{
-          left: 0,
-          width: 720,
-          borderRadius: 2,
-          position: 'absolute',
-          bgcolor: 'background.default',
-          boxShadow: (theme) =>
-            `-40px 40px 80px 0px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.16)}`,
-          [stylesMode.dark]: {
-            boxShadow: (theme) =>
-              `-40px 40px 80px 0px ${varAlpha(theme.vars.palette.common.blackChannel, 0.16)}`,
-          },
-        }}
-      >
-        {/* <Box
-          component="img"
-          alt="Home Chart"
-          src={`${CONFIG.site.basePath}/assets/images/home/home-chart.webp`}
-          sx={{ width: 720 }}
-        /> */}
-      </Box>
-    </Stack>
-  );
 
   return (
     <Stack
@@ -118,14 +96,12 @@ export function HomeGrowth({ sx, ...other }: StackProps) {
       {...other}
     >
       <MotionViewport>
-        {renderLines}
-
         <Container sx={{ position: 'relative' }}>
           <Box sx={{ position: 'relative', zIndex: 9 }}>
             {renderDescription}
           </Box>
 
-          <CircleSvg variants={varFade().in} sx={{ display: { xs: 'none', md: 'block' } }} />
+          {/* <CircleSvg variants={varFade().in} sx={{ display: { xs: 'none', md: 'block' } }} /> */}
         </Container>
       </MotionViewport>
     </Stack>
@@ -137,22 +113,26 @@ export function HomeGrowth({ sx, ...other }: StackProps) {
 const ITEMS = [
   {
     icon: `${CONFIG.site.basePath}/assets/icons/home/ic-signals.svg`,
-    title: 'Trading Signals',
-    description: 'Social trading features turn transactions into shareable content. Users become content creators.',
+    title: 'Multi-Level Referral',
+    description: 'Customised referral mechanism is supported for your needs. Building your own growth system & get more volume & users.',
+    context: '30% Commission'
   },
   {
     icon: `${CONFIG.site.basePath}/assets/icons/home/ic-governance.svg`,
-    title: 'Multi-Level Referral',
-    description: 'Customised referral mechanism is supported for your needs. Building your own growth system & get more volume & users.',
+    title: 'Red Packet Campaigns',
+    description: 'Task-based, invite-only, or random red packets. Viral mechanics that drive registration and engagement.',
+    context: '10x viral growth'
   },
   {
     icon: `${CONFIG.site.basePath}/assets/icons/home/ic-yield.svg`,
     title: 'Token Buyback',
     description: '0.1% of fees auto-buys platform tokens. Creates sustainable value and holder incentives.',
+    context: 'Auto appreciation'
   },
   {
     icon: `${CONFIG.site.basePath}/assets/icons/home/ic-token.svg`,
-    title: 'Red Packet Campaigns',
-    description: 'Task-based, invite-only, or random red packets. Viral mechanics that drive registration and engagement.',
+    title: 'Trading Signals',
+    description: 'Social trading features turn transactions into shareable content. Users become content creators.',
+    context: 'Social + Trading'
   },
 ];
