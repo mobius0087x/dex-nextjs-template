@@ -13,7 +13,7 @@ import { primary } from 'src/theme/core';
 
 import { Iconify } from 'src/components/iconify';
 
-import type { StepComponentProps } from '../../types';
+import type { StepComponentProps } from '../../../types';
 
 // ----------------------------------------------------------------------
 

@@ -13,9 +13,10 @@ import { textGradient } from 'src/theme/styles';
 
 import { StepContentItem } from 'src/components/step-content';
 
-import { DeployDex } from './deploy-dex';
-import { ConnectGithub } from './connect-github';
-import { VercelConnection } from './vercel-connection';
+import { DeployDex } from './step-deploy/deploy-dex';
+import { ConnectGithub } from './step-github/connect-github';
+import { VercelConnection } from './step-vercel/vercel-connection';
+import { ConfigurePrivy } from './step-privy/configure-privy';
 
 import type { StepComponentProps } from '../../types';
 
@@ -31,6 +32,11 @@ const steps = [
     label: 'Vercel Connection',
     description: 'Connect to Vercel for automated deployment',
     component: VercelConnection,
+  },
+  {
+    label: 'Configure Privy Identity',
+    description: 'Secure Web3 login and embedded wallets for your DEX',
+    component: ConfigurePrivy,
   },
   {
     label: 'Deploy DEX',
