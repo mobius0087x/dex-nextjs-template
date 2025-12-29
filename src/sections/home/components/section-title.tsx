@@ -47,7 +47,7 @@ export function SectionTitle({
   const theme = useTheme();
 
   return (
-    <Stack spacing={3} {...other}>
+    <Stack spacing={{ xs: 2, md: 3 }} {...other}>
       <Box sx={{ display: 'flex', justifyContent: center ? 'center' : 'flex-start' }}>
         {caption && (
           <SectionSubtitle title={caption} />
@@ -57,7 +57,11 @@ export function SectionTitle({
         component={m.h2}
         variant="h2"
         variants={slotProps?.title?.variants ?? varFade({ distance: 24 }).inUp}
-        sx={slotProps?.title?.sx}
+        sx={{
+          fontSize: { xs: '1.75rem', sm: '2.125rem', md: '3.75rem' },
+          lineHeight: { xs: 1.3, md: 1.2 },
+          ...slotProps?.title?.sx,
+        }}
       >
         {`${title} `}
         <Box
@@ -75,7 +79,12 @@ export function SectionTitle({
         <Typography
           component={m.p}
           variants={slotProps?.description?.variants ?? varFade({ distance: 24 }).inUp}
-          sx={{ color: 'text.secondary', ...slotProps?.description?.sx }}
+          sx={{
+            color: 'text.secondary',
+            fontSize: { xs: '0.875rem', md: '1rem' },
+            lineHeight: { xs: 1.6, md: 1.75 },
+            ...slotProps?.description?.sx,
+          }}
         >
           {description}
         </Typography>
@@ -100,13 +109,27 @@ export function SectionCaption({ title, variants, sx }: TextProps) {
 
 export function SectionSubtitle({ title, variants, sx }: TextProps) {
   return (
-    <Stack spacing={0.5} direction="row" alignItems="center" sx={{ borderRadius: 4, backgroundColor: 'rgba(202,253,92,0.08)', padding: '8px 12px', width: 'fit-content' }}>
+    <Stack 
+      spacing={0.5} 
+      direction="row" 
+      alignItems="center" 
+      sx={{ 
+        borderRadius: 4, 
+        backgroundColor: 'rgba(202,253,92,0.15)', 
+        padding: { xs: '6px 10px', md: '8px 12px' }, 
+        width: 'fit-content' 
+      }}
+    >
       <StartIcon />
       <Typography
         component={m.p}
         variant="body2"
         variants={variants ?? varFade({ distance: 24 }).inUp}
-        sx={{ color: 'primary.main', ...sx }}
+        sx={{ 
+          color: 'primary.main',
+          fontSize: { xs: '0.75rem', md: '0.875rem' },
+          ...sx 
+        }}
       >
         {title}
       </Typography>

@@ -1,52 +1,39 @@
-import type { BoxProps } from '@mui/material/Box';
 import type { StackProps } from '@mui/material/Stack';
-import type { MotionValue, MotionProps } from 'framer-motion';
-import type { UseClientRectReturn } from 'src/hooks/use-client-rect';
-
-import { useRef, useState, forwardRef } from 'react';
-import { m, useSpring, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 
 import Box from '@mui/material/Box';
+import ButtonBase from '@mui/material/ButtonBase';
+import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
 import SvgIcon from '@mui/material/SvgIcon';
-import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import { styled, useTheme } from '@mui/material/styles';
 
 import { useClientRect } from 'src/hooks/use-client-rect';
 
 import { CONFIG } from 'src/config-global';
-import { varAlpha, stylesMode } from 'src/theme/styles';
-import PRIMARY_COLOR from 'src/theme/with-settings/primary-color.json';
 
-import { Iconify } from 'src/components/iconify';
-import { varFade, MotionViewport } from 'src/components/animate';
+import { MotionViewport } from 'src/components/animate';
+import { Carousel, useCarousel, CarouselDotButtons } from 'src/components/carousel';
 
 import { SectionTitle } from './components/section-title';
-import { FloatLine, FloatPlusIcon } from './components/svg-elements';
 
 // ----------------------------------------------------------------------
 
 export function HomeHighlightFeatures({ sx, ...other }: StackProps) {
   const containerRoot = useClientRect();
 
-  const renderLines = (
-    <>
-      <FloatPlusIcon sx={{ top: 72, left: 72 }} />
-      <FloatLine sx={{ top: 80, left: 0 }} />
-      <FloatLine vertical sx={{ top: 0, left: 80 }} />
-    </>
-  );
+  const carousel = useCarousel({
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    loop: true,
+  });
 
   return (
     <Stack
       component="section"
-      sx={{ position: 'relative', pt: { xs: 10, md: 20 }, ...sx }}
+      sx={{ position: 'relative', ...sx }}
       {...other}
     >
       <MotionViewport sx={{}}>
-        {renderLines}
-
         <Container>
           <Stack
             ref={containerRoot.elementRef}
@@ -54,232 +41,163 @@ export function HomeHighlightFeatures({ sx, ...other }: StackProps) {
             alignItems={{ xs: 'center', md: 'flex-start' }}
             sx={{ textAlign: { xs: 'center', md: 'left' } }}
           >
-            <SectionTitle caption="App Features" title="Highlight" txtGradient="features" />
+            <SectionTitle caption="Complete Suite" title="8+ DeFi" txtGradient="Utilities in One Platform" description="Everything you need to build a thriving DEX ecosystem. Liberfi with DEX, support DEX aggregation, prediction markets, and more." sx={{ textAlign: 'left' }} />
 
-            <SvgIcon
-              component={m.svg}
-              variants={varFade({ distance: 24 }).inDown}
-              sx={{ width: 28, height: 28, color: 'grey.500' }}
-            >
-              <path
-                d="M13.9999 6.75956L7.74031 0.5H20.2594L13.9999 6.75956Z"
-                fill="#currentColor"
-                opacity={0.12}
-              />
-              <path
-                d="M13.9998 23.8264L2.14021 11.9668H25.8593L13.9998 23.8264Z"
-                fill="#currentColor"
-                opacity={0.24}
-              />
-            </SvgIcon>
+            <Stack sx={{ position: 'relative', width: '100%' }}>
+              <Box sx={{ position: 'relative' }}>
+                <Carousel carousel={carousel}>
+                  {ITEMS.map((item, index) => (
+                    <Box
+                      key={index}
+                      sx={{
+                        position: 'relative',
+                        width: '100%',
+                        borderRadius: 3,
+                        overflow: 'hidden',
+                        aspectRatio: '16/10',
+                        '& img': {
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                        },
+                      }}
+                    >
+                      {item.imgUrl.map((url, imgIndex) => (
+                        <Box
+                          key={imgIndex}
+                          component="img"
+                          src={url}
+                          alt={item.title}
+                          sx={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                          }}
+                        />
+                      ))}
+
+                      <Box
+                        sx={{
+                          position: 'absolute',
+                          bottom: 0,
+                          left: 0,
+                          right: 0,
+                          background: 'linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.6) 100%)',
+                          backdropFilter: 'blur(10px)',
+                          WebkitBackdropFilter: 'blur(10px)',
+                          p: { xs: 2, md: 3 },
+                        }}
+                      >
+                        <Typography
+                          variant="h5"
+                          sx={{
+                            color: '#CAFD5C',
+                            fontWeight: 'bold',
+                            mb: { xs: 0.5, md: 1 },
+                            fontSize: { xs: '1.125rem', md: '1.5rem' },
+                            lineHeight: { xs: 1.4, md: 1.5 },
+                          }}
+                        >
+                          {item.title}
+                        </Typography>
+                        <Typography
+                          variant="body2"
+                          sx={{
+                            color: 'text.secondary',
+                            fontSize: { xs: '0.75rem', md: '1rem' },
+                            lineHeight: { xs: 1.5, md: 1.6 },
+                          }}
+                        >
+                          {item.subtitle}
+                        </Typography>
+                      </Box>
+                    </Box>
+                  ))}
+                </Carousel>
+
+                <ButtonBase
+                  onClick={carousel.arrows.onClickPrev}
+                  disabled={carousel.arrows.disablePrev}
+                  sx={{
+                    position: 'absolute',
+                    left: { xs: -24, md: -48 },
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    zIndex: 10,
+                    p: { xs: 1, md: 1.5 },
+                    borderRadius: '50%',
+                    color: 'common.white',
+                    '&:hover': { opacity: 0.8 },
+                    '&.Mui-disabled': { opacity: 0.3 },
+                    display: { xs: 'none', sm: 'flex' },
+                  }}
+                >
+                  <SvgIcon sx={{ width: { xs: 24, md: 32 }, height: { xs: 24, md: 32 } }}>
+                    <path
+                      fill="currentColor"
+                      fillRule="evenodd"
+                      d="M15.488 4.43a.75.75 0 0 1 .081 1.058L9.988 12l5.581 6.512a.75.75 0 1 1-1.138.976l-6-7a.75.75 0 0 1 0-.976l6-7a.75.75 0 0 1 1.057-.081"
+                      clipRule="evenodd"
+                    />
+                  </SvgIcon>
+                </ButtonBase>
+
+                <ButtonBase
+                  onClick={carousel.arrows.onClickNext}
+                  disabled={carousel.arrows.disableNext}
+                  sx={{
+                    position: 'absolute',
+                    right: { xs: -24, md: -48 },
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    zIndex: 10,
+                    p: { xs: 1, md: 1.5 },
+                    borderRadius: '50%',
+                    color: 'common.white',
+                    '&:hover': { opacity: 0.8 },
+                    '&.Mui-disabled': { opacity: 0.3 },
+                    display: { xs: 'none', sm: 'flex' },
+                  }}
+                >
+                  <SvgIcon sx={{ width: { xs: 24, md: 32 }, height: { xs: 24, md: 32 } }}>
+                    <path
+                      fill="currentColor"
+                      fillRule="evenodd"
+                      d="M8.512 4.43a.75.75 0 0 1 1.057.082l6 7a.75.75 0 0 1 0 .976l-6 7a.75.75 0 0 1-1.138-.976L14.012 12L8.431 5.488a.75.75 0 0 1 .08-1.057"
+                      clipRule="evenodd"
+                    />
+                  </SvgIcon>
+                </ButtonBase>
+              </Box>
+
+              <Stack
+                direction="row"
+                alignItems="center"
+                justifyContent="flex-end"
+                sx={{ mt: { xs: 2, md: 3 } }}
+              >
+                <CarouselDotButtons
+                  scrollSnaps={carousel.dots.scrollSnaps}
+                  selectedIndex={carousel.dots.selectedIndex}
+                  onClickDot={carousel.dots.onClickDot}
+                  sx={{ color: '#CAFD5C' }}
+                />
+              </Stack>
+            </Stack>
+
           </Stack>
         </Container>
       </MotionViewport>
-
-      <ScrollContent containerRoot={containerRoot} />
     </Stack>
   );
 }
 
-// ----------------------------------------------------------------------
-
-const StyledRoot = styled(
-  forwardRef((props: BoxProps & MotionProps, ref) => <Box ref={ref} component={m.div} {...props} />)
-)(({ theme }) => ({
-  zIndex: 9,
-  position: 'relative',
-  paddingTop: theme.spacing(5),
-  [theme.breakpoints.up('md')]: { paddingTop: theme.spacing(8) },
-}));
-
-const StyledContainer = styled((props: MotionProps & Omit<BoxProps, 'style'>) => (
-  <Box component={m.div} {...props} />
-))(({ theme }) => ({
-  top: 0,
-  height: '100vh',
-  display: 'flex',
-  position: 'sticky',
-  overflow: 'hidden',
-  flexDirection: 'column',
-  alignItems: 'flex-start',
-  transition: theme.transitions.create(['background-color']),
-  '&[data-scrolling="true"]': { justifyContent: 'center' },
-}));
-
-const StyledContent = styled(
-  forwardRef((props: BoxProps & MotionProps, ref) => (
-    <Box ref={ref} component={m.div} transition={{ ease: 'linear', duration: 0.25 }} {...props} />
-  ))
-)(({ theme }) => ({
-  display: 'flex',
-  gap: theme.spacing(5),
-  paddingLeft: theme.spacing(3),
-  transition: theme.transitions.create(['margin-left', 'margin-top']),
-  [theme.breakpoints.up('md')]: { gap: theme.spacing(8), paddingLeft: theme.spacing(0) },
-}));
-
-// ----------------------------------------------------------------------
-
-type ScrollContentProps = {
-  containerRoot: UseClientRectReturn;
-};
-
-function ScrollContent({ containerRoot }: ScrollContentProps) {
-  const theme = useTheme();
-
-  const containerRef = useRef<HTMLDivElement>(null);
-  const containeRect = useClientRect(containerRef);
-
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const scrollRect = useClientRect(scrollRef);
-
-  const { scrollYProgress } = useScroll({ target: containerRef });
-
-  const [startScroll, setStartScroll] = useState(false);
-
-  const physics = { damping: 16, mass: 0.12, stiffness: 80 };
-
-  const scrollRange = -scrollRect.scrollWidth + containeRect.width / 2;
-
-  const x = useSpring(useTransform(scrollYProgress, [0, 1], [0, scrollRange]), physics);
-
-  const background: MotionValue<string> = useTransform(
-    scrollYProgress,
-    [0, 0.12, 0.28, 0.48, 0.58, 0.62, 0.72, 0.92],
-    [
-      `transparent`,
-      `linear-gradient(180deg, ${theme.palette.primary.light}, ${theme.palette.primary.dark})`,
-      `linear-gradient(180deg, ${PRIMARY_COLOR.cyan.light}, ${PRIMARY_COLOR.cyan.dark})`,
-      `linear-gradient(180deg, ${PRIMARY_COLOR.purple.light}, ${PRIMARY_COLOR.purple.dark})`,
-      `linear-gradient(180deg, ${PRIMARY_COLOR.blue.light}, ${PRIMARY_COLOR.blue.dark})`,
-      `linear-gradient(180deg, ${PRIMARY_COLOR.orange.light}, ${PRIMARY_COLOR.orange.dark})`,
-      `linear-gradient(180deg, ${PRIMARY_COLOR.red.light}, ${PRIMARY_COLOR.red.dark})`,
-      `linear-gradient(180deg, ${theme.palette.background.neutral}, ${theme.palette.background.neutral})`,
-    ]
-  );
-
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    if (latest !== 0 && latest !== 1) {
-      setStartScroll(true);
-    } else {
-      setStartScroll(false);
-    }
-  });
-
-  return (
-    <StyledRoot ref={containerRef} sx={{ height: scrollRect.scrollWidth, minHeight: '100vh' }}>
-      <StyledContainer style={{ background }} data-scrolling={startScroll}>
-        {/* @ts-ignore - framer-motion MotionValue is compatible with style prop */}
-        <StyledContent ref={scrollRef} style={{ x }} layout sx={{ ml: `${containerRoot.left}px` }}>
-          {ITEMS.map((item) => (
-            <Item key={item.title} item={item} />
-          ))}
-        </StyledContent>
-      </StyledContainer>
-    </StyledRoot>
-  );
-}
-
-// ----------------------------------------------------------------------
-
-type ItemProps = BoxProps & {
-  item: (typeof ITEMS)[0];
-};
-
-function Item({ item, sx, ...other }: ItemProps) {
-  return (
-    <Box sx={{ flexShrink: 0, ...sx }} {...other}>
-      <Stack direction="row" spacing={2} sx={{ mb: 6 }}>
-        <Stack spacing={2}>
-          <Typography variant="h3">{item.title}</Typography>
-          <Typography sx={{ color: 'text.secondary' }}>{item.subtitle}</Typography>
-        </Stack>
-      </Stack>
-
-      <Stack direction="row" spacing={{ xs: 5, md: 8 }}>
-        {item.imgUrl.map((url) => (
-          <Box
-            key={url}
-            sx={{
-              borderRadius: 2,
-              overflow: 'hidden',
-              boxShadow: (theme) =>
-                `-40px 40px 80px 0px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.16)}`,
-              [stylesMode.dark]: {
-                boxShadow: (theme) =>
-                  `-40px 40px 80px 0px ${varAlpha(theme.vars.palette.common.blackChannel, 0.16)}`,
-              },
-            }}
-          >
-            <Box
-              component="img"
-              alt={url}
-              src={url}
-              sx={{
-                width: 1,
-                maxWidth: {
-                  xs: 480,
-                  sm: 640,
-                  md: 800,
-                  lg: 1140,
-                  xl: 1280,
-                },
-              }}
-            />
-          </Box>
-        ))}
-      </Stack>
-    </Box>
-  );
-}
-
-// ----------------------------------------------------------------------
 
 const ITEMS = [
   {
-    title: 'DeFi',
-    subtitle: 'Everything you need to build a thriving DEX ecosystem. Liberfi with DEX, support DEX aggregation, prediction markets, and more.',
+    title: 'Perpetual DEX',
+    subtitle: 'High-leverage perpetual trading via Hyperliquid. Up to 50x leverage with minimal slippage.',
     imgUrl: [`${CONFIG.site.basePath}/assets/images/home/bg1.webp`],
-  },
-  {
-    title: 'Dex',
-    subtitle: 'Everything you need to build a thriving DEX ecosystem. Liberfi with DEX, support DEX aggregation, prediction markets, and more..',
-    imgUrl: [
-      `${CONFIG.site.basePath}/assets/images/home/bg1.webp`,
-    ],
-  },
-  {
-    title: 'Dex',
-    subtitle: 'Everything you need to build a thriving DEX ecosystem. Liberfi with DEX, support DEX aggregation, prediction markets, and more..',
-    imgUrl: [
-      `${CONFIG.site.basePath}/assets/images/home/bg1.webp`,
-    ],
-  },
-  {
-    title: 'Dex',
-    subtitle: 'Everything you need to build a thriving DEX ecosystem. Liberfi with DEX, support DEX aggregation, prediction markets, and more..',
-    imgUrl: [
-      `${CONFIG.site.basePath}/assets/images/home/bg1.webp`,
-    ],
-  },
-  {
-    title: 'Dex',
-    subtitle: 'Everything you need to build a thriving DEX ecosystem. Liberfi with DEX, support DEX aggregation, prediction markets, and more..',
-    imgUrl: [
-      `${CONFIG.site.basePath}/assets/images/home/bg1.webp`,
-    ],
-  },
-  {
-    title: 'DeFi',
-    subtitle: 'Everything you need to build a thriving DEX ecosystem. Liberfi with DEX, support DEX aggregation, prediction markets, and more.',
-    imgUrl: [`${CONFIG.site.basePath}/assets/images/home/bg1.webp`],
-  },
-  {
-    title: 'Dex',
-    subtitle: 'Everything you need to build a thriving DEX ecosystem. Liberfi with DEX, support DEX aggregation, prediction markets, and more..',
-    imgUrl: [
-      `${CONFIG.site.basePath}/assets/images/home/bg1.webp`,
-    ],
   },
 ];
 

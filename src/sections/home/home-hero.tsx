@@ -16,6 +16,7 @@ import Typography from '@mui/material/Typography';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { textGradient, varAlpha } from 'src/theme/styles';
+import { CONFIG } from 'src/config-global';
 
 import { varFade, MotionContainer, AnimateCountUp } from 'src/components/animate';
 
@@ -251,6 +252,16 @@ export function HomeHero({ sx, ...other }: StackProps) {
       }}
       {...other}
     >
+      <Box
+        component="video"
+        autoPlay
+        loop
+        muted
+        playsInline
+        sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+      >
+        <source src={`${CONFIG.site.basePath}/assets/video/top.mp4`} type="video/mp4" />
+      </Box>
       <Box
         component={m.div}
         style={{ opacity }}

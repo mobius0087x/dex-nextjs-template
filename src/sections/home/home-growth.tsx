@@ -45,36 +45,58 @@ export function HomeGrowth({ sx, ...other }: StackProps) {
               flexDirection="column"
               sx={{
                 borderRadius: 2,
-                padding: '44px 30px',
+                padding: { xs: '24px 20px', md: '44px 30px' },
                 width: '100%',
                 height: '100%',
-                background: 'linear-gradient(180deg, #131411 0%, #0B0B0B 100%)',
+                background: 'linear-gradient(180deg, #191a13 0%, #050505 100%)',
               }}
             >
               <SvgColor
                 src={item.icon}
                 sx={{
-                  width: 90,
-                  height: 90,
+                  width: { xs: 60, md: 90 },
+                  height: { xs: 60, md: 90 },
                   color: '#CAFD5C',
                 }}
               />
               <Box sx={{
-                padding: '6px 10px',
+                padding: { xs: '4px 8px', md: '6px 10px' },
                 backgroundColor: '#252525',
                 borderRadius: 2,
                 width: 'fit-content',
-                mt: 8
+                mt: { xs: 4, md: 8 }
               }}>
-                <Typography variant="body2" component="p" color="primary">
+                <Typography 
+                  variant="body2" 
+                  component="p" 
+                  color="primary"
+                  sx={{
+                    fontSize: { xs: '0.75rem', md: '0.875rem' },
+                  }}
+                >
                   {item.context}
                 </Typography>
               </Box>
-              <Stack spacing={1} mt={3} sx={{ flexGrow: 1 }}>
-                <Typography variant="h6" component="h6" >
+              <Stack spacing={1} mt={{ xs: 2, md: 3 }} sx={{ flexGrow: 1 }}>
+                <Typography 
+                  variant="h6" 
+                  component="h6"
+                  sx={{
+                    fontSize: { xs: '1rem', md: '1.25rem' },
+                    lineHeight: { xs: 1.4, md: 1.5 },
+                  }}
+                >
                   {item.title}
                 </Typography>
-                <Typography sx={{ color: 'text.secondary' }}>{item.description}</Typography>
+                <Typography 
+                  sx={{ 
+                    color: 'text.secondary',
+                    fontSize: { xs: '0.8125rem', md: '0.9375rem' },
+                    lineHeight: { xs: 1.5, md: 1.6 },
+                  }}
+                >
+                  {item.description}
+                </Typography>
               </Stack>
             </Box>
           </Grid>
@@ -124,7 +146,7 @@ const ITEMS = [
     context: '10x viral growth'
   },
   {
-    icon: `${CONFIG.site.basePath}/assets/icons/home/ic-yield.svg`,
+    icon: `${CONFIG.site.basePath}/assets/icons/home/ic-yield2.svg`,
     title: 'Token Buyback',
     description: '0.1% of fees auto-buys platform tokens. Creates sustainable value and holder incentives.',
     context: 'Auto appreciation'
