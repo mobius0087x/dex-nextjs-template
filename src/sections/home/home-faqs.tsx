@@ -151,9 +151,11 @@ export function HomeFAQs({ sx, ...other }: StackProps) {
   const renderDescription = (
     <SectionTitle
       caption="FAQs"
-      title="Frequently"
-      txtGradient="Asked Questions"
+      center
+      title=""
+      txtGradient="Frequently Asked Questions"
       sx={{ textAlign: 'center' }}
+      description="Everything you need to know about building your DEX with Liberfi."
     />
   );
 

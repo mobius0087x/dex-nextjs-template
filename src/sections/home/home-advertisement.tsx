@@ -15,145 +15,127 @@ import { SvgColor } from 'src/components/svg-color';
 import { varFade, MotionViewport } from 'src/components/animate';
 
 import { FloatLine, FloatPlusIcon } from './components/svg-elements';
+import { SectionTitle } from './components/section-title';
 
 // ----------------------------------------------------------------------
 
 export function HomeAdvertisement({ sx, ...other }: StackProps) {
-  const theme = useTheme();
 
-  const renderLines = (
-    <>
-      <FloatPlusIcon sx={{ left: 72, top: '50%', mt: -1 }} />
-      <FloatLine vertical sx={{ top: 0, left: 80, height: 'calc(50% + 64px)' }} />
-      <FloatLine sx={{ top: '50%', left: 0 }} />
-    </>
-  );
 
   const renderDescription = (
-    <Stack spacing={5} sx={{ zIndex: 9, width: '100%', textAlign: { xs: 'center', md: 'center' } }}>
-      <Stack spacing={1} sx={{ justifyContent: 'center' }} alignItems="center" textAlign="center" >
-        <Box
-          component={m.h2}
-          variants={varFade({ distance: 24 }).inDown}
-          sx={{ m: 0, color: 'text.primary', typography: { xs: 'h2', md: 'h1' } }}
-        >
-          Ready to Build Your DEX ?
-        </Box>
-        <Box
-          component={m.div}
-          variants={varFade({ distance: 24 }).inUp}
-          sx={{ color: 'text.secondary' }}
-          display="flex"
-        >
-          <Typography sx={{ color: 'text.secondary' }}>
-            Join hundreds of projects launching their own trading platforms. Zero upfront costs,
-            full ownership, launch in hours.
-          </Typography>
-        </Box>
-      </Stack>
+    <Stack spacing={{ xs: 3, md: 5 }} sx={{ zIndex: 9, width: '100%', textAlign: { xs: 'center', md: 'center' } }}>
+      <SectionTitle
+        title=""
+        center
+        txtGradient="Ready to Build Your DEX ?"
+        description="Join hundreds of projects launching their own trading platforms. Zero upfront costs, full ownership, launch in hours."
+        sx={{ textAlign: 'center' }}
+      />
       <Stack
         spacing={2}
-        direction="row"
+        direction={{ xs: 'column', sm: 'row' }}
         flexWrap="wrap"
         justifyContent={{ xs: 'center', md: 'center' }}
+        sx={{ width: '100%' }}
       >
-        <m.div variants={varFade({ distance: 24 }).inRight}>
+        <m.div variants={varFade({ distance: 24 }).inRight} style={{ width: '100%', maxWidth: '100%' }}>
           <Button
             color="primary"
             size="large"
-            sx={{ borderRadius: '9999px', width: { xs: '100%', sm: 220 } }}
+            sx={{
+              borderRadius: '9999px',
+              width: { xs: '100%', sm: 220 },
+              fontSize: { xs: '0.875rem', md: '1rem' },
+              py: { xs: 1.25, md: 1.5 },
+            }}
             variant="contained"
           >
             Start Building Free →
           </Button>
         </m.div>
 
-        <m.div variants={varFade({ distance: 24 }).inRight}>
+        <m.div variants={varFade({ distance: 24 }).inRight} style={{ width: '100%', maxWidth: '100%' }}>
           <Button
             color="primary"
             size="large"
             variant="outlined"
-            sx={{ borderRadius: '9999px', width: { xs: '100%', sm: 220 } }}
+            sx={{
+              borderRadius: '9999px',
+              width: { xs: '100%', sm: 220 },
+              fontSize: { xs: '0.875rem', md: '1rem' },
+              py: { xs: 1.25, md: 1.5 },
+            }}
           >
             Schedule Demo
           </Button>
         </m.div>
       </Stack>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={{ xs: 2, sm: 3 }}
+        justifyContent="center"
+        alignItems="center"
+        flexWrap="wrap"
+      >
+        <Stack spacing={1.5} direction="row" alignItems="center">
+          <Box sx={{ width: { xs: 8, md: 10 }, height: { xs: 8, md: 10 }, backgroundColor: 'primary.main', borderRadius: '50%', flexShrink: 0 }} />
+          <Typography sx={{ fontSize: { xs: '0.875rem', md: '1rem' } }}>
+            Code-less Building
+          </Typography>
+        </Stack>
+        <Stack spacing={1.5} direction="row" alignItems="center">
+          <Box sx={{ width: { xs: 8, md: 10 }, height: { xs: 8, md: 10 }, backgroundColor: 'primary.main', borderRadius: '50%', flexShrink: 0 }} />
+          <Typography sx={{ fontSize: { xs: '0.875rem', md: '1rem' } }}>
+            20 Mins setup
+          </Typography>
+        </Stack>
+        <Stack spacing={1.5} direction="row" alignItems="center">
+          <Box sx={{ width: { xs: 8, md: 10 }, height: { xs: 8, md: 10 }, backgroundColor: 'primary.main', borderRadius: '50%', flexShrink: 0 }} />
+          <Typography sx={{ fontSize: { xs: '0.875rem', md: '1rem' } }}>
+            Full support
+          </Typography>
+        </Stack>
+      </Stack>
     </Stack>
   );
 
-  const renderImg = (
-    <m.div variants={varFade().inUp}>
-      <Box
-        component={m.img}
-        animate={{ y: [-20, 0, -20] }}
-        transition={{ duration: 4, repeat: Infinity }}
-        alt="rocket"
-        src={`${CONFIG.site.basePath}/assets/illustrations/illustration-rocket-large.webp`}
-        sx={{ zIndex: 9, width: 360, aspectRatio: '1/1' }}
-      />
-    </m.div>
-  );
-
-  const renderGridBg = (
-    <m.div variants={varFade().in}>
-      <SvgColor
-        src={`${CONFIG.site.basePath}/assets/background/shape-grid.svg`}
-        sx={{
-          top: 0,
-          left: 0,
-          width: 1,
-          height: 1,
-          zIndex: 8,
-          opacity: 0.08,
-          color: 'grey.500',
-          position: 'absolute',
-          maskSize: 'auto 100%',
-        }}
-      />
-    </m.div>
-  );
-
-  const renderBlur = (
-    <Box
-      sx={{
-        top: 0,
-        right: 0,
-        zIndex: 7,
-        width: 240,
-        height: 240,
-        bgcolor: 'grey.500',
-        position: 'absolute',
-        filter: 'blur(200px)',
-      }}
-    />
-  );
 
   return (
     <Stack component="section" sx={{ position: 'relative', ...sx }} {...other}>
+      <Box
+        component="video"
+        autoPlay
+        loop
+        muted
+        playsInline
+        sx={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: { xs: '100%', md: 'auto' },
+          objectFit: 'cover',
+        }}
+      >
+        <source src={`${CONFIG.site.basePath}/assets/video/ready.mp4`} type="video/mp4" />
+      </Box>
       <MotionViewport>
-        {renderLines}
-
         <Container sx={{ position: 'relative', zIndex: 9 }}>
           <Stack
-            spacing={5}
+            spacing={{ xs: 3, md: 5 }}
             alignItems="center"
             direction={{ xs: 'column', md: 'row' }}
             sx={{
-              py: 8,
-              px: 5,
+              py: { xs: 6, md: 10 },
+              px: { xs: 2, md: 5 },
               borderRadius: 3,
               overflow: 'hidden',
-              bgcolor: 'grey.900',
               position: 'relative',
               textAlign: { xs: 'center', md: 'center' },
-              border: `solid 1px ${theme.vars.palette.grey[800]}`,
             }}
           >
 
-            {renderGridBg}
             {renderDescription}
-            {renderBlur}
           </Stack>
         </Container>
       </MotionViewport>

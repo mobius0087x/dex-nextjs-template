@@ -17,34 +17,10 @@ import { FloatLine, FloatDotIcon } from './components/svg-elements';
 // ----------------------------------------------------------------------
 
 export function HomeIntegrations({ sx, ...other }: StackProps) {
-  const renderLines = (
-    <>
-      <Stack
-        spacing={8}
-        alignItems="center"
-        sx={{
-          top: 64,
-          left: 80,
-          zIndex: 2,
-          bottom: 64,
-          position: 'absolute',
-          transform: 'translateX(-7px)',
-          '& span': { position: 'static', opacity: 0.12 },
-        }}
-      >
-        <FloatDotIcon />
-        <FloatDotIcon sx={{ opacity: 0.24, width: 14, height: 14 }} />
-        <Box sx={{ flexGrow: 1 }} />
-        <FloatDotIcon sx={{ opacity: 0.24, width: 14, height: 14 }} />
-        <FloatDotIcon />
-      </Stack>
-      <FloatLine vertical sx={{ top: 0, left: 80 }} />
-    </>
-  );
+
 
   const renderDescription = (
     <SectionTitle
-      caption="Integrations"
       title="Grow Faster with"
       txtGradient="Data-Driven Insights"
       description={
@@ -71,22 +47,32 @@ export function HomeIntegrations({ sx, ...other }: StackProps) {
       variants={{ ...varScale().in, initial: { scale: 0.8, opacity: 0 } }}
       alt="Integration"
       src={`${CONFIG.site.basePath}/assets/illustrations/illustration-integration.png`}
-      sx={{ width: 720, objectFit: 'cover', aspectRatio: '1/1' }}
+      sx={{ maxWidth: '100%', objectFit: 'cover', aspectRatio: '1/1' }}
     />
   );
 
   return (
-    <Stack component="section" sx={{ pt: 10, position: 'relative', ...sx }} {...other}>
+    <Stack component="section" sx={{ pt: 10, ...sx }} {...other}>
       <MotionViewport>
-        {renderLines}
-
         <Container>
           <Grid disableEqualOverflow container spacing={{ xs: 5, md: 8 }}>
-            <Grid xs={12} md={6} lg={5}>
+            <Grid xs={12} md={6} lg={6} sx={{ position: 'relative' }}>
               {renderDescription}
+              <Box sx={{ 
+                background: 'url(/assets/illustrations/grow-bg.png) no-repeat center center', 
+                backgroundSize: 'cover', 
+                backgroundPosition: 'center', 
+                backgroundRepeat: 'no-repeat', 
+                width: { xs: '280px', md: '650px' }, 
+                height: { xs: '160px', md: '375px' }, 
+                position: 'absolute', 
+                top: { xs: 120, md: 200 }, 
+                right: 0,
+                display: { xs: 'block', md: 'block' }
+              }} />
             </Grid>
 
-            <Grid xs={12} md={6} lg={7} sx={{ textAlign: { xs: 'center', md: 'right' } }}>
+            <Grid xs={12} md={6} lg={6} sx={{ textAlign: { xs: 'center', md: 'right' } }}>
               {renderImg}
             </Grid>
           </Grid>

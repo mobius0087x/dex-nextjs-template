@@ -84,7 +84,7 @@ export function MainLayout({ sx, data, children }: MainLayoutProps) {
         /** **************************************
          * Footer
          *************************************** */
-        footerSection={homePage ? <HomeFooter /> : <Footer layoutQuery={layoutQuery} />}
+        footerSection={<Footer layoutQuery={layoutQuery} />}
         /** **************************************
          * Style
          *************************************** */

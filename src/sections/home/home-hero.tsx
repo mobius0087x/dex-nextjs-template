@@ -7,16 +7,16 @@ import { m, useScroll, useSpring, useTransform, useMotionValueEvent } from 'fram
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
+import Grid from '@mui/material/Unstable_Grid2';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { textGradient, varAlpha } from 'src/theme/styles';
+import { CONFIG } from 'src/config-global';
 
 import { varFade, MotionContainer, AnimateCountUp } from 'src/components/animate';
 
@@ -156,20 +156,6 @@ export function HomeHero({ sx, ...other }: StackProps) {
       </MInview>
     </Box>
   );
-  const verticalDivider = (
-    <Divider
-      component="div"
-      orientation="vertical"
-      flexItem
-      sx={{
-        opacity: 0.16,
-        border: 'none',
-        width: '1px',
-        background: `linear-gradient(to bottom, ${varAlpha(theme.vars.palette.grey['500Channel'], 0)} 0%, ${theme.vars.palette.grey[500]} 50%, ${varAlpha(theme.vars.palette.grey['500Channel'], 0)} 100%)`,
-        display: { xs: 'none', md: 'block' },
-      }}
-    />
-  );
   const renderIcons = (
     <MInview>
       <Stack
@@ -182,7 +168,25 @@ export function HomeHero({ sx, ...other }: StackProps) {
           backdropFilter: 'blur(35px)',
         }}
       >
-        <Stack spacing={5} direction={{ xs: 'column', md: 'row' }} divider={verticalDivider} sx={{
+        <Grid container spacing={{ xs: 3, md: 5 }} sx={{
+          '& .MuiGrid-item': {
+            position: 'relative',
+            '&:not(:last-child)': {
+              borderRight: { md: '1px solid rgba(119, 145, 65, 0.5)' },
+            },
+            '&:nth-of-type(2n)': {
+              borderRight: { xs: 'none', md: '1px solid rgba(119, 145, 65, 0.5)' },
+            },
+            '&:nth-of-type(2n+1)': {
+              borderRight: { xs: '1px solid rgba(119, 145, 65, 0.5)', md: '1px solid rgba(119, 145, 65, 0.5)' },
+            },
+            '&:nth-of-type(2)': {
+              borderRight: { xs: 'none', md: '1px solid rgba(119, 145, 65, 0.5)' },
+            },
+            '&:nth-of-type(4)': {
+              borderRight: 'none',
+            },
+          },
         }}>
           {[
             { label: 'From idea to launch', value: '10 Mins' },
@@ -190,38 +194,40 @@ export function HomeHero({ sx, ...other }: StackProps) {
             { label: 'Code ownership', value: '100%' },
             { label: 'Revenue share', value: 'Lowest' },
           ].map((item) => (
-            <Stack key={item.label} spacing={1} sx={{ textAlign: 'left', width: 1 }}>
-              <m.div variants={varFade({ distance: 24 }).inUp}>
-                <Box
-                  component="span"
-                  sx={{
-                    color: 'text.secondary',
-                    typography: 'body2',
-                    fontSize: { xs: 12, md: 14 },
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  {item.label}
-                </Box>
-              </m.div>
+            <Grid key={item.label} xs={6} md="auto">
+              <Stack spacing={1} sx={{ textAlign: 'left', width: 1 }}>
+                <m.div variants={varFade({ distance: 24 }).inUp}>
+                  <Box
+                    component="span"
+                    sx={{
+                      color: 'text.secondary',
+                      typography: 'body2',
+                      fontSize: { xs: 12, md: 14 },
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {item.label}
+                  </Box>
+                </m.div>
 
-              <m.div variants={varFade({ distance: 24 }).inUp}>
-                <Typography
-                  color='primary'
-                  sx={{
-                    fontWeight: '500',
-                    fontSize: { xs: 24, md: 40 },
-                    lineHeight: { xs: 32 / 24, md: 44 / 40 },
-                    fontFamily: theme.typography.fontSecondaryFamily,
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  {item.value}
-                </Typography>
-              </m.div>
-            </Stack>
+                <m.div variants={varFade({ distance: 24 }).inUp}>
+                  <Typography
+                    color='primary'
+                    sx={{
+                      fontWeight: '500',
+                      fontSize: { xs: 24, md: 40 },
+                      lineHeight: { xs: 32 / 24, md: 44 / 40 },
+                      fontFamily: theme.typography.fontSecondaryFamily,
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {item.value}
+                  </Typography>
+                </m.div>
+              </Stack>
+            </Grid>
           ))}
-        </Stack>
+        </Grid>
 
       </Stack>
     </MInview>
@@ -246,6 +252,16 @@ export function HomeHero({ sx, ...other }: StackProps) {
       }}
       {...other}
     >
+      <Box
+        component="video"
+        autoPlay
+        loop
+        muted
+        playsInline
+        sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+      >
+        <source src={`${CONFIG.site.basePath}/assets/video/top.mp4`} type="video/mp4" />
+      </Box>
       <Box
         component={m.div}
         style={{ opacity }}

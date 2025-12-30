@@ -9,7 +9,7 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 import { CONFIG } from 'src/config-global';
-import { varAlpha, stylesMode } from 'src/theme/styles';
+import { varAlpha, stylesMode, textGradient } from 'src/theme/styles';
 
 import { SvgColor } from 'src/components/svg-color';
 import { varFade, MotionViewport } from 'src/components/animate';
@@ -20,90 +20,92 @@ import { CircleSvg, FloatLine, FloatPlusIcon } from './components/svg-elements';
 // ----------------------------------------------------------------------
 
 export function HomeCases({ sx, ...other }: StackProps) {
-  const renderLines = (
-    <>
-      <FloatPlusIcon sx={{ top: 72, left: 72 }} />
-      <FloatPlusIcon sx={{ bottom: 72, left: 72 }} />
-      <FloatLine sx={{ top: 80, left: 0 }} />
-      <FloatLine sx={{ bottom: 80, left: 0 }} />
-      <FloatLine vertical sx={{ top: 0, left: 80 }} />
-    </>
-  );
 
   const renderDescription = (
     <>
-      <Stack spacing={1} sx={{ mb: { xs: 4, md: 7 } }}>
+      <Box sx={{ mb: { xs: 4, md: 7 }, display: 'flex', justifyContent: 'center' }}>
         <SectionTitle
-          caption="USE CASES"
-          title="Liberfi"
-          txtGradient="is for..."
-          sx={{ textAlign: { xs: 'center', md: 'center' } }}
+          caption="Use Cases"
+          title=""
+          center
+          txtGradient="Liberfi is for..."
+          description="Whether you're a community, project, influencer, or entrepreneur - Liberfi empowers you to build your own trading ecosystem"
+          sx={{ textAlign: 'center' }}
         />
-        <Box
-          component={m.div}
-          variants={varFade({ distance: 24 }).inUp}
-          sx={{ color: 'text.secondary',justifyContent: 'center' }}
-          display="flex"
-        >
-          <Typography sx={{ color: 'text.secondary' }}>
-            Whether you&apos;re a community, project, influencer, or entrepreneur - Liberfi empowers you to build your own trading ecosystem
-          </Typography>
-        </Box>
-      </Stack>
-      <Grid container spacing={{ xs: 4, md: 6 }}>
-        {ITEMS.map((item) => (
-          <Grid xs={12} md={6} key={item.title}>
-            <Box
-              component={m.div}
-              variants={varFade({ distance: 24 }).inUp}
-              gap={3}
-              display="flex"
-            >
-              <SvgColor src={item.icon} sx={{ width: 40, height: 40 }} />
-              <Stack spacing={1}>
-                <Typography variant="h5" component="h6">
-                  {item.title}
-                </Typography>
-                <Typography sx={{ color: 'text.secondary' }}>{item.description}</Typography>
-              </Stack>
-            </Box>
-          </Grid>
-        ))}
-      </Grid>
-    </>
-  );
-
-  const renderImg = (
-    <Stack
-      component={m.div}
-      variants={varFade({ distance: 24 }).inRight}
-      alignItems="center"
-      justifyContent="center"
-      sx={{ height: 1, position: 'relative' }}
-    >
-      <Box
-        sx={{
-          left: 0,
-          width: 720,
-          borderRadius: 2,
-          position: 'absolute',
-          bgcolor: 'background.default',
-          boxShadow: (theme) =>
-            `-40px 40px 80px 0px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.16)}`,
-          [stylesMode.dark]: {
-            boxShadow: (theme) =>
-              `-40px 40px 80px 0px ${varAlpha(theme.vars.palette.common.blackChannel, 0.16)}`,
-          },
-        }}
-      >
-        {/* <Box
-          component="img"
-          alt="Home Chart"
-          src={`${CONFIG.site.basePath}/assets/images/home/home-chart.webp`}
-          sx={{ width: 720 }}
-        /> */}
       </Box>
-    </Stack>
+      <Box sx={{ position: 'relative' }}>
+        <Box
+          component="video"
+          autoPlay
+          loop
+          muted
+          playsInline
+          sx={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            zIndex: 0,
+            opacity: 1,
+            display: { xs: 'none', md: 'block' },
+          }}
+        >
+          <source src={`${CONFIG.site.basePath}/assets/video/cases.mp4`} type="video/mp4" />
+        </Box>
+        {/* <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.8) 100%)',
+            zIndex: 1,
+            borderRadius: 2,
+          }}
+        /> */}
+        <Grid container spacing={{ xs: 4, md: 6 }} sx={{ position: 'relative', zIndex: 2 }}>
+          {ITEMS.map((item) => (
+            <Grid xs={12} md={6} key={item.title}>
+              <Box
+                component={m.div}
+                variants={varFade({ distance: 24 }).inUp}
+                gap={3}
+                display="flex"
+                sx={{ 
+                  borderRadius: 2, 
+                  padding: '40px 30px', 
+                  width: '100%', 
+                  height: '100%', 
+                  border: '1px solid', 
+                  borderColor: 'rgba(202,253,92,0.3)',
+                }}
+              >
+                <Stack spacing={4}>
+                  <Stack spacing={2}>
+                    <Typography variant="h5" component="h6" sx={{
+                      ...textGradient(`to right, #FFFFFF 0%, #CAFC60 100%`),
+                    }}>
+                      {item.title}
+                    </Typography>
+                    <Typography sx={{ color: 'text.secondary' }}>{item.description}</Typography>
+                  </Stack>
+                  <Stack spacing={2} direction="row">
+                    {item.items.map((itemItem) => (
+                      <Box sx={{ borderRadius: 2, padding: '6px 10px', backgroundColor: 'rgba(202,253,92,0.05)', border: '1px solid', borderColor: 'rgba(202,253,92,0.3)', width: 'fit-content' }}>
+                        <Typography sx={{ color: '#B8CE88', fontSize: '12px' }}>{itemItem}</Typography>
+                      </Box>
+                    ))}
+                  </Stack>
+                </Stack>
+              </Box>
+            </Grid>
+          ))}
+        </Grid>
+      </Box>
+    </>
   );
 
   return (
@@ -118,14 +120,12 @@ export function HomeCases({ sx, ...other }: StackProps) {
       {...other}
     >
       <MotionViewport>
-        {renderLines}
-
         <Container sx={{ position: 'relative' }}>
           <Box sx={{ position: 'relative', zIndex: 9 }}>
             {renderDescription}
           </Box>
 
-          <CircleSvg variants={varFade().in} sx={{ display: { xs: 'none', md: 'block' } }} />
+          {/* <CircleSvg variants={varFade().in} sx={{ display: { xs: 'none', md: 'block' } }} /> */}
         </Container>
       </MotionViewport>
     </Stack>
@@ -136,23 +136,39 @@ export function HomeCases({ sx, ...other }: StackProps) {
 
 const ITEMS = [
   {
-    icon: `${CONFIG.site.basePath}/assets/icons/home/ic-dao.svg`,
     title: 'Communities & DAOs',
     description: 'Audited smart contracts, anti-rug mechanisms, and liquidity locks protect your users.',
+    items: [
+      'Gaming communities',
+      'NFT projects',
+      'Social DAOs'
+    ],
   },
   {
-    icon: `${CONFIG.site.basePath}/assets/icons/home/ic-blockchain.svg`,
     title: 'Project Teams',
     description: 'White-label DEX for your project with built-in token economics and growth mechanisms.',
+    items: [
+      'DeFi protocols',
+      'L1 / L2 projects',
+      'GameFi platforms'
+    ],
   },
   {
-    icon: `${CONFIG.site.basePath}/assets/icons/home/ic-exchange.svg`,
     title: 'Regional Platforms',
     description: 'Create localized trading experiences with region-specific features and compliance.',
+    items: [
+      'Regional exchanges',
+      'Local communities',
+      'Geographic DAOs'
+    ],
   },
   {
-    icon: `${CONFIG.site.basePath}/assets/icons/home/ic-network.svg`,
     title: 'Influencers & KOLs',
     description: 'Monetize your audience with a branded DEX. Turn followers into traders and earn commission.',
+    items: [
+      'Crypto influencers',
+      'Trading educators',
+      'Content creators'
+    ],
   },
 ];
