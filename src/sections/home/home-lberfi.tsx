@@ -11,7 +11,6 @@ import Typography from '@mui/material/Typography';
 import { CONFIG } from 'src/config-global';
 import { varAlpha, stylesMode } from 'src/theme/styles';
 
-import { SvgColor } from 'src/components/svg-color';
 import { varFade, MotionViewport } from 'src/components/animate';
 
 import { SectionTitle } from './components/section-title';
@@ -20,15 +19,6 @@ import { CircleSvg, FloatLine, FloatPlusIcon } from './components/svg-elements';
 // ----------------------------------------------------------------------
 
 export function HomeLberfi({ sx, ...other }: StackProps) {
-  const renderLines = (
-    <>
-      <FloatPlusIcon sx={{ top: 72, left: 72 }} />
-      <FloatPlusIcon sx={{ bottom: 72, left: 72 }} />
-      <FloatLine sx={{ top: 80, left: 0 }} />
-      <FloatLine sx={{ bottom: 80, left: 0 }} />
-      <FloatLine vertical sx={{ top: 0, left: 80 }} />
-    </>
-  );
 
   const renderDescription = (
     <>
@@ -42,27 +32,66 @@ export function HomeLberfi({ sx, ...other }: StackProps) {
         <Box
           component={m.div}
           variants={varFade({ distance: 24 }).inUp}
-          sx={{ color: 'text.secondary',justifyContent: 'center' }}
+          sx={{ color: 'text.secondary', justifyContent: 'center' }}
           display="flex"
         >
           <Typography sx={{ color: 'text.secondary' }}>Not just a DEX builder. A complete growth platform designed to help you scale.</Typography>
         </Box>
       </Stack>
-      <Grid container spacing={{ xs: 4, md: 6 }}>
+      <Grid container spacing={{ xs: 3, md: 4 }}>
         {ITEMS.map((item) => (
           <Grid xs={12} md={4} key={item.title}>
             <Box
               component={m.div}
               variants={varFade({ distance: 24 }).inUp}
-              gap={3}
               display="flex"
+              flexDirection="column"
+              alignItems="center"
+              mb={3}
+              sx={{
+                borderRadius: 2,
+                padding: { xs: 3, md: 4 },
+                width: '100%',
+                height: '100%',
+                background: 'linear-gradient(180deg, #131411 0%, #0B0B0B 100%)',
+                border: '1px solid',
+                borderColor: 'divider',
+              }}
             >
-              <SvgColor src={item.icon} sx={{ width: 40, height: 40 }} />
-              <Stack spacing={1}>
-                <Typography variant="h5" component="h6">
+              <Box sx={{ background: 'linear-gradient(180deg, rgba(202, 253, 92, 0.1) 0%, rgba(87, 110, 37, 0.1) 100%)', borderRadius: 2, padding: 2, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Box
+                  component="img"
+                  src={item.icon}
+                  alt={item.title}
+                  sx={{
+                    width: 28,
+                    height: 28,
+                    objectFit: 'contain',
+                  }}
+                />
+              </Box>
+              <Stack spacing={1.5} sx={{ flexGrow: 1, textAlign: 'center', alignItems: 'center' }}>
+                <Typography
+                  variant="h5"
+                  component="h6"
+                  sx={{
+                    fontSize: { xs: '1rem', md: '1.25rem' },
+                    color: 'text.primary',
+                    textAlign: 'center'
+                  }}
+                >
                   {item.title}
                 </Typography>
-                <Typography sx={{ color: 'text.secondary' }}>{item.description}</Typography>
+                <Typography
+                  sx={{
+                    color: 'text.secondary',
+                    fontSize: { xs: '0.8125rem', md: '0.9375rem' },
+                    lineHeight: 1.6,
+                    textAlign: 'center'
+                  }}
+                >
+                  {item.description}
+                </Typography>
               </Stack>
             </Box>
           </Grid>
@@ -71,38 +100,7 @@ export function HomeLberfi({ sx, ...other }: StackProps) {
     </>
   );
 
-  const renderImg = (
-    <Stack
-      component={m.div}
-      variants={varFade({ distance: 24 }).inRight}
-      alignItems="center"
-      justifyContent="center"
-      sx={{ height: 1, position: 'relative' }}
-    >
-      <Box
-        sx={{
-          left: 0,
-          width: 720,
-          borderRadius: 2,
-          position: 'absolute',
-          bgcolor: 'background.default',
-          boxShadow: (theme) =>
-            `-40px 40px 80px 0px ${varAlpha(theme.vars.palette.grey['500Channel'], 0.16)}`,
-          [stylesMode.dark]: {
-            boxShadow: (theme) =>
-              `-40px 40px 80px 0px ${varAlpha(theme.vars.palette.common.blackChannel, 0.16)}`,
-          },
-        }}
-      >
-        {/* <Box
-          component="img"
-          alt="Home Chart"
-          src={`${CONFIG.site.basePath}/assets/images/home/home-chart.webp`}
-          sx={{ width: 720 }}
-        /> */}
-      </Box>
-    </Stack>
-  );
+
 
   return (
     <Stack
@@ -116,14 +114,12 @@ export function HomeLberfi({ sx, ...other }: StackProps) {
       {...other}
     >
       <MotionViewport>
-        {renderLines}
-
         <Container sx={{ position: 'relative' }}>
           <Box sx={{ position: 'relative', zIndex: 9 }}>
             {renderDescription}
           </Box>
 
-          <CircleSvg variants={varFade().in} sx={{ display: { xs: 'none', md: 'block' } }} />
+          {/* <CircleSvg variants={varFade().in} sx={{ display: { xs: 'none', md: 'block' } }} /> */}
         </Container>
       </MotionViewport>
     </Stack>

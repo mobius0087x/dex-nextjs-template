@@ -2,7 +2,7 @@ import type { StackProps } from '@mui/material/Stack';
 
 import { useRef } from 'react';
 import { m, useScroll, useSpring, useTransform } from 'framer-motion';
-
+import StartIcon from 'src/assets/icons/start-icon';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
@@ -16,7 +16,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { MotionViewport } from 'src/components/animate';
 
-import { SectionTitle } from './components/section-title';
+import { SectionSubtitle, SectionTitle } from './components/section-title';
 import { FloatLine, FloatPlusIcon } from './components/svg-elements';
 
 // ----------------------------------------------------------------------
@@ -81,31 +81,26 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
+                flexDirection: 'column',
                 p: { xs: 2, md: 0 }
               }}
             >
-              {mdUp && (
-                <MotionViewport>
-                  <FloatPlusIcon sx={{ top: 72, left: 72 }} />
-                  <FloatPlusIcon sx={{ bottom: 72, left: 72 }} />
-                  <FloatLine sx={{ top: 80, left: 0 }} />
-                  <FloatLine sx={{ bottom: 80, left: 0 }} />
-                  <FloatLine vertical sx={{ top: 0, left: 80 }} />
-                </MotionViewport>
-              )}
 
-              <Box 
+              <Box
                 component={m.div}
                 style={mdUp ? { opacity: firstCardOpacity, scale: firstCardScale } : {}}
-                sx={{ 
-                  position: mdUp ? 'absolute' : 'relative', 
-                  width: '100%', 
-                  display: 'flex', 
-                  justifyContent: 'center' 
+                sx={{
+                  position: mdUp ? 'absolute' : 'relative',
+                  width: '100%',
+                  height: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
                 }}
               >
-                <LeftCard 
-                  title="Your Token," 
+                <LeftCard
+                  title="Your Token,"
                   title2="Your Economy"
                   description="One-Click Native Token Deployment with built-in value accrual in minutes."
                   detailedDesc="Advanced utilities including staking mechanisms, governance modules, and cross-chain synchronization available in future releases."
@@ -122,12 +117,14 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
                 height: mdUp ? '200vh' : 'auto',
                 display: 'flex',
                 flexDirection: 'column',
+                bgcolor: 'grey.900',
+
               }}
             >
               <Box
                 component={m.div}
                 style={mdUp ? { opacity: section1Opacity } : {}}
-                sx={{ height: mdUp ? '100vh' : 'auto', display: 'flex', alignItems: 'center' }}
+                sx={{ height: mdUp ? '100vh' : 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'end' }}
               >
                 <RightContent steps={DEPLOY_STEPS} title="Deploy Your Token Infrastructure" subtitle="Launch a feature-complete token economy in 4 simple steps" />
               </Box>
@@ -155,17 +152,32 @@ function LeftCard({ title, title2, description, detailedDesc }: { title: string,
     <Stack
       sx={{
         width: '100%',
-        maxWidth: 520,
+        height: '100%',
+        // maxWidth: 520,
         p: { xs: 4, md: 12 },
-        borderRadius: 2,
+
         bgcolor: 'primary.main',
         color: 'primary.contrastText',
         textAlign: { xs: 'center', md: 'left' },
         boxShadow: theme.shadows[10],
+        display: 'flex',
+        alignItems: 'flex-start',
+        justifyContent: 'center',
+        flexDirection: 'column',
       }}
     >
+      <SectionSubtitle title="Token Deployment" />
+      <Stack spacing={0.5} direction="row" alignItems="center" sx={{ borderRadius: 4, backgroundColor: 'black', padding: '8px 12px', width: 'fit-content' }}>
+        <StartIcon />
+        <Typography
+          component={m.p}
+          variant="body2"
+          sx={{ color: 'primary.main' }}
+        >
+          Token Deployment
+        </Typography>
+      </Stack>
       <SectionTitle
-        caption="TOKEN DEPLOYMENT"
         title={title}
         txtGradient={title2}
         sx={{ textAlign: { xs: 'center', md: 'left' } }}
@@ -184,7 +196,7 @@ function LeftCard({ title, title2, description, detailedDesc }: { title: string,
           },
         }}
       />
-      <Box sx={{ mt: 3 }}>
+      <Box sx={{ mt: 3, textAlign: { xs: 'center', md: 'left' } }}>
         <Typography variant="h6" sx={{ color: varAlpha(theme.vars.palette.primary.contrastTextChannel, 0.8), fontWeight: 400, mb: 2 }}>
           {description}
         </Typography>
@@ -206,7 +218,8 @@ function RightContent({ steps, title, subtitle }: { steps: any[], title: string,
         width: '100%',
         pl: { md: 8 },
         pr: { md: 4 },
-        py: { xs: 8, md: 0 }
+        py: { xs: 8, md: 0 },
+
       }}
     >
       <Stack spacing={2} sx={{ mb: 5 }}>
