@@ -116,7 +116,7 @@ function ComponentsSelectionCard({
               justifyContent: 'center',
               minHeight: { xs: '48px', sm: '64px', md: '80px' },
             }}>
-              {selectedIcon}
+            {selectedIcon}
             </Box>
             <Typography
               variant="h4"

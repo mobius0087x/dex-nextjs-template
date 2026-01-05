@@ -138,10 +138,10 @@ export function Footer({ layoutQuery, sx }: FooterProps) {
                   <Stack
                     spacing={2}
                     sx={{
-                      width: 1,
+                    width: 1,
                       alignItems: { xs: 'center', [layoutQuery]: 'flex-start' },
-                    }}
-                  >
+                  }}
+                >
                     <Typography 
                       component="div" 
                       variant="overline"
@@ -149,24 +149,24 @@ export function Footer({ layoutQuery, sx }: FooterProps) {
                         fontSize: { xs: '0.7rem', sm: '0.75rem' },
                       }}
                     >
-                      {list.headline}
-                    </Typography>
+                    {list.headline}
+                  </Typography>
 
-                    {list.children.map((link) => (
-                      <Link
-                        key={link.name}
-                        component={RouterLink}
-                        href={link.href}
-                        color="inherit"
-                        variant="body2"
+                  {list.children.map((link) => (
+                    <Link
+                      key={link.name}
+                      component={RouterLink}
+                      href={link.href}
+                      color="inherit"
+                      variant="body2"
                         sx={{
                           fontSize: { xs: '0.875rem', sm: '0.875rem' },
                         }}
-                      >
-                        {link.name}
-                      </Link>
-                    ))}
-                  </Stack>
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
+                </Stack>
                 </Grid>
               ))}
             </Grid>
