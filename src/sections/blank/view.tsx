@@ -283,9 +283,9 @@ export function BlankView({ title }: { title: string }) {
           activeStep={activeStep} 
           orientation="vertical"
         >
-          {steps.map((step, index) => (
-            <Step key={step.label}>
-              <StepLabel>
+        {steps.map((step, index) => (
+          <Step key={step.label}>
+            <StepLabel>
                 <Typography 
                   variant="h5"
                   sx={{ 
@@ -295,30 +295,30 @@ export function BlankView({ title }: { title: string }) {
                 >
                   {step.label}
                 </Typography>
-              </StepLabel>
-              <StepContent>
-                <StepContentItem
-                  isFirst={index === 0}
-                  isLast={index === steps.length - 1}
-                  onNext={handleNext}
-                  onBack={handleBack}
+            </StepLabel>
+            <StepContent>
+              <StepContentItem
+                isFirst={index === 0}
+                isLast={index === steps.length - 1}
+                onNext={handleNext}
+                onBack={handleBack}
                   canContinue={stepValidation[index] ?? true}
-                >
-                  {(() => {
-                    const StepComponent = step.component;
-                    return (
-                      <StepComponent
-                        formData={formData}
-                        onFormDataChange={handleFormDataChange}
-                        onValidationChange={(isValid) => handleValidationChange(index, isValid)}
-                      />
-                    );
-                  })()}
-                </StepContentItem>
-              </StepContent>
-            </Step>
-          ))}
-        </Stepper>
+              >
+                {(() => {
+                  const StepComponent = step.component;
+                  return (
+                    <StepComponent
+                      formData={formData}
+                      onFormDataChange={handleFormDataChange}
+                      onValidationChange={(isValid) => handleValidationChange(index, isValid)}
+                    />
+                  );
+                })()}
+              </StepContentItem>
+            </StepContent>
+          </Step>
+        ))}
+      </Stepper>
       )}
       {activeStep === steps.length && (
         <Paper 
