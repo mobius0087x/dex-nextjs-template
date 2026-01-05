@@ -1,5 +1,24 @@
 // ----------------------------------------------------------------------
 
+export interface ColorItemData {
+  id: string;
+  label: string;
+  subtitle: string;
+  value: string;
+}
+
+export interface ThemeConfigData {
+  primaryColors?: ColorItemData[];
+  statusColors?: ColorItemData[];
+  baseColors?: ColorItemData[];
+  tradingColors?: ColorItemData[];
+  fillColors?: ColorItemData[];
+  fonts?: Record<string, unknown>;
+  radius?: Record<string, unknown>;
+  spacing?: Record<string, unknown>;
+  tradingView?: Record<string, unknown>;
+}
+
 export type FormData = {
   projectName: string;
   typeSelection?: string;
@@ -10,6 +29,7 @@ export type FormData = {
   slogan?: string;
   networks?: string[];
   repositoryName?: string;
+  themeConfig?: ThemeConfigData;
   [key: string]: unknown;
 };
 

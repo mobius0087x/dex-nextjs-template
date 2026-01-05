@@ -8,22 +8,18 @@ import Grid from '@mui/material/Grid';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import { useTheme } from '@mui/material/styles';
-import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import CardContent from '@mui/material/CardContent';
 import CardActionArea from '@mui/material/CardActionArea';
 
-import { useCopyToClipboard } from 'src/hooks/use-copy-to-clipboard';
-
-import { grey, primary } from 'src/theme/core';
 import { textGradient } from 'src/theme/styles';
 
 import { Upload } from 'src/components/upload';
-import { Iconify } from 'src/components/iconify';
 
 import { BooksIcon } from '../icon/books';
 import { StarsIcon } from '../icon/stars';
 import { NetworkSelection } from './network-selection';
+import { ThemeConfig } from './theme-config/theme-config';
 
 import type { StepComponentProps } from '../../types';
 
@@ -87,9 +83,9 @@ function BrandingCard({
       )}
       <CardActionArea onClick={supported ? onClick : undefined} disabled={!supported}>
         <CardContent>
-          <Stack 
-            spacing={{ xs: 2, sm: 4 }} 
-            direction={{ xs: 'column', sm: 'row' }} 
+          <Stack
+            spacing={{ xs: 2, sm: 4 }}
+            direction={{ xs: 'column', sm: 'row' }}
             sx={{ alignItems: { xs: 'center', sm: 'center' } }}
           >
             {selectedIcon}
@@ -145,7 +141,6 @@ const cardList = [
 
 export function Branding({ formData, onFormDataChange, onValidationChange }: StepComponentProps) {
   const selectedValue = formData?.branding || '1';
-  const { copy } = useCopyToClipboard();
   React.useEffect(() => {
     if (!formData?.branding) {
       onFormDataChange?.({ branding: '1' });
@@ -231,66 +226,16 @@ export function Branding({ formData, onFormDataChange, onValidationChange }: Ste
         <Stack />
       </Stack>
 
-      <Stack 
-        direction={{ xs: 'column', md: 'row' }} 
+      <Stack
+        direction={{ xs: 'column', md: 'row' }}
         spacing={{ xs: 3, md: 6 }}
-        sx={{ 
-          mt: 4, 
+        sx={{
+          mt: 4,
           alignItems: { xs: 'stretch', md: 'stretch' },
         }}
       >
         <Stack spacing={1} sx={{ width: '100%', display: 'flex' }}>
-          <Typography 
-            variant="h5"
-            sx={{ fontSize: { xs: '1.1rem', md: '1.5rem' } }}
-          >
-            Primary Brand Colors
-          </Typography>
-          <Box 
-            sx={{ 
-              display: 'flex', 
-              width: '100%', 
-              px: { xs: 2, md: 3 }, 
-              py: { xs: 1, md: 1.3 }, 
-              bgcolor: grey['800'], 
-              borderRadius: '10px', 
-              justifyContent: 'space-between', 
-              alignItems: 'center',
-              flexDirection: { xs: 'column', sm: 'row' },
-              gap: { xs: 1, sm: 0 },
-            }}
-          >
-            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-              <Box sx={{ width: '20px', height: '20px', borderRadius: '100%', backgroundColor: 'primary.main' }} />
-              <Typography 
-                variant="body1"
-                sx={{ fontSize: { xs: '0.875rem', md: '1rem' } }}
-              >
-                Main brand color
-              </Typography>
-            </Stack>
-            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-              <Typography 
-                variant="body1" 
-                color="text.secondary"
-                sx={{ 
-                  fontSize: { xs: '0.75rem', md: '1rem' },
-                  wordBreak: 'break-all',
-                }}
-              >
-                {primary.main}
-              </Typography>
-              <IconButton 
-                onClick={() => copy(primary.main)}
-                size="small"
-              >
-                <Iconify icon="mdi:content-copy" />
-              </IconButton>
-            </Stack>
-          </Box>
-        </Stack>
-        <Stack spacing={1} sx={{ width: '100%', display: 'flex' }}>
-          <Typography 
+          <Typography
             variant="h5"
             sx={{ fontSize: { xs: '1.1rem', md: '1.5rem' } }}
           >
@@ -301,11 +246,10 @@ export function Branding({ formData, onFormDataChange, onValidationChange }: Ste
             value={formData?.slogan || ''}
             placeholder="Enter slogan for your DEX"
             onChange={(e) => onFormDataChange?.({ slogan: e.target.value })}
-            size="small"
           />
         </Stack>
       </Stack>
-
+      <ThemeConfig formData={formData} onFormDataChange={onFormDataChange} />
       <NetworkSelection formData={formData} onFormDataChange={onFormDataChange} />
     </Box>
   );

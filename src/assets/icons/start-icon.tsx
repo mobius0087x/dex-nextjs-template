@@ -46,8 +46,8 @@ function StartIcon({ sx, ...other }: BoxProps) {
           d="M7.5 12.5C7.5 12.2239 7.27614 12 7 12C6.72386 12 6.5 12.2239 6.5 12.5C6.5 14.1569 5.15686 15.5 3.5 15.5C3.22386 15.5 3 15.7239 3 16C3 16.2761 3.22386 16.5 3.5 16.5C5.15686 16.5 6.5 17.8431 6.5 19.5C6.5 19.7761 6.72386 20 7 20C7.27614 20 7.5 19.7761 7.5 19.5C7.5 17.8431 8.84314 16.5 10.5 16.5C10.7761 16.5 11 16.2761 11 16C11 15.7239 10.7761 15.5 10.5 15.5C8.84314 15.5 7.5 14.1569 7.5 12.5Z"
           fill="#CAFD5C"
         />
-      </g>
-      <defs>
+  </g>
+  <defs>
         <linearGradient
           id="paint0_linear_141_24029"
           x1="3"
@@ -59,7 +59,7 @@ function StartIcon({ sx, ...other }: BoxProps) {
           <stop stopColor="#E59CFF" />
           <stop offset="0.5" stopColor="#BA9CFF" />
           <stop offset="1" stopColor="#9CB2FF" />
-        </linearGradient>
+    </linearGradient>
         <linearGradient
           id="paint1_linear_141_24029"
           x1="3"
@@ -71,7 +71,7 @@ function StartIcon({ sx, ...other }: BoxProps) {
           <stop stopColor="#E59CFF" />
           <stop offset="0.5" stopColor="#BA9CFF" />
           <stop offset="1" stopColor="#9CB2FF" />
-        </linearGradient>
+    </linearGradient>
         <linearGradient
           id="paint2_linear_141_24029"
           x1="3"
@@ -83,11 +83,11 @@ function StartIcon({ sx, ...other }: BoxProps) {
           <stop stopColor="#E59CFF" />
           <stop offset="0.5" stopColor="#BA9CFF" />
           <stop offset="1" stopColor="#9CB2FF" />
-        </linearGradient>
-        <clipPath id="clip0_141_24029">
-          <rect width="24" height="24" fill="white" />
-        </clipPath>
-      </defs>
+    </linearGradient>
+    <clipPath id="clip0_141_24029">
+      <rect width="24" height="24" fill="white" />
+    </clipPath>
+  </defs>
     </Box>
   );
 }
