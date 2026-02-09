@@ -152,6 +152,9 @@ export function HomeHero({ sx, ...other }: StackProps) {
           color="primary"
           size="large"
           variant="outlined"
+          href="https://dex.liberfi.io"
+          target="_blank"
+          rel="noopener"
           sx={{ borderRadius: '9999px', width: { xs: '100%', sm: 220 } }}
         >
           Watch Demo
