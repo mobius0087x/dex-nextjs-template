@@ -19,6 +19,7 @@ import { PerpDexIcon } from './icon/perp-dex';
 import { LaunchpadIcon } from './icon/launchpad';
 import { TokenRelatedIcon } from './icon/token-related';
 import { PredictionMarketIcon } from './icon/prediction-market';
+import { ComingSoonBadge } from './coming-soon-badge';
 
 import type { StepComponentProps } from '../types';
 
@@ -66,31 +67,7 @@ function ComponentsSelectionCard({
         },
       }}
     >
-      {!supported && (
-        <Box
-          sx={{
-            position: 'absolute',
-            top: { xs: 4, sm: 8 },
-            right: { xs: 4, sm: 8 },
-            zIndex: 10,
-            px: { xs: 0.5, sm: 1 },
-            py: { xs: 0.25, sm: 0.5 },
-            borderRadius: 1,
-            bgcolor: 'background.paper',
-          }}
-        >
-          <Typography 
-            variant="caption" 
-            sx={{ 
-              color: 'text.secondary', 
-              fontSize: { xs: '0.6rem', sm: '0.75rem' },
-              whiteSpace: 'nowrap',
-            }}
-          >
-            Coming soon...
-          </Typography>
-        </Box>
-      )}
+      {!supported && <ComingSoonBadge />}
       <CardActionArea 
         onClick={supported ? onClick : undefined} 
         disabled={!supported}

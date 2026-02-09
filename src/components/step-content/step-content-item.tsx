@@ -3,13 +3,10 @@
 import type { ReactNode } from 'react';
 
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
-
-import { paths } from 'src/routes/paths';
-import { useRouter } from 'src/routes/hooks/use-router';
 
 import { varAlpha } from 'src/theme/styles';
 
@@ -32,17 +29,8 @@ export function StepContentItem({
   onBack,
   canContinue = true,
 }: StepContentItemProps) {
-  const router = useRouter();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-
-  const handleNext = () => {
-    if (isLast) {
-      router.push(paths.dashboard.data);
-    } else {
-      onNext();
-    }
-  };
 
   return (
     <Box
@@ -57,41 +45,46 @@ export function StepContentItem({
       }}
     >
       {children}
-      <Stack
-        direction={{ xs: 'column', sm: 'row' }}
-        spacing={{ xs: 2, sm: 1 }}
-        sx={{ 
-          mt: 4, 
-          justifyContent: 'flex-end',
-          width: '100%',
-        }}
-      >
-        <Button
-          variant="contained"
-          onClick={handleNext}
-          disabled={!canContinue}
+      {(!isLast || !isFirst) && (
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          spacing={{ xs: 2, sm: 1 }}
           sx={{ 
-            order: { xs: 1, sm: 2 },
-            width: { xs: '100%', sm: 'auto' },
+            mt: 4, 
+            justifyContent: 'flex-end',
+            width: '100%',
           }}
-          color="primary"
-          fullWidth={isMobile}
         >
-          {isLast ? 'Finish' : 'Continue'}
-        </Button>
-        <Button 
-          disabled={isFirst} 
-          onClick={onBack} 
-          sx={{ 
-            order: { xs: 2, sm: 1 },
-            width: { xs: '100%', sm: 'auto' },
-          }} 
-          variant="outlined"
-          fullWidth={isMobile}
-        >
-          Back
-        </Button>
-      </Stack>
+          {!isLast && (
+            <Button
+              variant="contained"
+              onClick={onNext}
+              disabled={!canContinue}
+              sx={{ 
+                order: { xs: 1, sm: 2 },
+                width: { xs: '100%', sm: 'auto' },
+              }}
+              color="primary"
+              fullWidth={isMobile}
+            >
+              Continue
+            </Button>
+          )}
+          {!isFirst && (
+            <Button 
+              onClick={onBack} 
+              sx={{ 
+                order: { xs: 2, sm: 1 },
+                width: { xs: '100%', sm: 'auto' },
+              }} 
+              variant="outlined"
+              fullWidth={isMobile}
+            >
+              Back
+            </Button>
+          )}
+        </Stack>
+      )}
     </Box>
   );
 }

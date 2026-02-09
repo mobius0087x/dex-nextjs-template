@@ -1,22 +1,10 @@
 // ----------------------------------------------------------------------
 
-export interface ColorItemData {
-  id: string;
-  label: string;
-  subtitle: string;
-  value: string;
-}
-
 export interface ThemeConfigData {
-  primaryColors?: ColorItemData[];
-  statusColors?: ColorItemData[];
-  baseColors?: ColorItemData[];
-  tradingColors?: ColorItemData[];
-  fillColors?: ColorItemData[];
-  fonts?: Record<string, unknown>;
-  radius?: Record<string, unknown>;
-  spacing?: Record<string, unknown>;
-  tradingView?: Record<string, unknown>;
+  primary?: string;
+  primaryForeground?: string;
+  bullish?: string;
+  bearish?: string;
 }
 
 export type FormData = {
@@ -39,5 +27,6 @@ export type StepComponentProps = {
   formData?: FormData;
   onFormDataChange?: (data: Partial<FormData>) => void;
   onValidationChange?: (isValid: boolean) => void;
+  onBack?: () => void;
 };
 

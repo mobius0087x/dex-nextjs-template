@@ -14,6 +14,7 @@ import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
 import { useResponsive } from 'src/hooks/use-responsive';
+import { useRouter } from 'src/routes/hooks/use-router';
 
 import { textGradient, varAlpha } from 'src/theme/styles';
 import { CONFIG } from 'src/config-global';
@@ -32,6 +33,7 @@ const lgKey = 'lg';
 
 export function HomeHero({ sx, ...other }: StackProps) {
   const theme = useTheme();
+  const router = useRouter();
 
   const scroll = useScrollPercent();
 
@@ -140,6 +142,7 @@ export function HomeHero({ sx, ...other }: StackProps) {
           size="large"
           sx={{ borderRadius: '9999px', width: { xs: '100%', sm: 220 } }}
           variant="contained"
+          onClick={() => router.push('/dashboard')}
         >
           Start Building Free →
         </Button>
@@ -168,26 +171,33 @@ export function HomeHero({ sx, ...other }: StackProps) {
           backdropFilter: 'blur(35px)',
         }}
       >
-        <Grid container spacing={{ xs: 3, md: 5 }} sx={{
-          '& .MuiGrid-item': {
-            position: 'relative',
-            '&:not(:last-child)': {
-              borderRight: { md: '1px solid rgba(119, 145, 65, 0.5)' },
+        <Grid
+          container
+          spacing={{ xs: 3, md: 5 }}
+          sx={{
+            '& .MuiGrid-item': {
+              position: 'relative',
+              '&:not(:last-child)': {
+                borderRight: { md: '1px solid rgba(119, 145, 65, 0.5)' },
+              },
+              '&:nth-of-type(2n)': {
+                borderRight: { xs: 'none', md: '1px solid rgba(119, 145, 65, 0.5)' },
+              },
+              '&:nth-of-type(2n+1)': {
+                borderRight: {
+                  xs: '1px solid rgba(119, 145, 65, 0.5)',
+                  md: '1px solid rgba(119, 145, 65, 0.5)',
+                },
+              },
+              '&:nth-of-type(2)': {
+                borderRight: { xs: 'none', md: '1px solid rgba(119, 145, 65, 0.5)' },
+              },
+              '&:nth-of-type(4)': {
+                borderRight: 'none',
+              },
             },
-            '&:nth-of-type(2n)': {
-              borderRight: { xs: 'none', md: '1px solid rgba(119, 145, 65, 0.5)' },
-            },
-            '&:nth-of-type(2n+1)': {
-              borderRight: { xs: '1px solid rgba(119, 145, 65, 0.5)', md: '1px solid rgba(119, 145, 65, 0.5)' },
-            },
-            '&:nth-of-type(2)': {
-              borderRight: { xs: 'none', md: '1px solid rgba(119, 145, 65, 0.5)' },
-            },
-            '&:nth-of-type(4)': {
-              borderRight: 'none',
-            },
-          },
-        }}>
+          }}
+        >
           {[
             { label: 'From idea to launch', value: '10 Mins' },
             { label: 'Upfront cost', value: 'Free' },
@@ -212,7 +222,7 @@ export function HomeHero({ sx, ...other }: StackProps) {
 
                 <m.div variants={varFade({ distance: 24 }).inUp}>
                   <Typography
-                    color='primary'
+                    color="primary"
                     sx={{
                       fontWeight: '500',
                       fontSize: { xs: 24, md: 40 },
@@ -228,7 +238,6 @@ export function HomeHero({ sx, ...other }: StackProps) {
             </Grid>
           ))}
         </Grid>
-
       </Stack>
     </MInview>
   );

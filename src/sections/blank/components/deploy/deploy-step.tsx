@@ -15,8 +15,9 @@ import { StepContentItem } from 'src/components/step-content';
 
 import { DeployDex } from './step-deploy/deploy-dex';
 import { ConnectGithub } from './step-github/connect-github';
-import { VercelConnection } from './step-vercel/vercel-connection';
 import { ConfigurePrivy } from './step-privy/configure-privy';
+import { VercelConnection } from './step-vercel/vercel-connection';
+import { ConfigureChainStream } from './step-chainstream/configure-chainstream';
 
 import type { StepComponentProps } from '../../types';
 
@@ -25,13 +26,18 @@ import type { StepComponentProps } from '../../types';
 const steps = [
   {
     label: 'GitHub Authorization',
-    description: 'Connect your GitHub account and fork the template',
+    description: 'Connect your GitHub account',
     component: ConnectGithub,
   },
   {
     label: 'Vercel Connection',
     description: 'Connect to Vercel for automated deployment',
     component: VercelConnection,
+  },
+  {
+    label: 'Configure ChainStream',
+    description: 'Real-time market data and trading infrastructure',
+    component: ConfigureChainStream,
   },
   {
     label: 'Configure Privy Identity',
@@ -47,7 +53,7 @@ const steps = [
 
 // ----------------------------------------------------------------------
 
-export function DeployStep({ formData, onFormDataChange }: StepComponentProps) {
+export function DeployStep({ formData, onFormDataChange, onBack }: StepComponentProps) {
   const [activeStep, setActiveStep] = useState(0);
   const [stepValidation, setStepValidation] = useState<boolean[]>([false]);
 
@@ -56,7 +62,12 @@ export function DeployStep({ formData, onFormDataChange }: StepComponentProps) {
   };
 
   const handleBack = () => {
-    setActiveStep((prevActiveStep) => prevActiveStep - 1);
+    if (activeStep === 0) {
+      // First sub-step: go back to previous outer step
+      onBack?.();
+    } else {
+      setActiveStep((prevActiveStep) => prevActiveStep - 1);
+    }
   };
 
   const handleFormDataChange = useCallback(
@@ -104,7 +115,7 @@ export function DeployStep({ formData, onFormDataChange }: StepComponentProps) {
             </StepLabel>
             <StepContent>
               <StepContentItem
-                isFirst={index === 0}
+                isFirst={false}
                 isLast={index === steps.length - 1}
                 onNext={handleNext}
                 onBack={handleBack}

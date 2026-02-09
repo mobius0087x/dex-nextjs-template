@@ -3,19 +3,19 @@
 import React, { useMemo } from 'react';
 
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
-import CardActionArea from '@mui/material/CardActionArea';
-import CardContent from '@mui/material/CardContent';
 import Grid from '@mui/material/Grid';
 import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
 import { useTheme } from '@mui/material/styles';
+import Typography from '@mui/material/Typography';
+import CardContent from '@mui/material/CardContent';
+import CardActionArea from '@mui/material/CardActionArea';
 
 import { textGradient } from 'src/theme/styles';
 
 import { DexIcon } from './icon/dex';
 import { BotIcon } from './icon/bot';
+import { ComingSoonBadge } from './coming-soon-badge';
 
 import type { StepComponentProps } from '../types';
 
@@ -27,6 +27,7 @@ type TypeSelectionCardProps = {
   icon: React.ReactNode;
   buttons?: string[][];
   selected?: boolean;
+  comingSoon?: boolean;
   onClick?: () => void;
 };
 
@@ -36,6 +37,7 @@ function TypeSelectionCard({
   icon,
   buttons,
   selected = false,
+  comingSoon = false,
   onClick,
 }: TypeSelectionCardProps) {
   const theme = useTheme();
@@ -51,16 +53,19 @@ function TypeSelectionCard({
   return (
     <Card
       sx={{
+        position: 'relative',
         border: selected
           ? `2px solid ${theme.palette.primary.main}`
           : `1px solid ${theme.vars.palette.divider}`,
         transition: 'all 0.3s ease',
+        opacity: comingSoon ? 0.6 : 1,
         '&:hover': {
-          borderColor: theme.palette.primary.main,
+          borderColor: comingSoon ? undefined : theme.palette.primary.main,
         },
       }}
     >
-      <CardActionArea onClick={onClick}>
+      {comingSoon && <ComingSoonBadge />}
+      <CardActionArea onClick={onClick} disabled={comingSoon}>
         <CardContent>
           <Stack spacing={2} sx={{ alignItems: 'center' }}>
             <Typography
@@ -94,28 +99,28 @@ function TypeSelectionCard({
                 spacing={1}
               >
                 {buttonRow.map((buttonText, btnIndex) => (
-                  <Button
+                  <Box
                     key={btnIndex}
-                    fullWidth
-                    size="medium"
-                    variant="outlined"
-                    disabled={!selected}
                     sx={{
+                      width: '100%',
+                      py: 0.75,
+                      px: { xs: 1, sm: 2 },
+                      border: '1px solid',
                       borderColor: selected ? 'primary.main' : 'divider',
+                      borderRadius: 1,
                       color: selected ? 'primary.main' : 'text.disabled',
                       whiteSpace: { xs: 'normal', sm: 'nowrap' },
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
                       fontSize: { xs: '0.75rem', sm: '0.875rem' },
-                      px: { xs: 1, sm: 2 },
-                      '&.Mui-disabled': {
-                        borderColor: selected ? 'primary.main' : 'divider',
-                        color: selected ? 'primary.main' : 'text.disabled',
-                      },
+                      fontWeight: 500,
+                      textAlign: 'center',
+                      lineHeight: 1.75,
+                      transition: 'all 0.3s ease',
                     }}
                   >
                     {buttonText}
-                  </Button>
+                  </Box>
                 ))}
               </Stack>
             ))}
@@ -146,6 +151,7 @@ const cardList = [
     description: 'Available Components',
     value: 'bot',
     icon: <BotIcon />,
+    comingSoon: true,
     buttons: [
       ['Signal Channel', 'Twitter Tracking'],
       ['Referral', 'On-chain RedPacket'],
@@ -189,16 +195,17 @@ export function TypeSelection({ formData, onFormDataChange, onValidationChange }
               icon={card.icon}
               buttons={card.buttons}
               selected={selectedValue === card.value}
+              comingSoon={card.comingSoon}
               onClick={() => handleCardClick(card.value)}
             />
           </Grid>
         ))}
         <Grid item xs={12} md={4}>
-          <Card sx={{ height: '100%' }}>
+          <Card sx={{ height: '100%', position: 'relative', opacity: 0.6 }}>
+            <ComingSoonBadge />
             <CardContent sx={{ height: '100%' }}>
               <Stack spacing={2} sx={{ alignItems: 'center', height: '100%', justifyContent: 'center' }}>
                 <Typography variant="h5">More Creation</Typography>
-                <Typography variant="body1">Coming soon...</Typography>
               </Stack>
             </CardContent>
           </Card>

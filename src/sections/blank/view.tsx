@@ -12,15 +12,21 @@ import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import StepContent from '@mui/material/StepContent';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import CircularProgress from '@mui/material/CircularProgress';
+
+import { useDeployment } from 'src/hooks/use-deployment';
+import { useOAuthState } from 'src/hooks/use-oauth-state';
+import { useDeploymentStatus } from 'src/hooks/use-deployment-status';
 
 import { DashboardContent } from 'src/layouts/dashboard';
 
 import { StepContentItem } from 'src/components/step-content';
 
-import { Payment } from './components/payment';
+// import { Payment } from './components/payment';
 import { Branding } from './components/branding';
 import { DeployStep } from './components/deploy';
-import { FeeReferral } from './components/fee-referral';
+import { DeploymentDetail } from './components/deployment-detail';
+// import { FeeReferral } from './components/fee-referral';
 import { ProjectName, TypeSelection, ComponentsSelection } from './components';
 
 import type { FormData } from './types';
@@ -44,14 +50,14 @@ const steps = [
     label: 'Branding',
     component: Branding,
   },
-  {
-    label: 'Fee & Referral Setting',
-    component: FeeReferral,
-  },
-  {
-    label: 'Payment',
-    component: Payment,
-  },
+  // {
+  //   label: 'Fee & Referral Setting',
+  //   component: FeeReferral,
+  // },
+  // {
+  //   label: 'Payment',
+  //   component: Payment,
+  // },
   {
     label: 'Deploy',
     component: DeployStep,
@@ -63,10 +69,52 @@ export function BlankView({ title }: { title: string }) {
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const stepperScrollRef = useRef<HTMLDivElement>(null);
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const oauthStateGenerated = useRef(false);
+
+  // Deployment query
+  const { deployment, loading: deploymentLoading, refetch: refetchDeployment } = useDeployment();
+
+  // Deployment status (OAuth connection status)
+  const { status: deploymentStatus, refetch: refetchDeploymentStatus } = useDeploymentStatus();
+
+  // OAuth state for GitHub and Vercel
+  const githubOAuth = useOAuthState('github');
+  const vercelOAuth = useOAuthState('vercel');
+
+  // Generate OAuth states sequentially to avoid session race condition.
+  // express-session reads/writes the whole session per request, so parallel
+  // POST /auth/oauth/state calls would overwrite each other's state.
+  useEffect(() => {
+    if (!deploymentLoading && !deployment && !oauthStateGenerated.current) {
+      oauthStateGenerated.current = true;
+      githubOAuth
+        .generateAsync()
+        .then((state) => {
+          setFormData((prev) => ({ ...prev, githubOAuthState: state }));
+          return vercelOAuth.generateAsync();
+        })
+        .then((state) => {
+          setFormData((prev) => ({ ...prev, vercelOAuthState: state }));
+        });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [deploymentLoading, deployment]);
+
+  // Sync deployment status into formData so child components can read it
+  useEffect(() => {
+    if (deploymentStatus) {
+      setFormData((prev) => ({
+        ...prev,
+        deploymentStatus,
+        refetchDeploymentStatus,
+      }));
+    }
+  }, [deploymentStatus, refetchDeploymentStatus]);
   
   const [activeStep, setActiveStep] = useState(0);
   const [formData, setFormData] = useState<FormData>({
     projectName: '',
+    typeSelection: 'dex',
     componentsSelection: '1',
     branding: '1',
     networks: ['ethereum'],
@@ -75,7 +123,7 @@ export function BlankView({ title }: { title: string }) {
     primaryLogo: null,
   });
   const [stepValidation, setStepValidation] = useState<boolean[]>(
-    new Array(steps.length).fill(false).map((_, index) => index >= 2)
+    new Array(steps.length).fill(false).map((_, index) => index >= 1)
   );
 
   const handleNext = () => {
@@ -118,6 +166,7 @@ export function BlankView({ title }: { title: string }) {
     setActiveStep(0);
     setFormData({
       projectName: '',
+      typeSelection: 'dex',
       componentsSelection: '1',
       branding: '1',
       networks: ['ethereum'],
@@ -126,7 +175,7 @@ export function BlankView({ title }: { title: string }) {
       primaryLogo: null,
     });
     setStepValidation(
-      new Array(steps.length).fill(false).map((_, index) => index >= 2)
+      new Array(steps.length).fill(false).map((_, index) => index >= 1)
     );
   };
 
@@ -170,6 +219,27 @@ export function BlankView({ title }: { title: string }) {
     }
   }, [activeStep, isMobile]);
 
+  // Loading state while checking deployment
+  if (deploymentLoading) {
+    return (
+      <DashboardContent maxWidth="xl">
+        <Box display="flex" justifyContent="center" alignItems="center" sx={{ minHeight: 400 }}>
+          <CircularProgress />
+        </Box>
+      </DashboardContent>
+    );
+  }
+
+  // If user already has a deployment, show deployment details
+  if (deployment) {
+    return (
+      <DashboardContent>
+        <DeploymentDetail deployment={deployment} onRefresh={() => refetchDeployment()} />
+      </DashboardContent>
+    );
+  }
+
+  // No deployment found, show the creation form
   return (
     <DashboardContent maxWidth="xl">
       {isMobile ? (
@@ -259,7 +329,7 @@ export function BlankView({ title }: { title: string }) {
           </Box>
           <Box>
             <StepContentItem
-              isFirst={activeStep === 0}
+              isFirst={activeStep === 0 || activeStep === steps.length - 1}
               isLast={activeStep === steps.length - 1}
               onNext={handleNext}
               onBack={handleBack}
@@ -272,6 +342,7 @@ export function BlankView({ title }: { title: string }) {
                     formData={formData}
                     onFormDataChange={handleFormDataChange}
                     onValidationChange={(isValid) => handleValidationChange(activeStep, isValid)}
+                    onBack={handleBack}
                   />
                 );
               })()}
@@ -298,7 +369,7 @@ export function BlankView({ title }: { title: string }) {
             </StepLabel>
             <StepContent>
               <StepContentItem
-                isFirst={index === 0}
+                isFirst={index === 0 || index === steps.length - 1}
                 isLast={index === steps.length - 1}
                 onNext={handleNext}
                 onBack={handleBack}
@@ -311,6 +382,7 @@ export function BlankView({ title }: { title: string }) {
                       formData={formData}
                       onFormDataChange={handleFormDataChange}
                       onValidationChange={(isValid) => handleValidationChange(index, isValid)}
+                      onBack={handleBack}
                     />
                   );
                 })()}

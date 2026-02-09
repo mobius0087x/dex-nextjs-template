@@ -1,27 +1,70 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import React, { useRef, useMemo, useEffect, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Grid from '@mui/material/Grid';
 import Stack from '@mui/material/Stack';
+import Tooltip from '@mui/material/Tooltip';
 import TextField from '@mui/material/TextField';
 import { useTheme } from '@mui/material/styles';
+import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import CardContent from '@mui/material/CardContent';
+import InputAdornment from '@mui/material/InputAdornment';
 import CardActionArea from '@mui/material/CardActionArea';
 
 import { textGradient } from 'src/theme/styles';
 
 import { Upload } from 'src/components/upload';
+import { Iconify } from 'src/components/iconify';
 
 import { BooksIcon } from '../icon/books';
 import { StarsIcon } from '../icon/stars';
-import { NetworkSelection } from './network-selection';
+import { LogoPicker } from './logo-picker';
+import { ComingSoonBadge } from '../coming-soon-badge';
+// import { NetworkSelection } from './network-selection';
 import { ThemeConfig } from './theme-config/theme-config';
 
 import type { StepComponentProps } from '../../types';
+
+// ----------------------------------------------------------------------
+
+const DEX_SLOGANS = [
+  'Trade Smarter, Not Harder',
+  'Swap Anything, Anytime',
+  'Your Gateway to DeFi',
+  'Decentralized. Unstoppable. Yours.',
+  'Where Liquidity Meets Innovation',
+  'Trade Without Limits',
+  'The Future of Trading is Here',
+  'Powering the Next Wave of DeFi',
+  'Seamless Swaps, Maximum Returns',
+  'Built for Traders, by Traders',
+  'Unlock the Power of Decentralized Trading',
+  'Fast. Secure. Permissionless.',
+  'Redefining On-Chain Trading',
+  'Swap with Confidence',
+  'Your DEX, Your Rules',
+  'Trade Freely, Trade Fairly',
+  'DeFi Made Simple',
+  'The Liquidity Hub for Web3',
+  'Next-Gen Decentralized Exchange',
+  'Borderless Trading for Everyone',
+  'Own Your Trades, Own Your Future',
+  'Where Every Swap Counts',
+  'Liquidity Without Boundaries',
+  'Trade at the Speed of Light',
+  'Empowering Decentralized Markets',
+];
+
+function getRandomSlogan(currentSlogan?: string): string {
+  const available = DEX_SLOGANS.filter((s) => s !== currentSlogan);
+  return available[Math.floor(Math.random() * available.length)];
+}
+
+// ----------------------------------------------------------------------
 
 type TypeSelectionCardProps = {
   title: string;
@@ -64,23 +107,7 @@ function BrandingCard({
         },
       }}
     >
-      {!supported && (
-        <Box
-          sx={{
-            position: 'absolute',
-            top: 8,
-            right: 8,
-            zIndex: 1,
-            px: 1,
-            py: 0.5,
-            borderRadius: 1,
-          }}
-        >
-          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.75rem' }}>
-            Coming soon...
-          </Typography>
-        </Box>
-      )}
+      {!supported && <ComingSoonBadge />}
       <CardActionArea onClick={supported ? onClick : undefined} disabled={!supported}>
         <CardContent>
           <Stack
@@ -141,9 +168,24 @@ const cardList = [
 
 export function Branding({ formData, onFormDataChange, onValidationChange }: StepComponentProps) {
   const selectedValue = formData?.branding || '1';
-  React.useEffect(() => {
+  const initializedRef = useRef(false);
+
+  useEffect(() => {
+    if (initializedRef.current) return;
+    initializedRef.current = true;
+
+    const updates: Record<string, unknown> = {};
     if (!formData?.branding) {
-      onFormDataChange?.({ branding: '1' });
+      updates.branding = '1';
+    }
+    if (!formData?.dexDisplayName && formData?.projectName) {
+      updates.dexDisplayName = formData.projectName;
+    }
+    if (!formData?.slogan) {
+      updates.slogan = getRandomSlogan();
+    }
+    if (Object.keys(updates).length > 0) {
+      onFormDataChange?.(updates);
     }
     onValidationChange?.(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -154,11 +196,16 @@ export function Branding({ formData, onFormDataChange, onValidationChange }: Ste
     onValidationChange?.(true);
   };
 
+  const handleRandomSlogan = useCallback(() => {
+    onFormDataChange?.({ slogan: getRandomSlogan(formData?.slogan as string) });
+  }, [onFormDataChange, formData?.slogan]);
+
   const handleDropSingleFile = React.useCallback(
     (acceptedFiles: File[]) => {
       const newFile = acceptedFiles[0];
       if (newFile) {
-        onFormDataChange?.({ primaryLogo: newFile });
+        // Clear preset selection when uploading a custom logo
+        onFormDataChange?.({ primaryLogo: newFile, selectedLogoId: null });
       }
     },
     [onFormDataChange]
@@ -222,8 +269,26 @@ export function Branding({ formData, onFormDataChange, onValidationChange }: Ste
         <Typography variant="h5">
           Primary Logo
         </Typography>
-        <Upload value={formData?.primaryLogo || ''} onDrop={handleDropSingleFile} onDelete={() => onFormDataChange?.({ primaryLogo: null })} />
-        <Stack />
+        <Upload
+          value={formData?.primaryLogo || ''}
+          onDrop={handleDropSingleFile}
+          onDelete={() => onFormDataChange?.({ primaryLogo: null, selectedLogoId: null })}
+          sx={{
+            // Constrain preview area for logo icons
+            '& > div:first-of-type': formData?.primaryLogo
+              ? { padding: '80px 0', minHeight: 200, maxHeight: 260 }
+              : {},
+            '& img': {
+              objectFit: 'contain !important' as any,
+            },
+          }}
+        />
+        <LogoPicker
+          selectedLogoId={(formData?.selectedLogoId as string) || undefined}
+          onSelect={(logoId, dataUri) =>
+            onFormDataChange?.({ selectedLogoId: logoId, primaryLogo: dataUri })
+          }
+        />
       </Stack>
 
       <Stack
@@ -246,11 +311,22 @@ export function Branding({ formData, onFormDataChange, onValidationChange }: Ste
             value={formData?.slogan || ''}
             placeholder="Enter slogan for your DEX"
             onChange={(e) => onFormDataChange?.({ slogan: e.target.value })}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <Tooltip title="Random slogan">
+                    <IconButton onClick={handleRandomSlogan} edge="end">
+                      <Iconify icon="mdi:dice-multiple-outline" width={22} />
+                    </IconButton>
+                  </Tooltip>
+                </InputAdornment>
+              ),
+            }}
           />
         </Stack>
       </Stack>
       <ThemeConfig formData={formData} onFormDataChange={onFormDataChange} />
-      <NetworkSelection formData={formData} onFormDataChange={onFormDataChange} />
+      {/* <NetworkSelection formData={formData} onFormDataChange={onFormDataChange} /> */}
     </Box>
   );
 }

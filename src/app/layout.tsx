@@ -11,6 +11,7 @@ import { getInitColorSchemeScript } from 'src/theme/color-scheme-script';
 
 import { ProgressBar } from 'src/components/progress-bar';
 import { PageLoading } from 'src/components/loading-screen';
+import { QueryProvider } from 'src/components/query-provider';
 import { MotionLazy } from 'src/components/animate/motion-lazy';
 import { detectSettings } from 'src/components/settings/server';
 import { SettingsDrawer, defaultSettings, SettingsProvider } from 'src/components/settings';
@@ -84,20 +85,22 @@ export default async function RootLayout({ children }: Props) {
         {/* NOTE: JWT AuthProvider is disabled, using simple mock Provider to avoid errors */}
         {/* Can be replaced with wallet connection Provider later */}
         <AuthProvider>
-          <SettingsProvider
-            settings={settings}
-            caches={CONFIG.isStaticExport ? 'localStorage' : 'cookie'}
-          >
-            <ThemeProvider>
-              <PageLoading>
-                <MotionLazy>
-                  <ProgressBar />
-                  <SettingsDrawer />
-                  {children}
-                </MotionLazy>
-              </PageLoading>
-            </ThemeProvider>
-          </SettingsProvider>
+          <QueryProvider>
+            <SettingsProvider
+              settings={settings}
+              caches={CONFIG.isStaticExport ? 'localStorage' : 'cookie'}
+            >
+              <ThemeProvider>
+                <PageLoading>
+                  <MotionLazy>
+                    <ProgressBar />
+                    <SettingsDrawer />
+                    {children}
+                  </MotionLazy>
+                </PageLoading>
+              </ThemeProvider>
+            </SettingsProvider>
+          </QueryProvider>
         </AuthProvider>
       </body>
     </html>

@@ -34,6 +34,9 @@ export type ConfigValue = {
   auth0: { clientId: string; domain: string; callbackUrl: string };
   supabase: { url: string; key: string };
   privy: { appId: string };
+  github: { clientId: string };
+  vercel: { clientId: string; integrationSlug: string };
+  deployment: { defaultTemplateId: string };
 };
 
 // ----------------------------------------------------------------------
@@ -103,5 +106,24 @@ export const CONFIG: ConfigValue = {
    */
   privy: {
     appId: process.env.NEXT_PUBLIC_PRIVY_APP_ID ?? '',
+  },
+  /**
+   * GitHub OAuth
+   */
+  github: {
+    clientId: process.env.NEXT_PUBLIC_GITHUB_CLIENT_ID ?? '',
+  },
+  /**
+   * Vercel OAuth
+   */
+  vercel: {
+    clientId: process.env.NEXT_PUBLIC_VERCEL_CLIENT_ID ?? '',
+    integrationSlug: process.env.NEXT_PUBLIC_VERCEL_INTEGRATION_SLUG ?? '',
+  },
+  /**
+   * Deployment
+   */
+  deployment: {
+    defaultTemplateId: process.env.NEXT_PUBLIC_DEFAULT_TEMPLATE_ID ?? '',
   },
 };
