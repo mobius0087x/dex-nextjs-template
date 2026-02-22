@@ -26,7 +26,7 @@ export const Logo = forwardRef<HTMLDivElement, LogoProps>(
       <Box
         alt="logo"
         component="img"
-        src={`${CONFIG.site.basePath}/logo/logo-full.svg`}
+        src={`${CONFIG.site.basePath}/logo/logo-full.png`}
         width={width}
         height={height}
         sx={{ width: '100%', height: '100%', objectFit: 'contain' }}
