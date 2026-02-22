@@ -84,7 +84,7 @@ export function ConfigureChainStream({
                   sx={{ fontSize: { xs: '0.875rem', md: '1rem' } }}
                 >
                   Go to the{' '}
-                  <Link href="https://dex.chainstream.io" target="_blank" underline="always">
+                  <Link href="https://chainstream.io" target="_blank" underline="always">
                     ChainStream Dashboard
                   </Link>{' '}
                   to create your developer account.
