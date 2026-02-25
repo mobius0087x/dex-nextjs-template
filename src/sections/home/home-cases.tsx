@@ -94,7 +94,7 @@ export function HomeCases({ sx, ...other }: StackProps) {
                   </Stack>
                   <Stack spacing={2} direction="row">
                     {item.items.map((itemItem) => (
-                      <Box sx={{ borderRadius: 2, padding: '6px 10px', backgroundColor: 'rgba(202,253,92,0.05)', border: '1px solid', borderColor: 'rgba(202,253,92,0.3)', width: 'fit-content' }}>
+                      <Box key={itemItem} sx={{ borderRadius: 2, padding: '6px 10px', backgroundColor: 'rgba(202,253,92,0.05)', border: '1px solid', borderColor: 'rgba(202,253,92,0.3)', width: 'fit-content' }}>
                         <Typography sx={{ color: '#B8CE88', fontSize: '12px' }}>{itemItem}</Typography>
                       </Box>
                     ))}

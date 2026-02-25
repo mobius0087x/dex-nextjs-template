@@ -120,7 +120,7 @@ export function HeaderBase({
             )}
 
             {/* -- Logo -- */}
-            <Logo data-slot="logo" />
+            <Logo data-slot="logo" sx={{ height: { xs: 28, md: 36 } }} />
 
             {/* -- Divider -- */}
             <StyledDivider data-slot="divider" />
