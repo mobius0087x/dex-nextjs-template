@@ -29,7 +29,7 @@ export function HomeCases({ sx, ...other }: StackProps) {
           title=""
           center
           txtGradient="Liberfi is for..."
-          description="Whether you're a community, project, influencer, or entrepreneur - Liberfi empowers you to build your own trading ecosystem"
+          description="Whether you're a community, project, influencer, or entrepreneur — Liberfi empowers you to build your own trading ecosystem."
           sx={{ textAlign: 'center' }}
         />
       </Box>
@@ -137,7 +137,7 @@ export function HomeCases({ sx, ...other }: StackProps) {
 const ITEMS = [
   {
     title: 'Communities & DAOs',
-    description: 'Audited smart contracts, anti-rug mechanisms, and liquidity locks protect your users.',
+    description: 'Launch a community-owned DEX with built-in token economics and governance.',
     items: [
       'Gaming communities',
       'NFT projects',
@@ -159,7 +159,6 @@ const ITEMS = [
     items: [
       'Regional exchanges',
       'Local communities',
-      'Geographic DAOs'
     ],
   },
   {

@@ -102,8 +102,8 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
                 <LeftCard
                   title="Your Token,"
                   title2="Your Economy"
-                  description="One-Click Native Token Deployment with built-in value accrual in minutes."
-                  detailedDesc="Advanced utilities including staking mechanisms, governance modules, and cross-chain synchronization available in future releases."
+                  description="One-click token launch with automated buyback mechanics, in minutes."
+                  detailedDesc="Staking, governance & cross-chain — coming soon."
                 />
               </Box>
             </Box>
@@ -134,7 +134,7 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
                 style={mdUp ? { opacity: section2Opacity } : {}}
                 sx={{ height: mdUp ? '100vh' : 'auto', display: 'flex', alignItems: 'center' }}
               >
-                <RightContent steps={FEATURES_STEPS} title="What You Get" subtitle="Based on our Feature-rich Token Launch Tools, you will receive" />
+                <RightContent steps={FEATURES_STEPS} title="What's included:" subtitle="" />
               </Box>
             </Box>
           </Grid>
@@ -291,39 +291,39 @@ const DEPLOY_STEPS = [
   {
     number: 1,
     title: 'Configure Parameters',
-    description: 'Define token specifications including name, symbol, and total supply. Configure buyback ratio with default 20% allocation.',
+    description: 'Define token name, symbol, and total supply. Set buyback ratio with default 20% allocation.',
   },
   {
     number: 2,
     title: 'Initialize Liquidity',
-    description: 'Deposit USDC to designated contract address. Smart contract validates deposited amount before proceeding.',
+    description: 'Deposit USDC to designated contract. Smart contract validates amount before proceeding.',
   },
   {
     number: 3,
     title: 'Automated Deployment',
-    description: 'Liberfi autonomously deploys smart contract, generates token address, and injects liquidity with time-lock.',
+    description: 'Smart contract deploys automatically — generates token address and injects liquidity with time-lock.',
   },
   {
     number: 4,
     title: 'Verification & Testing',
-    description: 'Execute comprehensive testing including buyback validation and system integrity audit before launch.',
+    description: 'Run buyback validation and system integrity audit before launch.',
   },
 ];
 
 const FEATURES_STEPS = [
   {
     number: 1,
-    title: 'Well-Managed Token Infra',
-    description: 'Industry-leading security team ensures battle-tested contracts. Seamless upgrade and synchronization support solves deployment complexity.',
+    title: 'Production-Ready Token Contracts',
+    description: 'Battle-tested contracts with seamless upgrade and synchronization support.',
   },
   {
     number: 2,
     title: 'Transparent Tokenomics',
-    description: 'Monitor your token economy with live analytics. Track buyback volumes, burn amounts, and price trends.',
+    description: 'Live analytics — track buyback volumes, burn amounts, and price trends.',
   },
   {
     number: 3,
     title: 'Aligned Incentives',
-    description: 'Your token becomes the heartbeat of your DEX. Token holders benefit directly from platform success.',
+    description: 'Your token captures value from every trade on your DEX.',
   },
 ];

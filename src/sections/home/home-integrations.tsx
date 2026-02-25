@@ -26,7 +26,7 @@ export function HomeIntegrations({ sx, ...other }: StackProps) {
       description={
         <>
           <Box component="span" sx={{ mb: 1, display: 'block' }}>
-            Advanced dashboard for DEX metrics, referral analysis, and broker monitoring.
+            Advanced dashboard for DEX metrics, referral performance, and platform insights.
           </Box>
           {/* <Box
             component="span"

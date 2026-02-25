@@ -41,7 +41,7 @@ export function HomeHighlightFeatures({ sx, ...other }: StackProps) {
             alignItems={{ xs: 'center', md: 'flex-start' }}
             sx={{ textAlign: { xs: 'center', md: 'left' } }}
           >
-            <SectionTitle caption="Complete Suite" title="8+ DeFi" txtGradient="Utilities in One Platform" description="Everything you need to build a thriving DEX ecosystem. Liberfi with DEX, support DEX aggregation, prediction markets, and more." sx={{ textAlign: 'left' }} />
+            <SectionTitle caption="Complete Suite" title="8+ Trading Features," txtGradient="One Platform" description="Pre-built modules: DEX, aggregation, perpetuals, prediction markets, and more." sx={{ textAlign: 'left' }} />
 
             <Stack sx={{ position: 'relative', width: '100%' }}>
               <Box sx={{ position: 'relative' }}>
@@ -197,6 +197,21 @@ const ITEMS = [
   {
     title: 'Perpetual DEX',
     subtitle: 'High-leverage perpetual trading via Hyperliquid. Up to 50x leverage with minimal slippage.',
+    imgUrl: [`${CONFIG.site.basePath}/assets/images/home/bg1.webp`],
+  },
+  {
+    title: 'Spot DEX',
+    subtitle: 'Built-in AMM with customizable fee tiers. Deep liquidity for seamless token swaps.',
+    imgUrl: [`${CONFIG.site.basePath}/assets/images/home/bg1.webp`],
+  },
+  {
+    title: 'DEX Aggregation',
+    subtitle: 'Aggregate liquidity across multiple DEXs. Best pricing with minimal slippage.',
+    imgUrl: [`${CONFIG.site.basePath}/assets/images/home/bg1.webp`],
+  },
+  {
+    title: 'Prediction Markets',
+    subtitle: 'On-chain prediction markets for any event. Create, trade, and settle transparently.',
     imgUrl: [`${CONFIG.site.basePath}/assets/images/home/bg1.webp`],
   },
 ];

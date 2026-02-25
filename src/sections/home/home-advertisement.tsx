@@ -28,7 +28,7 @@ export function HomeAdvertisement({ sx, ...other }: StackProps) {
         title=""
         center
         txtGradient="Ready to Build Your DEX ?"
-        description="Join hundreds of projects launching their own trading platforms. Zero upfront costs, full ownership, launch in hours."
+        description="Join hundreds of projects launching their own trading platforms. Zero upfront costs, full ownership, launch in 10 minutes."
         sx={{ textAlign: 'center' }}
       />
       <Stack
@@ -80,19 +80,19 @@ export function HomeAdvertisement({ sx, ...other }: StackProps) {
         <Stack spacing={1.5} direction="row" alignItems="center">
           <Box sx={{ width: { xs: 8, md: 10 }, height: { xs: 8, md: 10 }, backgroundColor: 'primary.main', borderRadius: '50%', flexShrink: 0 }} />
           <Typography sx={{ fontSize: { xs: '0.875rem', md: '1rem' } }}>
-            Code-less Building
+            No Code
           </Typography>
         </Stack>
         <Stack spacing={1.5} direction="row" alignItems="center">
           <Box sx={{ width: { xs: 8, md: 10 }, height: { xs: 8, md: 10 }, backgroundColor: 'primary.main', borderRadius: '50%', flexShrink: 0 }} />
           <Typography sx={{ fontSize: { xs: '0.875rem', md: '1rem' } }}>
-            20 Mins setup
+            10 Minutes
           </Typography>
         </Stack>
         <Stack spacing={1.5} direction="row" alignItems="center">
           <Box sx={{ width: { xs: 8, md: 10 }, height: { xs: 8, md: 10 }, backgroundColor: 'primary.main', borderRadius: '50%', flexShrink: 0 }} />
           <Typography sx={{ fontSize: { xs: '0.875rem', md: '1rem' } }}>
-            Full support
+            Full Support
           </Typography>
         </Stack>
       </Stack>

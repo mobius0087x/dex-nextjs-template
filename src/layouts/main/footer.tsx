@@ -97,7 +97,7 @@ export function Footer({ layoutQuery, sx }: FooterProps) {
                 [theme.breakpoints.up(layoutQuery)]: { mx: 'unset' },
               }}
             >
-              Liberty + Finance. Build your own DeFi trading platform in days, not months.
+              Launch your own DEX — no code, no limits.
             </Typography>
 
             <Stack

@@ -28,10 +28,10 @@ export function HomeGrowth({ sx, ...other }: StackProps) {
         <SectionTitle
           center
           caption="Growth Engine"
-          title="Built-in Viral"
-          txtGradient="Growth Mechanics"
+          title="Built-in"
+          txtGradient="Growth Engine"
           sx={{ textAlign: { xs: 'center', md: 'center' } }}
-          description="Not just a DEX. A complete growth platform with mechanisms that turn users into promoters."
+          description="Beyond trading — built-in tools that turn users into your growth engine."
         />
       </Stack>
 
@@ -136,25 +136,25 @@ const ITEMS = [
   {
     icon: `${CONFIG.site.basePath}/assets/icons/home/ic-signals.svg`,
     title: 'Multi-Level Referral',
-    description: 'Customised referral mechanism is supported for your needs. Building your own growth system & get more volume & users.',
-    context: '30% Commission'
+    description: 'Custom referral system — drive more volume, acquire more users.',
+    context: 'Up to 30% Commission'
   },
   {
     icon: `${CONFIG.site.basePath}/assets/icons/home/ic-governance.svg`,
     title: 'Red Packet Campaigns',
-    description: 'Task-based, invite-only, or random red packets. Viral mechanics that drive registration and engagement.',
-    context: '10x viral growth'
+    description: 'Task-based, invite-only, or random red packets. Drive registration and engagement.',
+    context: 'Engagement Boost'
   },
   {
     icon: `${CONFIG.site.basePath}/assets/icons/home/ic-yield2.svg`,
     title: 'Token Buyback',
-    description: '0.1% of fees auto-buys platform tokens. Creates sustainable value and holder incentives.',
-    context: 'Auto appreciation'
+    description: '0.1% of fees auto-buys platform tokens. Creates value and holder incentives.',
+    context: 'Automated Buyback'
   },
   {
     icon: `${CONFIG.site.basePath}/assets/icons/home/ic-token.svg`,
     title: 'Trading Signals',
-    description: 'Social trading features turn transactions into shareable content. Users become content creators.',
+    description: 'Every trade becomes shareable content. Turn traders into your marketing channel.',
     context: 'Social + Trading'
   },
 ];

@@ -25,10 +25,10 @@ export function HomeMinimal({ sx, ...other }: StackProps) {
     <>
       <Stack spacing={1} sx={{ mb: { xs: 4, md: 7 } }}>
         <SectionTitle
-          caption="Zero to Hero"
-          title="Three keys: "
-          txtGradient="From Zero to Hero"
-          description="No technical knowledge required. We build everything from deployment to infrastructure."
+          caption="How It Works"
+          title="Everything You Need to "
+          txtGradient="Launch Your DEX"
+          description="No technical knowledge required. We handle deployment, infrastructure, and maintenance."
         />
       </Stack>
       <Grid container spacing={{ xs: 4, md: 6 }} mt={4}>
@@ -94,17 +94,17 @@ export function HomeMinimal({ sx, ...other }: StackProps) {
 const ITEMS = [
   {
     icon: `/assets/images/home/minimal-1.png`,
-    title: 'Fast Deployment with Comprehensive DeFi',
-    description: 'Launch feature-rich DeFi protocols rapidly with our automated deployment pipeline.',
+    title: 'One-Click DEX Deployment',
+    description: 'Launch feature-rich DeFi protocols with our automated deployment pipeline. From configuration to live in minutes.',
   },
   {
     icon: `/assets/images/home/minimal-2.png`,
-    title: 'Data-Driven Growth Terminal',
-    description: 'Advanced data-driven terminal for tracking activities, know more about your clients means the growth is guaranteed.',
+    title: 'Growth Analytics',
+    description: 'Understand your users with real-time analytics. Data-driven growth starts here.',
   },
   {
     icon: `/assets/images/home/minimal-3.png`,
-    title: 'Upgradeable Token Contract',
-    description: 'Future-proof smart contracts with on-chain upgrade mechanisms. Feature-rich contract systems for sustainable growth.',
+    title: 'Future-Proof Smart Contracts',
+    description: 'Smart contracts designed to scale — upgrade anytime without redeployment.',
   },
 ];

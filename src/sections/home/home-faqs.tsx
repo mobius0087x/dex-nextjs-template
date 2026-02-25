@@ -25,118 +25,77 @@ import { FloatLine, FloatPlusIcon, FloatTriangleDownIcon } from './components/sv
 
 const FAQs = [
   {
-    question: 'Do I need technical knowledge to use Liberfi ?',
+    question: 'Do I need technical knowledge to use Liberfi?',
     answer: (
       <Typography>
-        {/* You will get 12 months of free
-        <Link
-          href="https://support.mui.com/hc/en-us/articles/360008775240-How-do-I-get-access-to-an-item-I-purchased"
-          target="_blank"
-          rel="noopener"
-          sx={{ mx: 0.5 }}
-        >
-          updates
-        </Link>
-        with the purchase. Please renew your license to get updates after that. */}
-        No. Liberfi requires no technical knowledge.Just enter your token details and confirm — we automatically handle smart contracts, liquidity, and deployment for you.
+        No. Just enter your token details and confirm — we handle smart contracts, liquidity, and deployment automatically.
       </Typography>
     ),
   },
   {
-    question: 'How long does it take to launch my DEX ?',
-    answer: (
-      <Box component="ul" sx={{ pl: 3, listStyleType: 'disc' }}>
-        {/* <li> All licenses do not apply to open source.</li>
-        <li> One licenses / one end product (3 licenses / 3 products...).</li>
-        <li>
-          <strong>Standard / Plus</strong> license used in free products (Internal management...).
-        </li>
-        <li>
-          <strong>Extended</strong> license used in charge products, collect fees from users
-          (SAAS...).
-        </li>
-        <li>
-          Learn more about the
-          <Link
-            target="_blank"
-            rel="noopener"
-            sx={{ mx: 0.5 }}
-          >
-            package & license
-          </Link>
-        </li> */}
-        How long does it take to launch my DEX ?
-      </Box>
-    ),
-  },
-  {
-    question: 'What\'s the pricing model?',
-    answer: (
-      <Box component="ul" sx={{ pl: 3, listStyleType: 'disc' }}>
-        {/* <li> The license is lifetime.</li>
-        <li> You get 12 months of free updates.</li> */}
-        What&apos;s the pricing model ?
-      </Box>
-    ),
-  },
-  {
-    question: 'Do I own the code and data ?',
+    question: 'How long does it take to launch my DEX?',
     answer: (
       <Typography>
-        {/* {`The components in MUI are designed to work in the latest, stable releases of all major browsers, including Chrome, Firefox, Safari, and Edge. We don't support Internet Explorer 11. `}
-        Learn more about the
-        <Link
-          href="https://mui.com/material-ui/getting-started/supported-platforms/"
-          target="_blank"
-          rel="noopener"
-          sx={{ mx: 0.5 }}
-        >
-          supported platforms
-        </Link> */}
-        Do I own the code and data ?
+        10 minutes from signup to live.
       </Typography>
     ),
   },
   {
-    question: 'Which blockchains are supported ?',
+    question: "What's the pricing model?",
     answer: (
       <Typography>
-        Which blockchains are supported ?
+        Free to start. 0.1% platform fee on trades. No upfront costs.
       </Typography>
     ),
   },
   {
-    question: 'What trading features are included ?',
+    question: 'Do I own the code and data?',
     answer: (
       <Typography>
-        What trading features are included ?
+        You own your brand, configuration, and all user data. Smart contracts are deployed to your designated addresses.
       </Typography>
     ),
   },
   {
-    question: 'Can I customize the design and branding ?',
+    question: 'Which blockchains are supported?',
     answer: (
       <Typography>
-        Can I customize the design and branding ?
+        Solana is live now. EVM, BSC, and more chains coming soon.
       </Typography>
     ),
   },
   {
-    question: 'What kind of support do you provide ?',
+    question: 'What trading features are included?',
     answer: (
       <Typography>
-        What kind of support do you provide ?
+        Spot DEX with aggregation, perpetuals via Hyperliquid, prediction markets, and more — all pre-built.
       </Typography>
     ),
   },
   {
-    question: 'How does the token buyback mechanism work ?',
+    question: 'Can I customize the design and branding?',
     answer: (
       <Typography>
-        How does the token buyback mechanism work ?
+        Yes. Full theme customization — colors, logo, domain. Your brand, your look.
       </Typography>
     ),
-  }
+  },
+  {
+    question: 'What kind of support do you provide?',
+    answer: (
+      <Typography>
+        Dedicated onboarding support, technical documentation, and community channels (Telegram / Discord).
+      </Typography>
+    ),
+  },
+  {
+    question: 'How does the token buyback mechanism work?',
+    answer: (
+      <Typography>
+        A configurable percentage of trading fees (default 0.1%) automatically buys back your platform token on-chain.
+      </Typography>
+    ),
+  },
 ];
 
 // ----------------------------------------------------------------------
@@ -170,55 +129,60 @@ export function HomeFAQs({ sx, ...other }: StackProps) {
       }}
     >
       {FAQs.map((item, index) => (
-        <Accordion
+        <m.div
           key={item.question}
-          component={m.div}
-          variants={varFade({ distance: 24 }).inUp}
-          expanded={expanded === item.question}
-          onChange={handleChange(item.question)}
-          sx={{
-            borderRadius: 2,
-            transition: (theme) =>
-              theme.transitions.create(['background-color'], {
-                duration: theme.transitions.duration.short,
-              }),
-            '&::before': { display: 'none' },
-            '&:hover': {
-              bgcolor: (theme) => varAlpha(theme.vars.palette.grey['500Channel'], 0.16),
-            },
-            '&:first-of-type, &:last-of-type': { borderRadius: 2 },
-            [`&.${accordionClasses.expanded}`]: {
-              m: 0,
-              borderRadius: 2,
-              boxShadow: 'none',
-              bgcolor: (theme) => varAlpha(theme.vars.palette.grey['500Channel'], 0.08),
-            },
-            [`& .${accordionSummaryClasses.root}`]: {
-              py: 3,
-              px: 2.5,
-              minHeight: 'auto',
-              [`& .${accordionSummaryClasses.content}`]: {
-                m: 0,
-                [`&.${accordionSummaryClasses.expanded}`]: { m: 0 },
-              },
-            },
-            [`& .${accordionDetailsClasses.root}`]: { px: 2.5, pt: 0, pb: 3 },
-          }}
+          initial={{ y: 24, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          <AccordionSummary
-            expandIcon={
-              <Iconify
-                width={20}
-                icon={expanded === item.question ? 'mingcute:minimize-line' : 'mingcute:add-line'}
-              />
-            }
-            aria-controls={`panel${index}bh-content`}
-            id={`panel${index}bh-header`}
+          <Accordion
+            expanded={expanded === item.question}
+            onChange={handleChange(item.question)}
+            sx={{
+              borderRadius: 2,
+              transition: (theme) =>
+                theme.transitions.create(['background-color'], {
+                  duration: theme.transitions.duration.short,
+                }),
+              '&::before': { display: 'none' },
+              '&:hover': {
+                bgcolor: (theme) => varAlpha(theme.vars.palette.grey['500Channel'], 0.16),
+              },
+              '&:first-of-type, &:last-of-type': { borderRadius: 2 },
+              [`&.${accordionClasses.expanded}`]: {
+                m: 0,
+                borderRadius: 2,
+                boxShadow: 'none',
+                bgcolor: (theme) => varAlpha(theme.vars.palette.grey['500Channel'], 0.08),
+              },
+              [`& .${accordionSummaryClasses.root}`]: {
+                py: 3,
+                px: 2.5,
+                minHeight: 'auto',
+                [`& .${accordionSummaryClasses.content}`]: {
+                  m: 0,
+                  [`&.${accordionSummaryClasses.expanded}`]: { m: 0 },
+                },
+              },
+              [`& .${accordionDetailsClasses.root}`]: { px: 2.5, pt: 0, pb: 3 },
+            }}
           >
-            <Typography variant="h6"> {item.question}</Typography>
-          </AccordionSummary>
-          <AccordionDetails>{item.answer}</AccordionDetails>
-        </Accordion>
+            <AccordionSummary
+              expandIcon={
+                <Iconify
+                  width={20}
+                  icon={expanded === item.question ? 'mingcute:minimize-line' : 'mingcute:add-line'}
+                />
+              }
+              aria-controls={`panel${index}bh-content`}
+              id={`panel${index}bh-header`}
+            >
+              <Typography variant="h6"> {item.question}</Typography>
+            </AccordionSummary>
+            <AccordionDetails>{item.answer}</AccordionDetails>
+          </Accordion>
+        </m.div>
       ))}
     </Stack>
   );

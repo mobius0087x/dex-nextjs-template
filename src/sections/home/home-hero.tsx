@@ -70,7 +70,7 @@ export function HomeHero({ sx, ...other }: StackProps) {
           [theme.breakpoints.up(lgKey)]: { fontSize: 72, lineHeight: '90px' },
         }}
       >
-        <SectionSubtitle title="Liberfi - all in one DeFi Solution" />
+        <SectionSubtitle title="DEX-as-a-Service Platform" />
         <Box
           component="span"
           sx={{
@@ -79,9 +79,9 @@ export function HomeHero({ sx, ...other }: StackProps) {
             ...textGradient(`to right, #FFFFFF 0%, #CAFC60 100%`),
           }}
         >
-          Build Your Full-Stack DEX
+          Your DEX,
         </Box>
-        in 10
+        Live in
         <Box
           component="span"
           sx={{
@@ -105,7 +105,7 @@ export function HomeHero({ sx, ...other }: StackProps) {
           [theme.breakpoints.up(lgKey)]: { fontSize: 20, lineHeight: '36px' },
         }}
       >
-        No Code · Complete Platform · Real-Time Data · Zero DevOps
+        No Code · Full Ownership · Real-Time Analytics · Zero Upfront Cost
       </Typography>
     </MInview>
   );
@@ -202,10 +202,10 @@ export function HomeHero({ sx, ...other }: StackProps) {
           }}
         >
           {[
-            { label: 'From idea to launch', value: '10 Mins' },
+            { label: 'From idea to launch', value: '10 Minutes' },
             { label: 'Upfront cost', value: 'Free' },
-            { label: 'Code ownership', value: '100%' },
-            { label: 'Revenue share', value: 'Lowest' },
+            { label: 'Brand Ownership', value: '100%' },
+            { label: 'Platform Fee', value: '0.1%' },
           ].map((item) => (
             <Grid key={item.label} xs={6} md="auto">
               <Stack spacing={1} sx={{ textAlign: 'left', width: 1 }}>

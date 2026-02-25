@@ -25,8 +25,8 @@ export function HomeLberfi({ sx, ...other }: StackProps) {
       <Stack spacing={1} sx={{ mb: { xs: 4, md: 7 } }}>
         <SectionTitle
           caption=""
-          title="With Liberfi"
-          txtGradient="you will"
+          title="Why"
+          txtGradient="Liberfi"
           sx={{ textAlign: { xs: 'center', md: 'center' } }}
         />
         <Box
@@ -35,7 +35,7 @@ export function HomeLberfi({ sx, ...other }: StackProps) {
           sx={{ color: 'text.secondary', justifyContent: 'center' }}
           display="flex"
         >
-          <Typography sx={{ color: 'text.secondary' }}>Not just a DEX builder. A complete growth platform designed to help you scale.</Typography>
+          <Typography sx={{ color: 'text.secondary' }}>Launch, grow, and monetize your trading platform — all in one place.</Typography>
         </Box>
       </Stack>
       <Grid container spacing={{ xs: 3, md: 4 }}>
@@ -132,17 +132,17 @@ const ITEMS = [
   {
     icon: `${CONFIG.site.basePath}/assets/icons/home/ic-blockchain.svg`,
     title: 'Lightning Fast Deployment',
-    description: 'From signup to live DEX in 20 mins. Automated deployment pipeline handles everything.',
+    description: 'From signup to live DEX in 10 minutes. Automated pipeline handles everything.',
   },
   {
     icon: `${CONFIG.site.basePath}/assets/icons/home/ic-defi.svg`,
     title: 'Built-in Growth Engine',
-    description: 'Multi-level referral system, red packet campaigns, and social trading signals drive viral growth.',
+    description: 'Multi-level referral, red packet campaigns, and social trading signals drive growth.',
   },
   {
     icon: `${CONFIG.site.basePath}/assets/icons/home/ic-yield.svg`,
     title: 'Revenue Sharing Model',
-    description: 'Only 0.1% trading fee. No upfront costs. We succeed when you succeed.',
+    description: 'Only 0.1% trading fee. Zero upfront cost. Aligned incentives.',
   },
   {
     icon: `${CONFIG.site.basePath}/assets/icons/home/ic-security.svg`,
