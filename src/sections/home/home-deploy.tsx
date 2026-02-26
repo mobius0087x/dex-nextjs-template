@@ -31,7 +31,7 @@ export function HomeDeploy({ sx, ...other }: StackProps) {
       component="section"
       sx={{
         position: 'relative',
-        height: mdUp ? '300vh' : 'auto',
+        height: mdUp ? '500vh' : 'auto',
         ...sx,
       }}
       {...other}
@@ -55,10 +55,10 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
   const firstCardOpacity = useTransform(smoothProgress, [0, 1], [1, 1]);
   const firstCardScale = useTransform(smoothProgress, [0, 1], [1, 1]);
 
-  const rightContentY = useTransform(smoothProgress, [0, 0.2, 0.8, 1], ['0%', '0%', '-50%', '-50%']);
+  const rightContentY = useTransform(smoothProgress, [0, 0.15, 0.4, 0.7, 1], ['25%', '0%', '0%', '-50%', '-50%']);
 
-  const section1Opacity = useTransform(smoothProgress, [0.2, 0.5], [1, 0]);
-  const section2Opacity = useTransform(smoothProgress, [0.5, 0.8], [0, 1]);
+  const section1Opacity = useTransform(smoothProgress, [0, 0.15, 0.4, 0.7], [0.2, 1, 1, 0]);
+  const section2Opacity = useTransform(smoothProgress, [0.4, 0.7, 1], [0, 1, 1]);
 
   return (
     <Box
@@ -109,7 +109,7 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
             </Box>
           </Grid>
 
-          <Grid xs={12} md={6} sx={{ height: '100%', overflow: mdUp ? 'hidden' : 'visible' }}>
+          <Grid xs={12} md={6} sx={{ height: '100%', overflow: mdUp ? 'hidden' : 'visible', bgcolor: 'grey.900' }}>
             <Box
               component={m.div}
               style={mdUp ? { y: rightContentY } : {}}
@@ -124,7 +124,7 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
               <Box
                 component={m.div}
                 style={mdUp ? { opacity: section1Opacity } : {}}
-                sx={{ height: mdUp ? '100vh' : 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'end' }}
+                sx={{ height: mdUp ? '100vh' : 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}
               >
                 <RightContent steps={DEPLOY_STEPS} title="Deploy Your Token Infrastructure" subtitle="Launch a feature-complete token economy in 4 simple steps" />
               </Box>
@@ -132,7 +132,7 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
               <Box
                 component={m.div}
                 style={mdUp ? { opacity: section2Opacity } : {}}
-                sx={{ height: mdUp ? '100vh' : 'auto', display: 'flex', alignItems: 'center' }}
+                sx={{ height: mdUp ? '100vh' : 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}
               >
                 <RightContent steps={FEATURES_STEPS} title="What's included:" subtitle="" />
               </Box>
