@@ -2,8 +2,8 @@
 
 import type { StackProps } from '@mui/material/Stack';
 
-import { useEffect, useRef, useState } from 'react';
-import { m, useScroll, useSpring, useTransform } from 'framer-motion';
+import { useLayoutEffect, useRef } from 'react';
+import { m, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import StartIcon from 'src/assets/icons/start-icon';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -44,38 +44,67 @@ export function HomeDeploy({ sx, ...other }: StackProps) {
 }
 
 // ----------------------------------------------------------------------
+//
+// 为何不用 Framer useScroll，而用手动 scroll + getBoundingClientRect 算 progress：
+//
+// 深层次原因：dev（yarn dev）与 production build（yarn build & start / Vercel）的
+// 打包与运行方式不同，导致 useScroll 内部测量到的 progress 在两种环境下不一致：
+//
+// - Dev：无压缩、React Strict Mode 双挂载、Fast Refresh、模块加载顺序不同；
+//   首帧与 layout 计算的时机和 build 不同，useScroll 依赖的 target ref 与
+//   offset 测量（getBoundingClientRect + 滚动容器）在「何时、以何值」触发存在差异。
+// - Build：压缩/代码分割、SSR + hydration，client 组件在 hydration 时才有 ref；
+//   字体/资源加载顺序可能不同，section 的 500vh 等布局「稳定」的时机晚于 dev，
+//   导致 useScroll 的 progress 在首屏、0~0.15 入场段、0.7~1 收尾段出现错位或缺失。
+//
+// 因此改为：用同一套公式在 scroll/resize 时手动计算 progress（start start → end end），
+// 不依赖 Framer 内部对 target/offset 的测量时机，dev 与 build 行为一致。
+//
+// ----------------------------------------------------------------------
+
+function computeSectionProgress(el: HTMLElement | null): number {
+  if (!el || typeof window === 'undefined') return 0;
+  const rect = el.getBoundingClientRect();
+  const sectionTop = rect.top + window.scrollY;
+  const sectionHeight = rect.height;
+  const viewportHeight = window.innerHeight;
+  const scrollRange = sectionHeight - viewportHeight;
+  if (scrollRange <= 0) return 0;
+  const progress = (window.scrollY - sectionTop) / scrollRange;
+  return Math.max(0, Math.min(1, progress));
+}
 
 function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<HTMLDivElement>, mdUp: boolean }) {
-  const [motionReady, setMotionReady] = useState(false);
+  const progressValue = useMotionValue(0);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end'],
-  });
+  useLayoutEffect(() => {
+    if (!mdUp) return undefined;
 
-  const physics = { damping: 20, mass: 0.2, stiffness: 100 };
-  const smoothProgress = useSpring(scrollYProgress, physics);
+    const update = () => {
+      const target = containerRef.current;
+      if (target) progressValue.set(computeSectionProgress(target));
+    };
+
+    update();
+    const raf = requestAnimationFrame(update);
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [mdUp, progressValue, containerRef]);
+
+  const smoothProgress = useSpring(progressValue, { damping: 20, mass: 0.2, stiffness: 100 });
 
   const firstCardOpacity = useTransform(smoothProgress, [0, 1], [1, 1]);
   const firstCardScale = useTransform(smoothProgress, [0, 1], [1, 1]);
 
-  const rightContentY = useTransform(smoothProgress, [0, 0.15, 0.4, 0.7, 1], ['25%', '0%', '0%', '-50%', '-50%']);
+  const rightContentY = useTransform(smoothProgress, [0, 0.15, 0.4, 0.65, 1], ['25%', '0%', '0%', '-50%', '-50%']);
 
-  const section1Opacity = useTransform(smoothProgress, [0, 0.15, 0.4, 0.7], [0.2, 1, 1, 0]);
-  const section2Opacity = useTransform(smoothProgress, [0.4, 0.7, 1], [0, 1, 1]);
-
-  useEffect(() => {
-    const t = window.setTimeout(() => setMotionReady(true), 120);
-    const rafId = requestAnimationFrame(() => {
-      requestAnimationFrame(() => setMotionReady(true));
-    });
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.clearTimeout(t);
-    };
-  }, []);
-
-  const useMotion = mdUp && motionReady;
+  const section1Opacity = useTransform(smoothProgress, [0, 0.15, 0.4, 0.65], [0.2, 1, 1, 0]);
+  const section2Opacity = useTransform(smoothProgress, [0.4, 0.65, 1], [0, 1, 1]);
 
   return (
     <Box
@@ -105,7 +134,7 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
 
               <Box
                 component={m.div}
-                style={useMotion ? { opacity: firstCardOpacity, scale: firstCardScale } : {}}
+                style={mdUp ? { opacity: firstCardOpacity, scale: firstCardScale } : {}}
                 sx={{
                   position: mdUp ? 'absolute' : 'relative',
                   width: '100%',
@@ -129,7 +158,7 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
           <Grid xs={12} md={6} sx={{ height: '100%', overflow: mdUp ? 'hidden' : 'visible', bgcolor: 'grey.900' }}>
             <Box
               component={m.div}
-              style={useMotion ? { y: rightContentY } : mdUp ? { y: '25%' } : {}}
+              style={mdUp ? { y: rightContentY } : {}}
               sx={{
                 height: mdUp ? '200vh' : 'auto',
                 display: 'flex',
@@ -140,7 +169,7 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
             >
               <Box
                 component={m.div}
-                style={useMotion ? { opacity: section1Opacity } : mdUp ? { opacity: 0.2 } : {}}
+                style={mdUp ? { opacity: section1Opacity } : {}}
                 sx={{ height: mdUp ? '100vh' : 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}
               >
                 <RightContent steps={DEPLOY_STEPS} title="Deploy Your Token Infrastructure" subtitle="Launch a feature-complete token economy in 4 simple steps" />
@@ -148,7 +177,7 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
 
               <Box
                 component={m.div}
-                style={useMotion ? { opacity: section2Opacity } : mdUp ? { opacity: 0 } : {}}
+                style={mdUp ? { opacity: section2Opacity } : {}}
                 sx={{ height: mdUp ? '100vh' : 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}
               >
                 <RightContent steps={FEATURES_STEPS} title="What's included:" subtitle="" />
