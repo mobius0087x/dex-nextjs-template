@@ -1,3 +1,5 @@
+'use client';
+
 import type { StackProps } from '@mui/material/Stack';
 
 import { useRef } from 'react';
