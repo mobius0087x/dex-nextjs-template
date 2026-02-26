@@ -2,7 +2,7 @@
 
 import type { StackProps } from '@mui/material/Stack';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { m, useScroll, useSpring, useTransform } from 'framer-motion';
 import StartIcon from 'src/assets/icons/start-icon';
 import Box from '@mui/material/Box';
@@ -46,6 +46,8 @@ export function HomeDeploy({ sx, ...other }: StackProps) {
 // ----------------------------------------------------------------------
 
 function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<HTMLDivElement>, mdUp: boolean }) {
+  const [motionReady, setMotionReady] = useState(false);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
@@ -61,6 +63,20 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
 
   const section1Opacity = useTransform(smoothProgress, [0, 0.15, 0.4, 0.7], [0.2, 1, 1, 0]);
   const section2Opacity = useTransform(smoothProgress, [0.4, 0.7, 1], [0, 1, 1]);
+
+  useEffect(() => {
+    let rafId: number;
+    const t = window.setTimeout(() => setMotionReady(true), 120);
+    rafId = requestAnimationFrame(() => {
+      requestAnimationFrame(() => setMotionReady(true));
+    });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(t);
+    };
+  }, []);
+
+  const useMotion = mdUp && motionReady;
 
   return (
     <Box
@@ -90,7 +106,7 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
 
               <Box
                 component={m.div}
-                style={mdUp ? { opacity: firstCardOpacity, scale: firstCardScale } : {}}
+                style={useMotion ? { opacity: firstCardOpacity, scale: firstCardScale } : {}}
                 sx={{
                   position: mdUp ? 'absolute' : 'relative',
                   width: '100%',
@@ -114,7 +130,7 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
           <Grid xs={12} md={6} sx={{ height: '100%', overflow: mdUp ? 'hidden' : 'visible', bgcolor: 'grey.900' }}>
             <Box
               component={m.div}
-              style={mdUp ? { y: rightContentY } : {}}
+              style={useMotion ? { y: rightContentY } : mdUp ? { y: '25%' } : {}}
               sx={{
                 height: mdUp ? '200vh' : 'auto',
                 display: 'flex',
@@ -125,7 +141,7 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
             >
               <Box
                 component={m.div}
-                style={mdUp ? { opacity: section1Opacity } : {}}
+                style={useMotion ? { opacity: section1Opacity } : mdUp ? { opacity: 0.2 } : {}}
                 sx={{ height: mdUp ? '100vh' : 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}
               >
                 <RightContent steps={DEPLOY_STEPS} title="Deploy Your Token Infrastructure" subtitle="Launch a feature-complete token economy in 4 simple steps" />
@@ -133,7 +149,7 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
 
               <Box
                 component={m.div}
-                style={mdUp ? { opacity: section2Opacity } : {}}
+                style={useMotion ? { opacity: section2Opacity } : mdUp ? { opacity: 0 } : {}}
                 sx={{ height: mdUp ? '100vh' : 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}
               >
                 <RightContent steps={FEATURES_STEPS} title="What's included:" subtitle="" />
