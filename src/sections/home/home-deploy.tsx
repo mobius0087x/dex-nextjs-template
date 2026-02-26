@@ -65,9 +65,8 @@ function StickyContent({ containerRef, mdUp }: { containerRef: React.RefObject<H
   const section2Opacity = useTransform(smoothProgress, [0.4, 0.7, 1], [0, 1, 1]);
 
   useEffect(() => {
-    let rafId: number;
     const t = window.setTimeout(() => setMotionReady(true), 120);
-    rafId = requestAnimationFrame(() => {
+    const rafId = requestAnimationFrame(() => {
       requestAnimationFrame(() => setMotionReady(true));
     });
     return () => {
