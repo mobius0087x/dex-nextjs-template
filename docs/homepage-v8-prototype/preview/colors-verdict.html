@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"></head>
+<body><div class="card">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+    <div class="col">
+      <div style="height:72px;border-radius:10px;background:#22C55E;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);color:#000;font-weight:700">FILLED</div>
+      <div class="swatch-label">success</div><div class="swatch-hex">#22C55E</div>
+    </div>
+    <div class="col">
+      <div style="height:72px;border-radius:10px;background:#FFAB00;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);color:#000;font-weight:700">PENDING</div>
+      <div class="swatch-label">pending</div><div class="swatch-hex">#FFAB00</div>
+    </div>
+    <div class="col">
+      <div style="height:72px;border-radius:10px;background:#FF5630;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);color:#FFF;font-weight:700">REVERTED</div>
+      <div class="swatch-label">error</div><div class="swatch-hex">#FF5630</div>
+    </div>
+    <div class="col">
+      <div style="height:72px;border-radius:10px;background:#00B8D9;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);color:#000;font-weight:700">INFO</div>
+      <div class="swatch-label">info</div><div class="swatch-hex">#00B8D9</div>
+    </div>
+  </div>
+  <div style="margin-top:14px;font-family:var(--font-mono);font-size:11px;color:var(--fg-secondary);line-height:1.6">green = filled/up · yellow = system pending · red = on-chain error/down · cyan = info<br>tenants CANNOT reconfigure these — they are the on-chain contract</div>
+</div></body></html>
