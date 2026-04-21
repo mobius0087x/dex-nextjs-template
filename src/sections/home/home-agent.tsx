@@ -4,7 +4,7 @@ import Stack from '@mui/material/Stack';
 
 import { monoFont, secondaryFont, primaryFont } from 'src/theme/core/typography';
 
-import { V8, DotStrip } from './_v8/primitives';
+import { V8, V8_URLS, DotStrip } from './_v8/primitives';
 import { AgentSessionLog } from './_v8/widgets';
 
 // ----------------------------------------------------------------------
@@ -46,12 +46,36 @@ export function HomeAgent() {
               </div>
             </div>
             <div style={{ marginTop: 28 }}>
-              <button
-                type="button"
-                style={{ border: `1px solid ${V8.lime}`, background: 'transparent', color: V8.lime, padding: '10px 20px', borderRadius: 9999, fontFamily: primaryFont, fontSize: 14, fontWeight: 700, cursor: 'pointer' }}
+              <a
+                href={V8_URLS.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  border: `1px solid ${V8.lime}`,
+                  background: 'transparent',
+                  color: V8.lime,
+                  padding: '10px 20px',
+                  borderRadius: 9999,
+                  fontFamily: primaryFont,
+                  fontSize: 14,
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                  transition: `background .16s ${V8.easeOutQuint}, color .16s ${V8.easeOutQuint}`,
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = V8.lime;
+                  e.currentTarget.style.color = '#000';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'transparent';
+                  e.currentTarget.style.color = V8.lime;
+                }}
               >
-                Join the agent-native beta →
-              </button>
+                Watch the repo for beta →
+              </a>
             </div>
           </div>
           <AgentSessionLog />
