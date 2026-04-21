@@ -18,6 +18,23 @@
 @import '@fontsource/jetbrains-mono/600.css';
 @import '@fontsource/jetbrains-mono/700.css';
 
+/* ============================================================
+   V8 homepage utilities — gradient accent + grid beam background
+   ============================================================ */
+
+/* Gradient accent — italic one-word accent on H1/H2/H3.
+   padding-right + negative margin-right extend the background-clip box so
+   italic glyph overhang renders; pair cancels on non-italic use. */
+.grad-accent {
+  background: linear-gradient(to right, #FFFFFF 0%, #CAFC60 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding-right: 0.12em;
+  margin-right: -0.12em;
+}
+
 /** **************************************
 * Fonts: options
 *************************************** */

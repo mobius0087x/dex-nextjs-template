@@ -1,372 +1,96 @@
-import type { MotionValue } from 'framer-motion';
-import type { BoxProps } from '@mui/material/Box';
+'use client';
+
 import type { StackProps } from '@mui/material/Stack';
 
-import { useRef, useState } from 'react';
-import { m, useScroll, useSpring, useTransform, useMotionValueEvent } from 'framer-motion';
-
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import Button from '@mui/material/Button';
-import Container from '@mui/material/Container';
-import Grid from '@mui/material/Unstable_Grid2';
-import { useTheme } from '@mui/material/styles';
-import Typography from '@mui/material/Typography';
 
-import { useResponsive } from 'src/hooks/use-responsive';
-import { useRouter } from 'src/routes/hooks/use-router';
+import { secondaryFont, primaryFont } from 'src/theme/core/typography';
 
-import { textGradient, varAlpha } from 'src/theme/styles';
-import { CONFIG } from 'src/config-global';
-
-import { varFade, MotionContainer, AnimateCountUp } from 'src/components/animate';
-
-import { HomeChip } from './components/home-chip';
-import { HeroBackground } from './components/hero-background';
-import { SectionSubtitle } from './components/section-title';
+import { V8 } from './_v8/primitives';
+import { SurfaceSwitcher, HeroVideoBackdrop } from './_v8/widgets';
 
 // ----------------------------------------------------------------------
-
-const smKey = 'sm';
-const mdKey = 'md';
-const lgKey = 'lg';
+// V8 Hero — Build DeFi. Any surface. + top.mp4 backdrop + surface switcher
+// ----------------------------------------------------------------------
 
 export function HomeHero({ sx, ...other }: StackProps) {
-  const theme = useTheme();
-  const router = useRouter();
-
-  const scroll = useScrollPercent();
-
-  const mdUp = useResponsive('up', mdKey);
-
-  const distance = mdUp ? scroll.percent : 0;
-
-  const y0 = useTransformY(scroll.scrollY, distance * -8);
-  const y1 = useTransformY(scroll.scrollY, distance * -7);
-  const y2 = useTransformY(scroll.scrollY, distance * -6);
-  const y3 = useTransformY(scroll.scrollY, distance * -5);
-  const y4 = useTransformY(scroll.scrollY, distance * -4);
-  const y5 = useTransformY(scroll.scrollY, distance * -3);
-
-  const opacity: MotionValue<number> = useTransform(
-    scroll.scrollY,
-    [0, 1],
-    [1, mdUp ? Number((1 - scroll.percent / 100).toFixed(1)) : 1]
-  );
-
-  const renderHeading = (
-    <MInview>
-      <Box
-        component="h1"
-        display="flex"
-        flexWrap="wrap"
-        justifyContent="center"
-        sx={{
-          ...theme.typography.h2,
-          my: 0,
-          mx: 'auto',
-          maxWidth: 880,
-          fontFamily: theme.typography.fontSecondaryFamily,
-          [theme.breakpoints.up(lgKey)]: { fontSize: 72, lineHeight: '90px' },
-        }}
-      >
-        <SectionSubtitle title="DEX-as-a-Service Platform" />
-        <Box
-          component="span"
-          sx={{
-            width: 1,
-            mt: 3,
-            ...textGradient(`to right, #FFFFFF 0%, #CAFC60 100%`),
-          }}
-        >
-          Your DEX,
-        </Box>
-        Live in
-        <Box
-          component="span"
-          sx={{
-            ...textGradient(`to right, #FFFFFF 0%, #CAFC60 100%`),
-            ml: { xs: 0.75, md: 1, xl: 1.5 },
-          }}
-        >
-          Minutes
-        </Box>
-      </Box>
-    </MInview>
-  );
-
-  const renderText = (
-    <MInview>
-      <Typography
-        variant="body2"
-        sx={{
-          mx: 'auto',
-          [theme.breakpoints.up(smKey)]: { whiteSpace: 'pre' },
-          [theme.breakpoints.up(lgKey)]: { fontSize: 20, lineHeight: '36px' },
-        }}
-      >
-        No Code · Full Ownership · Real-Time Analytics · Zero Upfront Cost
-      </Typography>
-    </MInview>
-  );
-
-  // const renderRatings = (
-  //   <MInview>
-  //     <Box
-  //       gap={1.5}
-  //       display="flex"
-  //       flexWrap="wrap"
-  //       alignItems="center"
-  //       justifyContent="center"
-  //       sx={{ typography: 'subtitle2' }}
-  //     >
-  //       <AvatarGroup sx={{ [`& .${avatarClasses.root}`]: { width: 32, height: 32 } }}>
-  //         {[...Array(3)].map((_, index) => (
-  //           <Avatar
-  //             key={_mock.fullName(index + 1)}
-  //             alt={_mock.fullName(index + 1)}
-  //             src={_mock.image.avatar(index + 1)}
-  //           />
-  //         ))}
-  //       </AvatarGroup>
-  //       160+ Happy customers
-  //     </Box>
-  //   </MInview>
-  // );
-
-  const renderButtons = (
-    <Box display="flex" flexWrap="wrap" justifyContent="center" gap={{ xs: 1.5, sm: 2 }}>
-      <MInview>
-        <Button
-          color="primary"
-          size="large"
-          sx={{ borderRadius: '9999px', width: { xs: '100%', sm: 220 } }}
-          variant="contained"
-          onClick={() => router.push('/dashboard')}
-        >
-          Start Building Free →
-        </Button>
-      </MInview>
-      <MInview>
-        <Button
-          color="primary"
-          size="large"
-          variant="outlined"
-          href="https://dex.liberfi.io"
-          target="_blank"
-          rel="noopener"
-          sx={{ borderRadius: '9999px', width: { xs: '100%', sm: 220 } }}
-        >
-          Watch Demo
-        </Button>
-      </MInview>
-    </Box>
-  );
-  const renderIcons = (
-    <MInview>
-      <Stack
-        sx={{
-          py: { xs: 2, md: 3 },
-          px: { xs: 2, md: 3 },
-          position: 'relative',
-          border: '1px solid rgba(119, 145, 65, 0.5)',
-          borderRadius: '16px',
-          backdropFilter: 'blur(35px)',
-        }}
-      >
-        <Grid
-          container
-          spacing={{ xs: 3, md: 5 }}
-          sx={{
-            '& .MuiGrid-item': {
-              position: 'relative',
-              '&:not(:last-child)': {
-                borderRight: { md: '1px solid rgba(119, 145, 65, 0.5)' },
-              },
-              '&:nth-of-type(2n)': {
-                borderRight: { xs: 'none', md: '1px solid rgba(119, 145, 65, 0.5)' },
-              },
-              '&:nth-of-type(2n+1)': {
-                borderRight: {
-                  xs: '1px solid rgba(119, 145, 65, 0.5)',
-                  md: '1px solid rgba(119, 145, 65, 0.5)',
-                },
-              },
-              '&:nth-of-type(2)': {
-                borderRight: { xs: 'none', md: '1px solid rgba(119, 145, 65, 0.5)' },
-              },
-              '&:nth-of-type(4)': {
-                borderRight: 'none',
-              },
-            },
-          }}
-        >
-          {[
-            { label: 'From idea to launch', value: '10 Minutes' },
-            { label: 'Upfront cost', value: 'Free' },
-            { label: 'Brand Ownership', value: '100%' },
-            { label: 'Platform Fee', value: '0.1%' },
-          ].map((item) => (
-            <Grid key={item.label} xs={6} md="auto">
-              <Stack spacing={1} sx={{ textAlign: 'left', width: 1 }}>
-                <m.div variants={varFade({ distance: 24 }).inUp}>
-                  <Box
-                    component="span"
-                    sx={{
-                      color: 'text.secondary',
-                      typography: 'body2',
-                      fontSize: { xs: 12, md: 14 },
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    {item.label}
-                  </Box>
-                </m.div>
-
-                <m.div variants={varFade({ distance: 24 }).inUp}>
-                  <Typography
-                    color="primary"
-                    sx={{
-                      fontWeight: '500',
-                      fontSize: { xs: 24, md: 40 },
-                      lineHeight: { xs: 32 / 24, md: 44 / 40 },
-                      fontFamily: theme.typography.fontSecondaryFamily,
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    {item.value}
-                  </Typography>
-                </m.div>
-              </Stack>
-            </Grid>
-          ))}
-        </Grid>
-      </Stack>
-    </MInview>
-  );
-
   return (
     <Stack
-      ref={scroll.elementRef}
       component="section"
       sx={{
-        overflow: 'hidden',
         position: 'relative',
-        [theme.breakpoints.up(mdKey)]: {
-          minHeight: 760,
-          height: '100vh',
-          maxHeight: 1440,
-          display: 'block',
-          willChange: 'opacity',
-          mt: 'calc(var(--layout-header-desktop-height) * -1)',
-        },
+        overflow: 'hidden',
+        bgcolor: 'background.default',
+        pt: { xs: 16, md: '180px' },
+        pb: { xs: 12, md: '120px' },
         ...sx,
       }}
       {...other}
     >
-      <Box
-        component="video"
-        autoPlay
-        loop
-        muted
-        playsInline
-        sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
-      >
-        <source src={`${CONFIG.site.basePath}/assets/video/top.mp4`} type="video/mp4" />
-      </Box>
-      <Box
-        component={m.div}
-        style={{ opacity }}
-        sx={{
-          width: 1,
-          display: 'flex',
-          position: 'relative',
-          flexDirection: 'column',
-          transition: theme.transitions.create(['opacity']),
-          [theme.breakpoints.up(mdKey)]: { height: 1, position: 'fixed', maxHeight: 'inherit' },
-        }}
-      >
-        <Container
-          component={MotionContainer}
-          sx={{
-            py: 3,
-            gap: 5,
-            zIndex: 9,
-            display: 'flex',
-            alignItems: 'center',
-            flexDirection: 'column',
-            [theme.breakpoints.up(mdKey)]: {
-              flex: '1 1 auto',
-              justifyContent: 'center',
-              py: 'var(--layout-header-desktop-height)',
-            },
+      <HeroVideoBackdrop src="/assets/video/top.mp4" />
+      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 32px', position: 'relative', zIndex: 1, width: '100%', boxSizing: 'border-box' }}>
+        <h1
+          style={{
+            fontFamily: secondaryFont,
+            fontWeight: 800,
+            fontSize: 'clamp(56px, 10vw, 112px)',
+            lineHeight: 1,
+            letterSpacing: '-.035em',
+            margin: 0,
+            color: '#fff',
           }}
         >
-          <Stack spacing={3} sx={{ textAlign: 'center' }}>
-            {/* <m.div style={{ y: y0 }}><MInview><HomeChip text="Liberfi - all in one DeFi Solution" /></MInview></m.div> */}
-            <m.div style={{ y: y1 }}>{renderHeading}</m.div>
-            <m.div style={{ y: y2 }}>{renderText}</m.div>
-          </Stack>
-          {/* <m.div style={{ y: y3 }}>{renderRatings}</m.div> */}
-          <m.div style={{ y: y4 }}>{renderButtons}</m.div>
-          <m.div style={{ y: y5 }}>{renderIcons}</m.div>
-        </Container>
-
-        {/* <HeroBackground /> */}
-      </Box>
+          Build DeFi.
+          <br />
+          <span className="grad-accent" style={{ fontStyle: 'italic' }}>Any surface.</span>
+        </h1>
+        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 64, marginTop: 56, alignItems: 'end' }}>
+          <p
+            style={{
+              fontFamily: primaryFont,
+              fontSize: 18,
+              color: V8.fgSecondary,
+              lineHeight: 1.6,
+              margin: 0,
+              maxWidth: 560,
+            }}
+          >
+            Launch a DEX from the web, an SDK, or an agent.
+          </p>
+          <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+            <HeroBtn primary>Start Building Free</HeroBtn>
+            <HeroBtn>Launch App</HeroBtn>
+          </div>
+        </div>
+        <SurfaceSwitcher />
+      </div>
     </Stack>
   );
 }
 
-// ----------------------------------------------------------------------
-
-type MInviewProps = BoxProps & {
-  children: React.ReactNode;
-};
-
-function MInview({ children, component = m.div }: MInviewProps) {
+function HeroBtn({ children, primary }: { children: React.ReactNode; primary?: boolean }) {
   return (
-    <Box component={component} variants={varFade({ distance: 24 }).inUp}>
+    <button
+      type="button"
+      style={{
+        height: 52,
+        padding: '0 32px',
+        borderRadius: 9999,
+        fontFamily: primaryFont,
+        fontWeight: 700,
+        fontSize: 15,
+        cursor: 'pointer',
+        border: 0,
+        background: primary ? V8.lime : 'transparent',
+        color: primary ? '#000' : '#fff',
+        boxShadow: primary ? `0 0 32px rgba(202,253,92,.22)` : 'none',
+        whiteSpace: 'nowrap',
+        borderWidth: primary ? 0 : 1,
+        borderStyle: primary ? 'none' : 'solid',
+        borderColor: primary ? 'transparent' : 'rgba(145,158,171,.28)',
+      }}
+    >
       {children}
-    </Box>
+    </button>
   );
-}
-
-// ----------------------------------------------------------------------
-
-function useTransformY(value: MotionValue<number>, distance: number) {
-  const physics = {
-    mass: 0.1,
-    damping: 20,
-    stiffness: 300,
-    restDelta: 0.001,
-  };
-
-  return useSpring(useTransform(value, [0, 1], [0, distance]), physics);
-}
-
-function useScrollPercent() {
-  const elementRef = useRef<HTMLDivElement>(null);
-
-  const { scrollY } = useScroll();
-
-  const [percent, setPercent] = useState(0);
-
-  useMotionValueEvent(scrollY, 'change', (scrollHeight) => {
-    let heroHeight = 0;
-
-    if (elementRef.current) {
-      heroHeight = elementRef.current.offsetHeight;
-    }
-
-    const scrollPercent = Math.floor((scrollHeight / heroHeight) * 100);
-
-    if (scrollPercent >= 100) {
-      setPercent(100);
-    } else {
-      setPercent(Math.floor(scrollPercent));
-    }
-  });
-
-  return { elementRef, percent, scrollY };
 }
