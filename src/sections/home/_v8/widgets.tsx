@@ -429,6 +429,123 @@ export function TrisurfaceCard({ tag, tagColor, title, desc, cta, cmd, hedge, co
 }
 
 // ----------------------------------------------------------------------
+// IntegrationStrip — chains + partners two-row logo strip with "soon" flag
+// ----------------------------------------------------------------------
+
+type IntegrationItem = { name: string; src: string; soon?: boolean };
+
+function IntegrationCell({ name, src, mono, soon }: IntegrationItem & { mono?: boolean }) {
+  const fullSrc = `${CONFIG.site.basePath}${src}`;
+  return (
+    <div
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 10,
+        fontFamily: mono ? monoFont : secondaryFont,
+        fontSize: mono ? 13 : 17,
+        fontWeight: mono ? 500 : 700,
+        color: V8.fgSecondary,
+        opacity: soon ? 0.45 : 0.6,
+        letterSpacing: mono ? '.08em' : '-.01em',
+        padding: '8px 14px',
+        cursor: 'default',
+        transition: `opacity .2s ${V8.easeOut}, color .2s ${V8.easeOut}`,
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.opacity = '1';
+        e.currentTarget.style.color = '#fff';
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.opacity = soon ? '0.45' : '0.6';
+        e.currentTarget.style.color = V8.fgSecondary;
+      }}
+    >
+      <img
+        src={fullSrc}
+        alt=""
+        width={mono ? 22 : 24}
+        height={mono ? 22 : 24}
+        style={{ display: 'block', flexShrink: 0, filter: soon ? 'grayscale(.4)' : 'none' }}
+      />
+      <span>{name}</span>
+      {soon && (
+        <span
+          style={{
+            fontFamily: monoFont,
+            fontSize: 9,
+            color: V8.amber,
+            padding: '1px 6px',
+            borderRadius: 9999,
+            border: `1px solid rgba(255,171,0,.4)`,
+            letterSpacing: '.12em',
+            textTransform: 'uppercase',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          soon
+        </span>
+      )}
+    </div>
+  );
+}
+
+export function IntegrationStrip() {
+  const chains: IntegrationItem[] = [
+    { name: 'Solana',   src: '/assets/integrations/chain-sol.svg' },
+    { name: 'Ethereum', src: '/assets/integrations/chain-eth.svg' },
+    { name: 'BSC',      src: '/assets/integrations/chain-bnb.svg' },
+    { name: 'Tron',     src: '/assets/integrations/chain-trx.svg',  soon: true },
+    { name: 'Base',     src: '/assets/integrations/chain-base.svg', soon: true },
+  ];
+  const partners: IntegrationItem[] = [
+    { name: 'Hyperliquid', src: '/assets/integrations/partner-hl.svg' },
+    { name: 'Jupiter',     src: '/assets/integrations/partner-jup.svg' },
+    { name: 'Polymarket',  src: '/assets/integrations/partner-poly.svg' },
+    { name: 'Kalshi',      src: '/assets/integrations/partner-kalshi.svg' },
+    { name: 'UMA',         src: '/assets/integrations/partner-uma.svg' },
+  ];
+  const Row = ({ label, items, mono }: { label: string; items: IntegrationItem[]; mono?: boolean }) => (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+      <span
+        style={{
+          fontFamily: monoFont,
+          fontSize: 10,
+          letterSpacing: '.14em',
+          color: V8.fgSecondary,
+          textTransform: 'uppercase',
+          minWidth: 72,
+        }}
+      >
+        {label}
+      </span>
+      <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap', justifyContent: 'center' }}>
+        {items.map((it) => (
+          <IntegrationCell key={it.name} mono={mono} {...it} />
+        ))}
+      </div>
+    </div>
+  );
+  return (
+    <div
+      style={{
+        border: `1px solid ${V8.dividerSoft}`,
+        borderRadius: 16,
+        padding: '24px 32px',
+        background: '#050505',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 16,
+      }}
+    >
+      <Row label="Chains" items={chains} />
+      <div style={{ height: 1, background: 'rgba(145,158,171,.08)' }} />
+      <Row label="Partners" items={partners} mono />
+    </div>
+  );
+}
+
+// ----------------------------------------------------------------------
 // TaskPipelineViz — 3-station atom: Define -> Execute -> Verify
 // ----------------------------------------------------------------------
 
