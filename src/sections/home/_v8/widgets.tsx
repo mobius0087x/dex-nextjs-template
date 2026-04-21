@@ -8,6 +8,7 @@ import { monoFont, secondaryFont, primaryFont } from 'src/theme/core/typography'
 
 import {
   V8,
+  V8_URLS,
   CountUp,
   useInView,
   useReducedMotion,
@@ -31,7 +32,7 @@ type Surface = {
 
 export function SurfaceSwitcher() {
   const surfaces: Surface[] = [
-    { key: 'web',   label: 'Storybook',     cmd: 'storybook.liberfi.io',        hedge: null,                 copyable: false, href: 'https://storybook.liberfi.io' },
+    { key: 'web',   label: 'Storybook',     cmd: 'storybook.liberfi.io',        hedge: null,                 copyable: false, href: V8_URLS.storybook },
     { key: 'sdk',   label: 'SDK · npm',     cmd: 'npm i @liberfi/sdk',          hedge: 'shipping Q2 · beta', copyable: true },
     { key: 'skill', label: 'Skill · agent', cmd: 'liberfi-skill install dex',   hedge: 'shipping Q2 · beta', copyable: true },
   ];

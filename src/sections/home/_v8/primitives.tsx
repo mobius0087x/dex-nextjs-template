@@ -215,6 +215,13 @@ export const V8 = {
   easeOut: 'cubic-bezier(0, 0, 0.2, 1)',
 } as const;
 
+// External destinations for V8 CTAs. Kept here so copy stays one-place-auditable.
+export const V8_URLS = {
+  storybook: 'https://storybook.liberfi.io',
+  app: 'https://app.liberfi.io',
+  github: 'https://github.com/liberfi-io',
+} as const;
+
 // ----------------------------------------------------------------------
 // RealTxnBadge — lime pill badge for "this is a real on-chain txn"
 // ----------------------------------------------------------------------

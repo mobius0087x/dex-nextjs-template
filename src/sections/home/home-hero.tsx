@@ -6,7 +6,7 @@ import Stack from '@mui/material/Stack';
 
 import { secondaryFont, primaryFont } from 'src/theme/core/typography';
 
-import { V8 } from './_v8/primitives';
+import { V8, V8_URLS } from './_v8/primitives';
 import { SurfaceSwitcher, HeroVideoBackdrop } from './_v8/widgets';
 
 // ----------------------------------------------------------------------
@@ -58,8 +58,8 @@ export function HomeHero({ sx, ...other }: StackProps) {
             Launch a DEX from the web, an SDK, or an agent.
           </p>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-            <HeroBtn primary>Start Building Free</HeroBtn>
-            <HeroBtn>Launch App</HeroBtn>
+            <HeroBtn primary href={V8_URLS.storybook}>Start Building Free</HeroBtn>
+            <HeroBtn href={V8_URLS.app}>Launch App</HeroBtn>
           </div>
         </div>
         <SurfaceSwitcher />
@@ -68,10 +68,20 @@ export function HomeHero({ sx, ...other }: StackProps) {
   );
 }
 
-function HeroBtn({ children, primary }: { children: React.ReactNode; primary?: boolean }) {
+function HeroBtn({
+  children,
+  primary,
+  href,
+}: {
+  children: React.ReactNode;
+  primary?: boolean;
+  href: string;
+}) {
+  const isExternal = /^https?:\/\//.test(href);
   return (
-    <button
-      type="button"
+    <a
+      href={href}
+      {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       style={{
         height: 52,
         padding: '0 32px',
@@ -80,7 +90,6 @@ function HeroBtn({ children, primary }: { children: React.ReactNode; primary?: b
         fontWeight: 700,
         fontSize: 15,
         cursor: 'pointer',
-        border: 0,
         background: primary ? V8.lime : 'transparent',
         color: primary ? '#000' : '#fff',
         boxShadow: primary ? `0 0 32px rgba(202,253,92,.22)` : 'none',
@@ -88,9 +97,30 @@ function HeroBtn({ children, primary }: { children: React.ReactNode; primary?: b
         borderWidth: primary ? 0 : 1,
         borderStyle: primary ? 'none' : 'solid',
         borderColor: primary ? 'transparent' : 'rgba(145,158,171,.28)',
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        textDecoration: 'none',
+        transition: `background .16s ${V8.easeOutQuint}, color .16s ${V8.easeOutQuint}, border-color .16s ${V8.easeOutQuint}`,
+      }}
+      onMouseEnter={(e) => {
+        if (!primary) {
+          e.currentTarget.style.borderColor = 'rgba(202,253,92,.5)';
+          e.currentTarget.style.color = V8.lime;
+        } else {
+          e.currentTarget.style.boxShadow = `0 0 40px rgba(202,253,92,.4)`;
+        }
+      }}
+      onMouseLeave={(e) => {
+        if (!primary) {
+          e.currentTarget.style.borderColor = 'rgba(145,158,171,.28)';
+          e.currentTarget.style.color = '#fff';
+        } else {
+          e.currentTarget.style.boxShadow = `0 0 32px rgba(202,253,92,.22)`;
+        }
       }}
     >
       {children}
-    </button>
+    </a>
   );
 }

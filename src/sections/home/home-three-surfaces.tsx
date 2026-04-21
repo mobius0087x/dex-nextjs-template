@@ -4,7 +4,7 @@ import Stack from '@mui/material/Stack';
 
 import { secondaryFont } from 'src/theme/core/typography';
 
-import { V8, StorybookIcon } from './_v8/primitives';
+import { V8, V8_URLS, StorybookIcon } from './_v8/primitives';
 import { TrisurfaceCard } from './_v8/widgets';
 
 // ----------------------------------------------------------------------
@@ -21,7 +21,7 @@ export function HomeThreeSurfaces() {
           </h2>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
-          <TrisurfaceCard tag="Storybook" tagColor={V8.lime} title="No-code, browser-first." desc="Pick a template. Set fees. Deploy to a subdomain." cta="Open Storybook" cmd="storybook.liberfi.io" href="https://storybook.liberfi.io" icon={<StorybookIcon />} />
+          <TrisurfaceCard tag="Storybook" tagColor={V8.lime} title="No-code, browser-first." desc="Pick a template. Set fees. Deploy to a subdomain." cta="Open Storybook" cmd="storybook.liberfi.io" href={V8_URLS.storybook} icon={<StorybookIcon />} />
           <TrisurfaceCard tag="SDK · npm" tagColor={V8.cyan} title="Type-safe. Bring your own hosting." desc="Install @liberfi/sdk. Same contracts, your codebase." cta="Read the SDK docs" cmd="npm i @liberfi/sdk" hedge="shipping Q2 · beta" copyable />
           <TrisurfaceCard tag="Skill · agent" tagColor="#B58BFF" title="Prompt-first, agent-native." desc="liberfi-skill install dex. Your agent deploys and operates." cta="Install the skill" cmd="liberfi-skill install dex" hedge="shipping Q2 · beta" copyable />
         </div>
