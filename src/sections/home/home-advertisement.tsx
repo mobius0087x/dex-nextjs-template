@@ -2,6 +2,7 @@
 
 import type { StackProps } from '@mui/material/Stack';
 
+import Link from 'next/link';
 import Stack from '@mui/material/Stack';
 
 import { secondaryFont, primaryFont } from 'src/theme/core/typography';
@@ -72,8 +73,8 @@ export function HomeAdvertisement({ sx, ...other }: StackProps) {
           Dry deploy on devnet first, verify hashes, then pick a surface and ship.
         </p>
         <div style={{ marginTop: 36, display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
-          <CloseBtn primary href={V8_URLS.storybook}>Start Building Free</CloseBtn>
-          <CloseBtn href={V8_URLS.app}>Launch App</CloseBtn>
+          <CloseBtn primary href={V8_URLS.dashboard}>Start Building Free</CloseBtn>
+          <CloseBtn href={V8_URLS.dex}>Launch App</CloseBtn>
         </div>
         <div
           style={{
@@ -101,49 +102,53 @@ function CloseBtn({
   href: string;
 }) {
   const isExternal = /^https?:\/\//.test(href);
+  const style: React.CSSProperties = {
+    height: 52,
+    padding: '0 32px',
+    borderRadius: 9999,
+    fontFamily: primaryFont,
+    fontWeight: 700,
+    fontSize: 15,
+    cursor: 'pointer',
+    background: primary ? V8.lime : 'transparent',
+    color: primary ? '#000' : '#fff',
+    boxShadow: primary ? `0 0 32px rgba(202,253,92,.22)` : 'none',
+    whiteSpace: 'nowrap',
+    borderWidth: primary ? 0 : 1,
+    borderStyle: primary ? 'none' : 'solid',
+    borderColor: primary ? 'transparent' : 'rgba(145,158,171,.28)',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    textDecoration: 'none',
+    transition: `background .16s ${V8.easeOutQuint}, color .16s ${V8.easeOutQuint}, border-color .16s ${V8.easeOutQuint}, box-shadow .16s ${V8.easeOutQuint}`,
+  };
+  const onMouseEnter = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!primary) {
+      e.currentTarget.style.borderColor = 'rgba(202,253,92,.5)';
+      e.currentTarget.style.color = V8.lime;
+    } else {
+      e.currentTarget.style.boxShadow = `0 0 40px rgba(202,253,92,.4)`;
+    }
+  };
+  const onMouseLeave = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!primary) {
+      e.currentTarget.style.borderColor = 'rgba(145,158,171,.28)';
+      e.currentTarget.style.color = '#fff';
+    } else {
+      e.currentTarget.style.boxShadow = `0 0 32px rgba(202,253,92,.22)`;
+    }
+  };
+  if (isExternal) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" style={style} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
+        {children}
+      </a>
+    );
+  }
   return (
-    <a
-      href={href}
-      {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      style={{
-        height: 52,
-        padding: '0 32px',
-        borderRadius: 9999,
-        fontFamily: primaryFont,
-        fontWeight: 700,
-        fontSize: 15,
-        cursor: 'pointer',
-        background: primary ? V8.lime : 'transparent',
-        color: primary ? '#000' : '#fff',
-        boxShadow: primary ? `0 0 32px rgba(202,253,92,.22)` : 'none',
-        whiteSpace: 'nowrap',
-        borderWidth: primary ? 0 : 1,
-        borderStyle: primary ? 'none' : 'solid',
-        borderColor: primary ? 'transparent' : 'rgba(145,158,171,.28)',
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        textDecoration: 'none',
-        transition: `background .16s ${V8.easeOutQuint}, color .16s ${V8.easeOutQuint}, border-color .16s ${V8.easeOutQuint}, box-shadow .16s ${V8.easeOutQuint}`,
-      }}
-      onMouseEnter={(e) => {
-        if (!primary) {
-          e.currentTarget.style.borderColor = 'rgba(202,253,92,.5)';
-          e.currentTarget.style.color = V8.lime;
-        } else {
-          e.currentTarget.style.boxShadow = `0 0 40px rgba(202,253,92,.4)`;
-        }
-      }}
-      onMouseLeave={(e) => {
-        if (!primary) {
-          e.currentTarget.style.borderColor = 'rgba(145,158,171,.28)';
-          e.currentTarget.style.color = '#fff';
-        } else {
-          e.currentTarget.style.boxShadow = `0 0 32px rgba(202,253,92,.22)`;
-        }
-      }}
-    >
+    <Link href={href} style={style} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
       {children}
-    </a>
+    </Link>
   );
 }

@@ -215,13 +215,18 @@ export const V8 = {
   easeOut: 'cubic-bezier(0, 0, 0.2, 1)',
 } as const;
 
-// External destinations for V8 CTAs. Kept here so copy stays one-place-auditable.
+// Destinations for V8 CTAs — internal paths (start with '/') and external
+// URLs coexist here so copy stays one-place-auditable. Consumers decide
+// client-side routing vs target=_blank based on the leading '/'.
+// Aligned with main branch convention: Start Building Free → /dashboard,
+// Launch App → dex.liberfi.io.
 export const V8_URLS = {
-  storybook: 'https://storybook.liberfi.io',
-  app: 'https://app.liberfi.io',
-  github: 'https://github.com/liberfi-io',
-  cli: 'https://www.npmjs.com/package/@liberfi.io/cli',
-  skills: 'https://github.com/liberfi-io/liberfi-skills',
+  dashboard: '/dashboard',                                         // internal — Next.js client route
+  dex:       'https://dex.liberfi.io',                             // external — trading app
+  storybook: 'https://storybook.liberfi.io',                       // external — no-code builder
+  github:    'https://github.com/liberfi-io',                      // external — org
+  cli:       'https://www.npmjs.com/package/@liberfi.io/cli',      // external — npm package
+  skills:    'https://github.com/liberfi-io/liberfi-skills',       // external — Skill repo
 } as const;
 
 // ----------------------------------------------------------------------

@@ -568,12 +568,12 @@ function IntegrationCell({ name, src, mono, soon }: IntegrationItem & { mono?: b
       <img
         src={fullSrc}
         alt=""
-        height={mono ? 22 : 24}
+        height={24}
         style={{
           display: 'block',
           flexShrink: 0,
-          height: mono ? 22 : 24,
-          width: 'auto', // let wordmarks (Kalshi) keep their aspect ratio alongside square logomarks
+          height: 24, // locked — partners and chains render the same height; wordmarks keep aspect via width:auto
+          width: 'auto',
           maxWidth: 120,
           filter: soon ? 'grayscale(.4)' : 'none',
         }}
