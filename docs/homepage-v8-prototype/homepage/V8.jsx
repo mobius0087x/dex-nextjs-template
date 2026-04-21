@@ -17,6 +17,26 @@
 
 // ---------- V8 primitives ----------
 
+function StorybookIcon() {
+  // Lucide-style book-open — matches the "Storybook" surface name.
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+    </svg>
+  );
+}
+
+function ExternalLinkIcon() {
+  return (
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+      <polyline points="15 3 21 3 21 9"/>
+      <line x1="10" y1="14" x2="21" y2="3"/>
+    </svg>
+  );
+}
+
 function CopyIcon({ copied }) {
   if (copied) {
     return (
@@ -62,7 +82,7 @@ function CopyButton({ text, title='copy' }) {
 
 function SurfaceSwitcher() {
   const surfaces = [
-    { key:'web',   label:'Web Studio',   cmd:'→ liberfi.io/studio',            hedge:null, copyable:false },
+    { key:'web',   label:'Storybook',    cmd:'storybook.liberfi.io',           hedge:null, copyable:false, href:'https://storybook.liberfi.io' },
     { key:'sdk',   label:'SDK · npm',    cmd:'npm i @liberfi/sdk',             hedge:'shipping Q2 · beta', copyable:true },
     { key:'skill', label:'Skill · agent',cmd:'liberfi-skill install dex',      hedge:'shipping Q2 · beta', copyable:true },
   ];
@@ -90,10 +110,26 @@ function SurfaceSwitcher() {
         ))}
       </div>
       <div style={{marginTop:16,display:'flex',alignItems:'center',gap:12,fontFamily:'var(--font-mono)',fontSize:13,color:'var(--fg-secondary)',minHeight:32,flexWrap:'wrap'}}>
-        <span className="tabular" style={{color:'#fff'}}>
-          {current.copyable && <span style={{color:'#CAFD5C',marginRight:6}}>$</span>}
-          {current.cmd}
-        </span>
+        {current.href ? (
+          <a href={current.href} target="_blank" rel="noopener noreferrer" style={{
+            display:'inline-flex',alignItems:'center',gap:8,
+            color:'#fff',textDecoration:'none',
+            padding:'4px 2px',
+            transition:'color .16s var(--ease-out-quint)',
+          }}
+            onMouseEnter={e=>{e.currentTarget.style.color='#CAFD5C';}}
+            onMouseLeave={e=>{e.currentTarget.style.color='#fff';}}
+          >
+            <StorybookIcon/>
+            <span className="tabular">{current.cmd}</span>
+            <ExternalLinkIcon/>
+          </a>
+        ) : (
+          <span className="tabular" style={{color:'#fff'}}>
+            {current.copyable && <span style={{color:'#CAFD5C',marginRight:6}}>$</span>}
+            {current.cmd}
+          </span>
+        )}
         {current.hedge && (
           <span style={{fontSize:10,color:'#FFAB00',padding:'2px 6px',borderRadius:9999,border:'1px solid rgba(255,171,0,.4)',letterSpacing:'.12em',textTransform:'uppercase',whiteSpace:'nowrap'}}>{current.hedge}</span>
         )}
@@ -118,6 +154,10 @@ function BrutalistPanel({ num, claim, accent, context, delayMs=0, tone='lime' })
     WebkitTextFillColor:'transparent',
     color:'transparent',
   };
+  // Italic + background-clip:text clips the italic's right-side overhang.
+  // paddingRight extends the clip box; negative marginRight cancels the layout shift
+  // so following text keeps its original position.
+  const italicOverhangFix = { paddingRight:'0.12em', marginRight:'-0.12em' };
   return (
     <div ref={ref} style={{
       display:'grid',gridTemplateColumns:'1fr 3fr',gap:64,alignItems:'center',
@@ -126,12 +166,12 @@ function BrutalistPanel({ num, claim, accent, context, delayMs=0, tone='lime' })
       transform: seen ? 'translateY(0)' : 'translateY(12px)',
       transition: `opacity .55s cubic-bezier(.22,1,.36,1) ${delayMs}ms, transform .55s cubic-bezier(.22,1,.36,1) ${delayMs}ms`,
     }}>
-      <div className="tabular" style={{...gradStyle,fontFamily:'var(--font-display)',fontWeight:800,fontStyle:'italic',fontSize:'6.5rem',lineHeight:1,letterSpacing:'-.04em'}}>
+      <div className="tabular" style={{...gradStyle,...italicOverhangFix,fontFamily:'var(--font-display)',fontWeight:800,fontStyle:'italic',fontSize:'6.5rem',lineHeight:1,letterSpacing:'-.04em'}}>
         {String(num).padStart(2,'0')}
       </div>
       <div>
         <h3 style={{fontFamily:'var(--font-display)',fontWeight:800,fontSize:40,lineHeight:1.1,letterSpacing:'-.02em',margin:0}}>
-          {pre}{accent && <span style={{...gradStyle,fontStyle:'italic'}}>{accent}</span>}{post}
+          {pre}{accent && <span style={{...gradStyle,...italicOverhangFix,fontStyle:'italic'}}>{accent}</span>}{post}
         </h3>
         <div style={{marginTop:14,fontFamily:'var(--font-mono)',fontSize:12,color:'var(--fg-secondary)',letterSpacing:'.04em',lineHeight:1.6}}>
           {context}
@@ -173,7 +213,7 @@ function AgentSessionLog() {
       fontFamily:'var(--font-mono)',fontSize:12.5,lineHeight:1.75,
     }}>
       <div style={{padding:'12px 18px',borderBottom:'1px solid rgba(145,158,171,.08)',display:'flex',justifyContent:'space-between',color:'var(--fg-secondary)',fontSize:10,letterSpacing:'.14em',textTransform:'uppercase'}}>
-        <span>Agent session · dry-run · 2026-04-21</span>
+        <span>Simulated session · shipping Q2 2026</span>
         <span style={{color:'#22C55E'}}>● ACTIVE</span>
       </div>
       <div style={{padding:'20px 18px',display:'flex',flexDirection:'column',gap:8}}>
@@ -251,34 +291,53 @@ function TaskPipelineViz() {
 }
 
 function IntegrationStrip() {
-  const chains   = ['Solana','Ethereum','BSC'];
-  const partners = ['Hyperliquid','Jupiter','Polymarket','Kalshi','UMA'];
-  const Cell = ({ children, mono }) => (
-    <span style={{
+  const chains = [
+    { name:'Solana',   src:'../assets/integrations/chain-sol.svg' },
+    { name:'Ethereum', src:'../assets/integrations/chain-eth.svg' },
+    { name:'BSC',      src:'../assets/integrations/chain-bnb.svg' },
+    { name:'Tron',     src:'../assets/integrations/chain-trx.svg',  soon:true },
+    { name:'Base',     src:'../assets/integrations/chain-base.svg', soon:true },
+  ];
+  const partners = [
+    { name:'Hyperliquid', src:'../assets/integrations/partner-hl.svg' },
+    { name:'Jupiter',     src:'../assets/integrations/partner-jup.svg' },
+    { name:'Polymarket',  src:'../assets/integrations/partner-poly.svg' },
+    { name:'Kalshi',      src:'../assets/integrations/partner-kalshi.svg' },
+    { name:'UMA',         src:'../assets/integrations/partner-uma.svg' },
+  ];
+  const Cell = ({ name, src, mono, soon }) => (
+    <div style={{
+      display:'inline-flex',alignItems:'center',gap:10,
       fontFamily: mono ? 'var(--font-mono)' : 'var(--font-display)',
-      fontSize: mono ? 12 : 18, fontWeight: mono ? 500 : 700,
-      color: 'var(--fg-secondary)', opacity:.55,
-      letterSpacing: mono ? '.1em' : '-.01em',
+      fontSize: mono ? 13 : 17, fontWeight: mono ? 500 : 700,
+      color: 'var(--fg-secondary)', opacity: soon ? .45 : .6,
+      letterSpacing: mono ? '.08em' : '-.01em',
       padding:'8px 14px',cursor:'default',
       transition:'opacity .2s var(--ease-out), color .2s var(--ease-out)',
     }}
       onMouseEnter={e=>{e.currentTarget.style.opacity=1;e.currentTarget.style.color='#fff';}}
-      onMouseLeave={e=>{e.currentTarget.style.opacity=.55;e.currentTarget.style.color='var(--fg-secondary)';}}
-    >{children}</span>
+      onMouseLeave={e=>{e.currentTarget.style.opacity=soon?.45:.6;e.currentTarget.style.color='var(--fg-secondary)';}}
+    >
+      <img src={src} alt="" width={mono?22:24} height={mono?22:24} style={{display:'block',flexShrink:0,filter:soon?'grayscale(.4)':'none'}}/>
+      <span>{name}</span>
+      {soon && (
+        <span style={{fontFamily:'var(--font-mono)',fontSize:9,color:'#FFAB00',padding:'1px 6px',borderRadius:9999,border:'1px solid rgba(255,171,0,.4)',letterSpacing:'.12em',textTransform:'uppercase',whiteSpace:'nowrap'}}>soon</span>
+      )}
+    </div>
+  );
+  const Row = ({ label, items, mono }) => (
+    <div style={{display:'flex',alignItems:'center',gap:12,flexWrap:'wrap'}}>
+      <span style={{fontFamily:'var(--font-mono)',fontSize:10,letterSpacing:'.14em',color:'var(--fg-secondary)',textTransform:'uppercase',minWidth:72}}>{label}</span>
+      <div style={{flex:1,display:'flex',alignItems:'center',gap:4,flexWrap:'wrap',justifyContent:'center'}}>
+        {items.map(it=><Cell key={it.name} mono={mono} {...it}/>)}
+      </div>
+    </div>
   );
   return (
-    <div style={{border:'1px solid rgba(145,158,171,.12)',borderRadius:16,padding:'24px 32px',background:'#050505'}}>
-      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:40,flexWrap:'wrap'}}>
-        <div style={{display:'flex',alignItems:'center',gap:4,flexWrap:'wrap'}}>
-          <span style={{fontFamily:'var(--font-mono)',fontSize:10,letterSpacing:'.14em',color:'var(--fg-secondary)',textTransform:'uppercase',marginRight:10}}>Chains</span>
-          {chains.map(c=><Cell key={c}>{c}</Cell>)}
-        </div>
-        <div style={{flex:1,minWidth:40,height:1,background:'rgba(145,158,171,.08)'}}/>
-        <div style={{display:'flex',alignItems:'center',gap:4,flexWrap:'wrap'}}>
-          <span style={{fontFamily:'var(--font-mono)',fontSize:10,letterSpacing:'.14em',color:'var(--fg-secondary)',textTransform:'uppercase',marginRight:10}}>Partners</span>
-          {partners.map(p=><Cell key={p} mono>{p}</Cell>)}
-        </div>
-      </div>
+    <div style={{border:'1px solid rgba(145,158,171,.12)',borderRadius:16,padding:'24px 32px',background:'#050505',display:'flex',flexDirection:'column',gap:16}}>
+      <Row label="Chains"   items={chains}/>
+      <div style={{height:1,background:'rgba(145,158,171,.08)'}}/>
+      <Row label="Partners" items={partners} mono/>
     </div>
   );
 }
@@ -338,42 +397,73 @@ function FAQItem({ q, a }) {
   );
 }
 
-function AuroraAmbient() {
-  // Only ambient loop on page — Close only. Disabled by reduced-motion.
+// ---------- V8 sections ----------
+
+function V8CloseBackground() {
+  // Ports liberfi.io bottom-CTA bg — full-bleed ready.mp4 loop.
+  const videoRef = React.useRef(null);
+  const reduced = useReducedMotion();
+  React.useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (reduced) { v.pause(); v.currentTime = 0; }
+    else { v.play().catch(() => {}); }
+  }, [reduced]);
   return (
-    <div aria-hidden="true" className="v8-aurora" style={{
-      position:'absolute',inset:0,pointerEvents:'none',overflow:'hidden',
-    }}>
+    <div aria-hidden="true" style={{position:'absolute',inset:0,pointerEvents:'none',overflow:'hidden'}}>
+      <video
+        ref={videoRef}
+        autoPlay loop muted playsInline
+        preload="auto"
+        style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',opacity:0.75}}
+      >
+        <source src="../assets/ready.mp4" type="video/mp4"/>
+      </video>
+      {/* Top fade — blends seamlessly from preceding FAQs section */}
       <div style={{
-        position:'absolute',left:'50%',top:'50%',width:900,height:900,
-        transform:'translate(-50%,-50%)',
-        background:'radial-gradient(closest-side, rgba(202,253,92,.09), rgba(142,51,255,.04) 55%, transparent 70%)',
-        filter:'blur(20px)',
-        animation:'v8-aurora 18s ease-in-out infinite',
+        position:'absolute',left:0,right:0,top:0,height:180,
+        background:'linear-gradient(180deg, #000 0%, transparent 100%)',
       }}/>
-      <style>{`
-        @keyframes v8-aurora {
-          0%, 100% { transform: translate(-50%, -50%) scale(1);   opacity: .6; }
-          50%      { transform: translate(-48%, -52%) scale(1.1); opacity: .9; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .v8-aurora > div { animation: none !important; }
-        }
-      `}</style>
     </div>
   );
 }
 
-// ---------- V8 sections ----------
+function V8HeroBackground() {
+  // Ports the liberfi.io live hero backdrop — full-bleed looping mp4
+  // (fiber-optic light trails). Muted + autoplay + loop matches prod behavior.
+  // Reduced-motion guard pauses at frame 0 (first frame acts as poster).
+  const videoRef = React.useRef(null);
+  const reduced = useReducedMotion();
+  React.useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (reduced) { v.pause(); v.currentTime = 0; }
+    else { v.play().catch(() => {}); }
+  }, [reduced]);
+  return (
+    <div aria-hidden="true" style={{position:'absolute',inset:0,pointerEvents:'none',overflow:'hidden'}}>
+      <video
+        ref={videoRef}
+        autoPlay loop muted playsInline
+        preload="auto"
+        style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',opacity:0.9}}
+      >
+        <source src="../assets/top.mp4" type="video/mp4"/>
+      </video>
+      {/* Bottom fade — keeps the transition into next section clean */}
+      <div style={{
+        position:'absolute',left:0,right:0,bottom:0,height:240,
+        background:'linear-gradient(180deg, transparent 0%, #000 100%)',
+      }}/>
+    </div>
+  );
+}
 
 function V8Hero() {
   return (
-    <section style={{padding:'180px 32px 120px'}}>
-      <div style={{maxWidth:1200,margin:'0 auto'}}>
-        <div style={{display:'flex',gap:10,alignItems:'center',marginBottom:28,flexWrap:'wrap'}}>
-          <Eyebrow>v4.2.1 · Solana mainnet · no-code defi builder</Eyebrow>
-          <span style={{fontFamily:'var(--font-mono)',fontSize:10,color:'#22C55E',letterSpacing:'.12em',padding:'3px 8px',background:'rgba(34,197,94,.12)',borderRadius:9999,whiteSpace:'nowrap'}}>● REPRODUCIBLE BUILD</span>
-        </div>
+    <section style={{padding:'180px 32px 120px',position:'relative',overflow:'hidden'}}>
+      <V8HeroBackground/>
+      <div style={{maxWidth:1200,margin:'0 auto',position:'relative',zIndex:1}}>
         <h1 style={{fontFamily:'var(--font-display)',fontWeight:800,fontSize:112,lineHeight:1,letterSpacing:'-.035em',margin:0}}>
           Build DeFi.<br/><span className="grad-accent" style={{fontStyle:'italic'}}>Any surface.</span>
         </h1>
@@ -383,7 +473,7 @@ function V8Hero() {
           </p>
           <div style={{display:'flex',gap:10,justifyContent:'flex-end',flexWrap:'wrap'}}>
             <Btn primary size="lg">Start Building Free</Btn>
-            <Btn ghost size="lg">Watch Demo</Btn>
+            <Btn ghost size="lg">Launch App</Btn>
           </div>
         </div>
         <SurfaceSwitcher/>
@@ -427,7 +517,7 @@ function V8Markets() {
         </div>
         <V8ExecutionRow num={1} tag="swap"    tagColor="#CAFD5C" title="Aggregated spot."         subhead="42 venues routed. Anti-MEV on by default." strip={['Jupiter','1inch','PancakeSwap','Jito','Flashbots']} badge={<RealTxnBadge/>} mock={<SwapMock/>}/>
         <V8ExecutionRow num={2} tag="perps"   tagColor="#00B8D9" title="Perps via Hyperliquid."   subhead="50× · hourly funding · on-chain. No gas wars." strip={['isolated','cross','TP/SL','24 markets','4 chains']} mock={<PerpsMock/>} flip/>
-        <V8ExecutionRow num={3} tag="predict" tagColor="#B58BFF" title="Prediction, UMA-resolved."subhead="Binary or multi-outcome. Orderbook-style liquidity." strip={['Poly','Kalshi','1% maker/taker','propose your own']} mock={<PredictMock/>}/>
+        <V8ExecutionRow num={3} tag="predict" tagColor="#B58BFF" title="Prediction, UMA-resolved."subhead="Binary or multi-outcome. Orderbook-style liquidity." strip={['Polymarket','Kalshi','propose your own']} mock={<PredictMock/>}/>
       </div>
     </section>
   );
@@ -443,7 +533,7 @@ function V8WhereWeWin() {
           </h2>
         </div>
         <div>
-          <BrutalistPanel tone="lime"   num={1} claim="Agent-native from day one." accent="Agent-native" context="Your DEX installs as a Skill. Autonomous deploy, autonomous trade. Not a roadmap." delayMs={0}/>
+          <BrutalistPanel tone="lime"   num={1} claim="Agent-native from day one." accent="Agent-native" context="Your DEX installs as a Skill. Deploy and route — with the permission boundaries you set." delayMs={0}/>
           <BrutalistPanel tone="cyan"   num={2} claim="You own the brand. We run the infra." accent="brand" context="Custom subdomain. Audited contracts. 0.1% platform fee — nothing else." delayMs={150}/>
           <BrutalistPanel tone="violet" num={3} claim="Growth pays from trades, not grants." accent="trades" context="L1/L2/L3 referrals on every fill. No token emission. No airdrop lottery." delayMs={300}/>
         </div>
@@ -452,7 +542,7 @@ function V8WhereWeWin() {
   );
 }
 
-function TrisurfaceCardV8({ tag, tagColor, title, desc, cta, cmd, hedge, copyable }) {
+function TrisurfaceCardV8({ tag, tagColor, title, desc, cta, cmd, hedge, copyable, href, icon }) {
   const ref = React.useRef(null);
   const onMove = (e) => {
     const el = ref.current;
@@ -461,11 +551,12 @@ function TrisurfaceCardV8({ tag, tagColor, title, desc, cta, cmd, hedge, copyabl
     el.style.setProperty('--mx', `${e.clientX - r.left}px`);
     el.style.setProperty('--my', `${e.clientY - r.top}px`);
   };
+  const ctaCommon = {fontFamily:'var(--font-mono)',fontSize:12,color:'#CAFD5C',textDecoration:'none',display:'inline-flex',alignItems:'center',gap:6};
   return (
     <div ref={ref} onMouseMove={onMove} className="v8-tris-card" style={{
-      padding:28,border:'1px solid rgba(145,158,171,.16)',borderRadius:16,
+      padding:24,border:'1px solid rgba(145,158,171,.16)',borderRadius:16,
       background:'linear-gradient(180deg,#131411 0%,#0B0B0B 100%)',
-      display:'flex',flexDirection:'column',gap:14,minHeight:300,
+      display:'flex',flexDirection:'column',gap:10,minHeight:220,
       position:'relative',overflow:'hidden',cursor:'default',
     }}>
       <div aria-hidden="true" className="v8-tris-glow" style={{
@@ -473,18 +564,38 @@ function TrisurfaceCardV8({ tag, tagColor, title, desc, cta, cmd, hedge, copyabl
         background:'radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(202,253,92,.09), transparent 65%)',
         transition:'opacity .3s var(--ease-out)',
       }}/>
-      <div style={{position:'relative',display:'flex',flexDirection:'column',gap:14,height:'100%'}}>
-        <div style={{fontFamily:'var(--font-mono)',fontSize:10,letterSpacing:'.14em',color:tagColor || 'var(--fg-secondary)',textTransform:'uppercase'}}>● {tag}</div>
+      <div style={{position:'relative',display:'flex',flexDirection:'column',gap:10,height:'100%'}}>
+        <div style={{fontFamily:'var(--font-mono)',fontSize:10,letterSpacing:'.14em',color:tagColor || 'var(--fg-secondary)',textTransform:'uppercase',display:'flex',alignItems:'center',gap:6}}>
+          <span>● {tag}</span>
+          {icon && <span style={{display:'inline-flex',color:tagColor || 'inherit'}}>{icon}</span>}
+        </div>
         <h3 style={{fontFamily:'var(--font-display)',fontWeight:700,fontSize:24,margin:0,letterSpacing:'-.01em'}}>{title}</h3>
         <p style={{fontFamily:'var(--font-sans)',fontSize:14,color:'var(--fg-secondary)',lineHeight:1.55,margin:0,flex:1}}>{desc}</p>
-        <div style={{padding:'10px 12px',background:'#000',border:'1px solid rgba(145,158,171,.12)',borderRadius:8,fontFamily:'var(--font-mono)',fontSize:11,color:'#fff',display:'flex',alignItems:'center',justifyContent:'space-between',gap:8}}>
-          <span className="tabular" style={{overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',flex:1}}>
-            {copyable && <span style={{color:'#CAFD5C',marginRight:4}}>$</span>}{cmd}
-          </span>
-          {hedge && <span style={{fontSize:9,color:'#FFAB00',padding:'1px 6px',borderRadius:9999,border:'1px solid rgba(255,171,0,.4)',letterSpacing:'.12em',textTransform:'uppercase',whiteSpace:'nowrap'}}>beta</span>}
-          {copyable && <CopyButton text={cmd} title={`copy: ${cmd}`}/>}
-        </div>
-        <div style={{fontFamily:'var(--font-mono)',fontSize:12,color:'#CAFD5C'}}>{cta} →</div>
+        {href ? (
+          <a href={href} target="_blank" rel="noopener noreferrer" style={{padding:'10px 12px',background:'#000',border:'1px solid rgba(145,158,171,.12)',borderRadius:8,fontFamily:'var(--font-mono)',fontSize:11,color:'#fff',display:'flex',alignItems:'center',justifyContent:'space-between',gap:8,textDecoration:'none',transition:'border-color .16s var(--ease-out-quint)'}}
+            onMouseEnter={e=>{e.currentTarget.style.borderColor='rgba(202,253,92,.5)';}}
+            onMouseLeave={e=>{e.currentTarget.style.borderColor='rgba(145,158,171,.12)';}}
+          >
+            <span style={{display:'inline-flex',alignItems:'center',gap:8,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',flex:1}}>
+              {icon && <span style={{color:tagColor || '#CAFD5C',flexShrink:0}}>{icon}</span>}
+              <span className="tabular" style={{overflow:'hidden',textOverflow:'ellipsis'}}>{cmd}</span>
+            </span>
+            <span style={{color:'var(--fg-secondary)',display:'inline-flex'}}><ExternalLinkIcon/></span>
+          </a>
+        ) : (
+          <div style={{padding:'10px 12px',background:'#000',border:'1px solid rgba(145,158,171,.12)',borderRadius:8,fontFamily:'var(--font-mono)',fontSize:11,color:'#fff',display:'flex',alignItems:'center',justifyContent:'space-between',gap:8}}>
+            <span className="tabular" style={{overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',flex:1}}>
+              {copyable && <span style={{color:'#CAFD5C',marginRight:4}}>$</span>}{cmd}
+            </span>
+            {hedge && <span style={{fontSize:9,color:'#FFAB00',padding:'1px 6px',borderRadius:9999,border:'1px solid rgba(255,171,0,.4)',letterSpacing:'.12em',textTransform:'uppercase',whiteSpace:'nowrap'}}>beta</span>}
+            {copyable && <CopyButton text={cmd} title={`copy: ${cmd}`}/>}
+          </div>
+        )}
+        {href ? (
+          <a href={href} target="_blank" rel="noopener noreferrer" style={ctaCommon}>{cta} →</a>
+        ) : (
+          <div style={ctaCommon}>{cta} →</div>
+        )}
       </div>
     </div>
   );
@@ -492,8 +603,8 @@ function TrisurfaceCardV8({ tag, tagColor, title, desc, cta, cmd, hedge, copyabl
 
 function V8ThreeSurfaces() {
   const cards = [
-    { tag:'Web Studio',    tagColor:'#CAFD5C', title:'No-code, browser-first.',      desc:'Pick a template. Set fees. Deploy to a subdomain.',                  cta:'Open the builder',    cmd:'→ liberfi.io/studio',            hedge:null,                copyable:false },
-    { tag:'SDK · npm',     tagColor:'#00B8D9', title:'Type-safe, self-hosted.',      desc:'Install @liberfi/sdk. Same contracts, your codebase.',               cta:'Read the SDK docs',   cmd:'npm i @liberfi/sdk',             hedge:'shipping Q2 · beta',copyable:true },
+    { tag:'Storybook',     tagColor:'#CAFD5C', title:'No-code, browser-first.',      desc:'Pick a template. Set fees. Deploy to a subdomain.',                  cta:'Open Storybook',      cmd:'storybook.liberfi.io',           hedge:null,                copyable:false, href:'https://storybook.liberfi.io', icon:<StorybookIcon/> },
+    { tag:'SDK · npm',     tagColor:'#00B8D9', title:'Type-safe. Bring your own hosting.', desc:'Install @liberfi/sdk. Same contracts, your codebase.',            cta:'Read the SDK docs',   cmd:'npm i @liberfi/sdk',             hedge:'shipping Q2 · beta',copyable:true },
     { tag:'Skill · agent', tagColor:'#B58BFF', title:'Prompt-first, agent-native.',  desc:'liberfi-skill install dex. Your agent deploys and operates.',        cta:'Install the skill',   cmd:'liberfi-skill install dex',      hedge:'shipping Q2 · beta',copyable:true },
   ];
   return (
@@ -548,7 +659,7 @@ function V8Agent() {
               <div style={{fontFamily:'var(--font-mono)',fontSize:10,letterSpacing:'.14em',color:'var(--fg-secondary)',textTransform:'uppercase',marginBottom:10}}>Attributes</div>
               <div style={{display:'flex',flexDirection:'column',gap:6}}>
                 <DotStrip items={['type-safe','tree-shakable','< 50KB gzipped']}/>
-                <DotStrip items={['MCP-native','Claude','Cursor','Windsurf']}/>
+                <DotStrip items={['MCP-compatible','JSON contract','no wrapper code']}/>
                 <DotStrip items={['deterministic JSON','no wrapper code']}/>
               </div>
             </div>
@@ -578,6 +689,9 @@ function V8TaskEngine() {
               Tasks resolve an on-chain condition — a swap, a deposit, a hold. Not a "follow on Twitter" quest. Referrals pay out per trade, on-chain, instant.
             </p>
             <TaskPipelineViz/>
+            <div style={{marginTop:18}}>
+              <DotStrip items={['on-chain conditions','per-task atom','no quest checkbox']}/>
+            </div>
           </div>
           <GrowCascadeViz/>
         </div>
@@ -586,15 +700,58 @@ function V8TaskEngine() {
   );
 }
 
+function V8DeployStep({ idx, title, desc, cliPrompt, cliBody, seen }) {
+  const delay = idx * 140;
+  return (
+    <div style={{
+      display:'grid',gridTemplateColumns:'64px 1fr 1.3fr',gap:24,alignItems:'flex-start',
+      padding:'28px 0',position:'relative',
+      opacity: seen ? 1 : 0,
+      transform: seen ? 'translateY(0)' : 'translateY(10px)',
+      transition: `opacity .5s var(--ease-out-quint) ${delay}ms, transform .5s var(--ease-out-quint) ${delay}ms`,
+    }}>
+      {/* Step number — sits on the continuous backbone line via bg */}
+      <div style={{position:'relative',zIndex:1,display:'flex',alignItems:'center',justifyContent:'center',height:48}}>
+        <div className="tabular" style={{
+          width:48,height:48,borderRadius:9999,
+          border: seen ? '1px solid rgba(202,253,92,.5)' : '1px solid rgba(145,158,171,.24)',
+          background:'#000',
+          color: seen ? '#CAFD5C' : 'var(--fg-secondary)',
+          fontFamily:'var(--font-mono)',fontSize:12,fontWeight:700,letterSpacing:'.1em',
+          display:'flex',alignItems:'center',justifyContent:'center',
+          boxShadow: seen ? '0 0 18px rgba(202,253,92,.18)' : 'none',
+          transition:`border-color .35s var(--ease-out-quint) ${delay+200}ms, color .35s var(--ease-out-quint) ${delay+200}ms, box-shadow .35s var(--ease-out-quint) ${delay+200}ms`,
+        }}>
+          0{idx+1}
+        </div>
+      </div>
+      {/* Title + desc */}
+      <div style={{paddingTop:8}}>
+        <div style={{fontFamily:'var(--font-display)',fontWeight:700,fontSize:22,letterSpacing:'-.01em'}}>{title}</div>
+        <div style={{fontFamily:'var(--font-sans)',fontSize:14,color:'var(--fg-secondary)',marginTop:8,lineHeight:1.55}}>{desc}</div>
+      </div>
+      {/* Per-step CLI */}
+      <div style={{
+        padding:'12px 16px',background:'#050505',border:'1px solid rgba(145,158,171,.12)',borderRadius:10,
+        fontFamily:'var(--font-mono)',fontSize:12,color:'var(--fg-secondary)',
+        overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',
+      }}>
+        <span style={{color: cliPrompt === '✓' ? '#22C55E' : '#CAFD5C',marginRight:6}}>{cliPrompt}</span>
+        <span className="tabular">{cliBody}</span>
+      </div>
+    </div>
+  );
+}
+
 function V8Deploy() {
-  const [ref, seen] = useInView({threshold:0.2});
-  const steps = [
-    ['Pick a template', 'Spot · perps-terminal · prediction-market · 5 more'],
-    ['Configure',       'Symbol, supply, fee split — four fields, no code'],
-    ['Audit preview',   'See your exact contracts. Hashes match the registry.'],
-    ['Signed deploy',   'One transaction. Solana mainnet. Irreversible, reproducible.'],
-  ];
+  const [ref, seen] = useInView({threshold:0.15});
   const [statsRef, statsSeen] = useInView({threshold:0.3});
+  const steps = [
+    { title:'Pick a template', desc:'Spot · perps-terminal · prediction-market · 5 more',           cliPrompt:'$', cliBody:'liberfi init --template perps-terminal' },
+    { title:'Configure',       desc:'Symbol, supply, fee split — four fields, no code',             cliPrompt:'$', cliBody:'set --symbol LBFI --fee 0.1 --supply 1e9' },
+    { title:'Audit preview',   desc:'See your exact contracts. Hashes match the registry.',         cliPrompt:'✓', cliBody:'0x7fa5…c1e2 matches registry · Trail of Bits · Q4 25' },
+    { title:'Signed deploy',   desc:'One transaction. Solana mainnet. Irreversible, reproducible.', cliPrompt:'✓', cliBody:'5bxK… · block 42 · 2.3s · live at lbfi.solana.liberfi.app' },
+  ];
   const stats = [
     { label:'Deploy time',  val:10,   suffix:'min',  note:'mean · p99 12m' },
     { label:'Upfront cost', val:0,    prefix:'$',    note:'no credit card' },
@@ -609,26 +766,15 @@ function V8Deploy() {
             Idea to live in <span className="grad-accent">ten minutes.</span>
           </h2>
         </div>
-        <div ref={ref} style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:0,borderTop:'1px solid rgba(145,158,171,.16)'}}>
+        {/* Vertical timeline */}
+        <div ref={ref} style={{maxWidth:960,margin:'0 auto 72px',position:'relative'}}>
+          {/* Backbone line */}
+          <div style={{position:'absolute',left:32,top:52,bottom:52,width:1,background:'rgba(145,158,171,.16)'}}/>
           {steps.map((s,i)=>(
-            <div key={i} style={{
-              padding:'32px 24px 32px 0',
-              borderRight:i<3?'1px solid rgba(145,158,171,.08)':'none',
-              paddingLeft:i>0?24:0,
-              opacity: seen ? 1 : 0,
-              transform: seen ? 'translateY(0)' : 'translateY(10px)',
-              transition: `opacity .55s var(--ease-out-quint) ${i*110}ms, transform .55s var(--ease-out-quint) ${i*110}ms`,
-            }}>
-              <div className="tabular" style={{fontFamily:'var(--font-mono)',fontSize:11,color:'#CAFD5C',letterSpacing:'.14em'}}>0{i+1}</div>
-              <div style={{fontFamily:'var(--font-display)',fontWeight:700,fontSize:22,marginTop:12,letterSpacing:'-.01em'}}>{s[0]}</div>
-              <div style={{fontFamily:'var(--font-sans)',fontSize:14,color:'var(--fg-secondary)',marginTop:10,lineHeight:1.55}}>{s[1]}</div>
-            </div>
+            <V8DeployStep key={i} idx={i} seen={seen} {...s}/>
           ))}
         </div>
-        <div style={{marginTop:40,padding:'20px 24px',background:'#050505',border:'1px solid rgba(145,158,171,.12)',borderRadius:12,fontFamily:'var(--font-mono)',fontSize:14,color:'var(--fg-secondary)',overflowX:'auto'}}>
-          <span style={{color:'#CAFD5C'}}>$</span>&nbsp;liberfi deploy --template perps-terminal --symbol LBFI --fee 0.1
-        </div>
-        {/* 4 big stats — absorbs copy deck §07 Why Liberfi */}
+        {/* 4 big stats — proof row (absorbs copy deck §07 Why Liberfi) */}
         <div ref={statsRef} style={{marginTop:40,display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:0,border:'1px solid rgba(145,158,171,.12)',borderRadius:16,overflow:'hidden'}}>
           {stats.map((s,i)=>(
             <div key={i} style={{padding:28,borderRight:i<3?'1px solid rgba(145,158,171,.08)':'none'}}>
@@ -639,13 +785,6 @@ function V8Deploy() {
               <div style={{fontFamily:'var(--font-mono)',fontSize:11,color:'var(--fg-secondary)',marginTop:6}}>{s.note}</div>
             </div>
           ))}
-        </div>
-        {/* Attestation badge */}
-        <div style={{marginTop:24,display:'flex',gap:16,alignItems:'center',padding:'14px 20px',border:'1px dashed rgba(145,158,171,.2)',borderRadius:12,fontFamily:'var(--font-mono)',fontSize:12,color:'var(--fg-secondary)',flexWrap:'wrap'}}>
-          <span style={{color:'#22C55E'}}>● ATTESTED</span>
-          <span className="tabular" style={{color:'#fff'}}>contract 0x7fa5…c1e2</span>
-          <span>audited by Trail of Bits · Q4 25</span>
-          <span style={{marginLeft:'auto',color:'#CAFD5C'}}>View on Solscan →</span>
         </div>
       </div>
     </section>
@@ -702,6 +841,8 @@ function V8Templates() {
 
 function V8FAQs() {
   const faqs = [
+    { q:'What is Liberfi?',
+      a:'Liberfi is a no-code defi site builder — the web3 landing page builder that ships a full trading stack (spot, perps, prediction) in ten minutes. It is a defi site builder for teams who would rather operate a market than build the plumbing.' },
     { q:'Do I need smart-contract experience?',
       a:'No. The core contracts are audited and pre-deployed. You configure parameters and sign once. No solidity, no rust.' },
     { q:'What does "agent-native" mean in practice?',
@@ -732,8 +873,8 @@ function V8FAQs() {
 function V8Close() {
   return (
     <section style={{padding:'160px 32px 120px',borderTop:'1px solid rgba(145,158,171,.12)',position:'relative',overflow:'hidden'}}>
-      <AuroraAmbient/>
-      <div style={{maxWidth:900,margin:'0 auto',position:'relative',textAlign:'center'}}>
+      <V8CloseBackground/>
+      <div style={{maxWidth:900,margin:'0 auto',position:'relative',zIndex:1,textAlign:'center'}}>
         <h2 style={{fontFamily:'var(--font-display)',fontWeight:800,fontSize:72,lineHeight:1.02,letterSpacing:'-.03em',margin:0}}>
           Start Building.<br/><span className="grad-accent" style={{fontStyle:'italic'}}>Any surface.</span>
         </h2>
@@ -745,8 +886,7 @@ function V8Close() {
         </p>
         <div style={{marginTop:36,display:'flex',gap:10,flexWrap:'wrap',justifyContent:'center'}}>
           <Btn primary size="lg">Start Building Free</Btn>
-          <Btn ghost size="lg">github/liberfi</Btn>
-          <Btn ghost size="lg">Watch Demo</Btn>
+          <Btn ghost size="lg">Launch App</Btn>
         </div>
         <div style={{marginTop:96,fontFamily:'var(--font-mono)',fontSize:11,color:'var(--fg-secondary)',letterSpacing:'.08em'}}>
           · Powered by Liberfi ·

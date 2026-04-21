@@ -35,7 +35,7 @@ function Eyebrow({ children }) {
   return <div style={{fontFamily:'var(--font-mono)',fontSize:11,textTransform:'uppercase',letterSpacing:'.14em',color:'var(--fg-secondary)'}}>{children}</div>;
 }
 
-function Btn({ children, primary, ghost, size='md', href='#', onClick, icon }) {
+function Btn({ children, primary, ghost, size='md', onClick, icon }) {
   const h = size==='lg'?52:size==='sm'?36:44;
   const base = { height: h, padding: `0 ${size==='lg'?32:24}px`, borderRadius: 9999, fontFamily:'var(--font-sans)', fontWeight:700, fontSize: size==='lg'?15:14, cursor:'pointer', border:0, display:'inline-flex', alignItems:'center', gap:8, whiteSpace:'nowrap' };
   const style = primary
@@ -51,7 +51,7 @@ function HeaderBar({ variant, onVariant, variants }) {
     <header style={{position:'sticky',top:0,zIndex:50,background:'rgba(0,0,0,.75)',backdropFilter:'blur(12px)',borderBottom:'1px solid rgba(145,158,171,.12)'}}>
       <div style={{maxWidth:1280,margin:'0 auto',padding:'16px 32px',display:'flex',alignItems:'center',gap:24}}>
         <div style={{display:'flex',alignItems:'center',gap:10}}>
-          <div style={{width:28,height:28,background:'#CAFD5C',borderRadius:6,display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'var(--font-display)',fontWeight:800,color:'#000'}}>L</div>
+          <img src="../assets/logo-single.svg" alt="Liberfi" width={28} height={28} style={{display:'block'}}/>
           <div style={{fontFamily:'var(--font-display)',fontWeight:800,fontSize:18,letterSpacing:'-.01em'}}>liberfi</div>
         </div>
         <nav style={{display:'flex',gap:24,marginLeft:40,fontFamily:'var(--font-sans)',fontSize:14,color:'var(--fg-secondary)'}}>
@@ -80,7 +80,7 @@ function FooterBar() {
     <footer style={{padding:'48px 32px 32px',borderTop:'1px solid rgba(145,158,171,.12)',marginTop:80}}>
       <div style={{maxWidth:1280,margin:'0 auto',display:'flex',justifyContent:'space-between',alignItems:'center',gap:32,flexWrap:'wrap',fontFamily:'var(--font-mono)',fontSize:12,color:'var(--fg-secondary)',letterSpacing:'.04em'}}>
         <div style={{display:'flex',gap:12,alignItems:'center'}}>
-          <div style={{width:24,height:24,background:'#CAFD5C',borderRadius:5,display:'flex',alignItems:'center',justifyContent:'center',color:'#000',fontFamily:'var(--font-display)',fontWeight:800,fontSize:14}}>L</div>
+          <img src="../assets/logo-single.svg" alt="Liberfi" width={22} height={22} style={{display:'block'}}/>
           <span>liberfi © 2026 · built on solana</span>
         </div>
         <div>· docs · discord · github · twitter ·</div>

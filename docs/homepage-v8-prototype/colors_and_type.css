@@ -234,13 +234,18 @@ p, .body { font-size: var(--text-base); line-height: 1.6; color: var(--fg-primar
   color: var(--fg-secondary);
 }
 
-/* Gradient accent — allowed ONLY once per section, on the h1/h2 one-word accent */
+/* Gradient accent — allowed ONLY once per section, on the h1/h2 one-word accent.
+   padding-right + negative margin-right extend the background-clip box so italic
+   glyphs' right-side overhang renders (without the pair the slanted edge is clipped).
+   Pair cancels out on non-italic use so there is no visible layout impact. */
 .grad-accent {
   background: var(--grad-headline);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
+  padding-right: 0.12em;
+  margin-right: -0.12em;
 }
 
 /* Lime "chip" subtitle (from section-title.tsx — .MuiStack with bg rgba(202,253,92,.15)) */

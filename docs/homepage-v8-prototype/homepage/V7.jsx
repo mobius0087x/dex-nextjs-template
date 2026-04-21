@@ -164,7 +164,7 @@ function V7Hero() {
           </p>
           <div style={{display:'flex',gap:10,justifyContent:'flex-end',flexWrap:'wrap'}}>
             <Btn primary size="lg">Start Building Free</Btn>
-            <Btn ghost size="lg">Watch Demo</Btn>
+            <Btn ghost size="lg">Launch App</Btn>
           </div>
         </div>
       </div>
@@ -184,7 +184,7 @@ function V7Trisurface() {
         </div>
         <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:24}}>
           <TrisurfaceCard
-            num="01" tag="Web Studio"
+            num="01" tag="Storybook"
             title="No-code, browser-first."
             description="Pick a template. Set fees. Deploy to a subdomain."
             cta="Open the builder"
@@ -344,7 +344,7 @@ function V7Close() {
             <div style={{marginTop:28,display:'flex',gap:10,flexWrap:'wrap'}}>
               <Btn primary>Start Building Free</Btn>
               <Btn ghost>github/liberfi</Btn>
-              <Btn ghost>Watch Demo</Btn>
+              <Btn ghost>Launch App</Btn>
             </div>
           </div>
         </div>
