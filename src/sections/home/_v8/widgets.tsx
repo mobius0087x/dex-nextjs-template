@@ -429,6 +429,73 @@ export function TrisurfaceCard({ tag, tagColor, title, desc, cta, cmd, hedge, co
 }
 
 // ----------------------------------------------------------------------
+// FAQItem — minimal single-line accordion row. `+` → `×` (lime) on expand.
+// ----------------------------------------------------------------------
+
+export function FAQItem({ q, a }: { q: string; a: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={{ borderBottom: `1px solid ${V8.dividerSoft}` }}>
+      <button
+        type="button"
+        onClick={() => setOpen((x) => !x)}
+        aria-expanded={open}
+        style={{
+          width: '100%',
+          padding: '22px 0',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 16,
+          background: 'transparent',
+          border: 0,
+          cursor: 'pointer',
+          textAlign: 'left',
+          fontFamily: secondaryFont,
+          fontWeight: 700,
+          fontSize: 20,
+          color: '#fff',
+          letterSpacing: '-.01em',
+        }}
+      >
+        <span>{q}</span>
+        <span
+          style={{
+            fontFamily: monoFont,
+            fontSize: 20,
+            color: open ? V8.lime : V8.fgSecondary,
+            transform: open ? 'rotate(45deg)' : 'rotate(0)',
+            transition: `transform .2s ${V8.easeOut}, color .2s ${V8.easeOut}`,
+          }}
+        >
+          +
+        </span>
+      </button>
+      <div
+        style={{
+          overflow: 'hidden',
+          maxHeight: open ? 280 : 0,
+          transition: `max-height .28s ${V8.easeOut}`,
+        }}
+      >
+        <div
+          style={{
+            padding: '0 0 22px',
+            fontFamily: primaryFont,
+            fontSize: 15,
+            color: V8.fgSecondary,
+            lineHeight: 1.65,
+            maxWidth: 680,
+          }}
+        >
+          {a}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ----------------------------------------------------------------------
 // IntegrationStrip — chains + partners two-row logo strip with "soon" flag
 // ----------------------------------------------------------------------
 
