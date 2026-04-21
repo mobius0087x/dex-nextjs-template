@@ -9,8 +9,8 @@ import { HomeHero } from '../home-hero';
 import { HomeFAQs } from '../home-faqs';
 import { HomeAgent } from '../home-agent';
 import { HomeDeploy } from '../home-deploy';
-import { HomeGrowth } from '../home-growth';
 import { HomeMarkets } from '../home-markets';
+import { HomeTaskEngine } from '../home-task-engine';
 import { HomeTemplates as HomeTemplatesPlaceholder } from './home-templates-placeholder';
 import { HomeWhereWeWin } from '../home-where-we-win';
 import { HomeIntegrations } from '../home-integrations';
@@ -20,8 +20,8 @@ import { HomeThreeSurfaces } from '../home-three-surfaces';
 // ----------------------------------------------------------------------
 // V8 Homepage composition.
 // Order: Hero → Three Surfaces → Markets → Where We Win → Agent
-//        → Growth (legacy) → Deploy (legacy) → Integrations (legacy)
-//        → Templates (placeholder) → FAQs (legacy) → Advertisement (legacy).
+//        → Task Engine → Deploy (legacy) → Integrations (legacy)
+//        → Templates (placeholder) → FAQs (legacy) → Advertisement (V8 Close).
 // Legacy sections still render their old prod content until their V8 ports land.
 // ----------------------------------------------------------------------
 
@@ -49,7 +49,7 @@ export function HomeView() {
 
         <HomeAgent />
 
-        <HomeGrowth />
+        <HomeTaskEngine />
 
         <HomeDeploy />
 

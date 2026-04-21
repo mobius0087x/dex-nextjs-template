@@ -428,6 +428,129 @@ export function TrisurfaceCard({ tag, tagColor, title, desc, cta, cmd, hedge, co
   );
 }
 
-// avoid unused Fragment/CountUp import warnings if consumers don't use them yet
-void Fragment;
-void CountUp;
+// ----------------------------------------------------------------------
+// TaskPipelineViz — 3-station atom: Define -> Execute -> Verify
+// ----------------------------------------------------------------------
+
+export function TaskPipelineViz() {
+  const [ref, seen] = useInView<HTMLDivElement>(0.3);
+  const stations = [
+    { label: 'Define',  sub: 'on-chain condition' },
+    { label: 'Execute', sub: 'user or agent fills' },
+    { label: 'Verify',  sub: 'pay on confirmation' },
+  ];
+  return (
+    <div ref={ref} style={{ border: `1px solid ${V8.dividerSoft}`, borderRadius: 12, padding: '18px 20px', background: '#050505', marginBottom: 18 }}>
+      <div style={{ fontFamily: monoFont, fontSize: 10, letterSpacing: '.14em', color: V8.fgSecondary, textTransform: 'uppercase', marginBottom: 14 }}>
+        Task pipeline · per-task atom
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr auto 1fr', alignItems: 'center', gap: 12 }}>
+        {stations.map((s, i) => (
+          <Fragment key={s.label}>
+            <div
+              style={{
+                textAlign: 'center',
+                opacity: seen ? 1 : 0,
+                transform: seen ? 'translateY(0)' : 'translateY(8px)',
+                transition: `opacity .4s ${V8.easeOutQuint} ${i * 140}ms, transform .4s ${V8.easeOutQuint} ${i * 140}ms`,
+              }}
+            >
+              <div style={{ fontFamily: secondaryFont, fontWeight: 700, fontSize: 18, letterSpacing: '-.01em', color: '#fff' }}>{s.label}</div>
+              <div style={{ fontFamily: monoFont, fontSize: 10, color: V8.fgSecondary, marginTop: 4, letterSpacing: '.04em' }}>{s.sub}</div>
+            </div>
+            {i < stations.length - 1 && <div style={{ width: 32, height: 1, background: 'rgba(145,158,171,.28)' }} />}
+          </Fragment>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ----------------------------------------------------------------------
+// GrowCascadeViz — L1/L2/L3 referral cascade with CountUp + signal sweep
+// ----------------------------------------------------------------------
+
+export function GrowCascadeViz() {
+  const [ref, seen] = useInView<HTMLDivElement>(0.3);
+  const levels = [
+    { tag: 'L1', pct: 30, note: 'direct' },
+    { tag: 'L2', pct: 10, note: '1 hop' },
+    { tag: 'L3', pct: 5,  note: '2 hops' },
+  ];
+  return (
+    <div ref={ref} style={{ border: `1px solid ${V8.divider}`, borderRadius: 16, padding: 24, background: '#050505', overflow: 'hidden' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: monoFont, fontSize: 10, letterSpacing: '.14em', color: V8.fgSecondary, textTransform: 'uppercase', marginBottom: 20 }}>
+        <span>Referral payout · per trade</span>
+        <span>On-chain · instant</span>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'stretch' }}>
+        {levels.map((lvl, i) => (
+          <Fragment key={lvl.tag}>
+            <div
+              style={{
+                flex: 1,
+                padding: '20px 16px',
+                border: `1px solid ${V8.divider}`,
+                borderRadius: 12,
+                background: '#000',
+                transition: `opacity .5s ${V8.easeOutQuint}, transform .5s ${V8.easeOutQuint}`,
+                transitionDelay: seen ? `${i * 160}ms` : '0ms',
+                opacity: seen ? 1 : 0,
+                transform: seen ? 'translateY(0)' : 'translateY(12px)',
+              }}
+            >
+              <div style={{ fontFamily: monoFont, fontSize: 10, color: V8.fgSecondary, letterSpacing: '.14em', textTransform: 'uppercase' }}>{lvl.tag}</div>
+              <div style={{ fontFamily: secondaryFont, fontWeight: 800, fontSize: 36, marginTop: 6, letterSpacing: '-.02em', color: V8.lime, lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
+                <CountUp run={seen} to={lvl.pct} delay={i * 160 + 300} />
+                <span style={{ fontSize: 22 }}>%</span>
+              </div>
+              <div style={{ fontFamily: monoFont, fontSize: 10, color: V8.fgSecondary, marginTop: 6 }}>{lvl.note}</div>
+            </div>
+            {i < levels.length - 1 && (
+              <div style={{ width: 44, position: 'relative', display: 'flex', alignItems: 'center', flex: '0 0 44px' }}>
+                <div style={{ flex: 1, height: 1, background: 'rgba(145,158,171,.2)' }} />
+                <div
+                  className="v8-grow-pulse"
+                  style={{
+                    position: 'absolute',
+                    top: '50%',
+                    left: 0,
+                    width: 8,
+                    height: 8,
+                    borderRadius: 9999,
+                    background: V8.lime,
+                    boxShadow: `0 0 14px rgba(202,253,92,.8)`,
+                    transform: 'translateY(-50%)',
+                    animation: seen ? `v8-grow-sweep 560ms ${500 + i * 240}ms ${V8.easeOut} both` : 'none',
+                  }}
+                />
+              </div>
+            )}
+          </Fragment>
+        ))}
+      </div>
+      <div style={{ marginTop: 22, paddingTop: 16, borderTop: `1px dashed rgba(145,158,171,.14)`, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
+        {[
+          ['Red-packet',   'configurable'],
+          ['Mirror-trade', 'social signal'],
+          ['Analytics',    'real-time'],
+        ].map((it) => (
+          <div key={it[0]} style={{ fontFamily: monoFont, fontSize: 11, display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+            <span style={{ color: '#fff' }}>{it[0]}</span>
+            <span style={{ color: V8.fgSecondary, fontVariantNumeric: 'tabular-nums' }}>{it[1]}</span>
+          </div>
+        ))}
+      </div>
+      <style>{`
+        @keyframes v8-grow-sweep {
+          0%   { left: 0%;   opacity: 0; }
+          30%  { opacity: 1; }
+          100% { left: 100%; opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .v8-grow-pulse { animation: none !important; opacity: 0 !important; }
+        }
+      `}</style>
+    </div>
+  );
+}
