@@ -568,9 +568,15 @@ function IntegrationCell({ name, src, mono, soon }: IntegrationItem & { mono?: b
       <img
         src={fullSrc}
         alt=""
-        width={mono ? 22 : 24}
         height={mono ? 22 : 24}
-        style={{ display: 'block', flexShrink: 0, filter: soon ? 'grayscale(.4)' : 'none' }}
+        style={{
+          display: 'block',
+          flexShrink: 0,
+          height: mono ? 22 : 24,
+          width: 'auto', // let wordmarks (Kalshi) keep their aspect ratio alongside square logomarks
+          maxWidth: 120,
+          filter: soon ? 'grayscale(.4)' : 'none',
+        }}
       />
       <span>{name}</span>
       {soon && (
