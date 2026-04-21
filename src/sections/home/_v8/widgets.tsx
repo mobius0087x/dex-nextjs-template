@@ -33,8 +33,8 @@ type Surface = {
 export function SurfaceSwitcher() {
   const surfaces: Surface[] = [
     { key: 'web',   label: 'Storybook',     cmd: 'storybook.liberfi.io',        hedge: null,                 copyable: false, href: V8_URLS.storybook },
-    { key: 'sdk',   label: 'SDK · npm',     cmd: 'npm i @liberfi/sdk',          hedge: 'shipping Q2 · beta', copyable: true },
-    { key: 'skill', label: 'Skill · agent', cmd: 'liberfi-skill install dex',   hedge: 'shipping Q2 · beta', copyable: true },
+    { key: 'cli',   label: 'CLI · npm',     cmd: 'npm i @liberfi.io/cli',       hedge: null,                 copyable: true,  href: V8_URLS.cli },
+    { key: 'skill', label: 'Skill · agent', cmd: 'liberfi-skill install dex',   hedge: 'shipping Q2 · beta', copyable: true,  href: V8_URLS.skills },
   ];
   const [i, setI] = useState(0);
   const reduced = useReducedMotion();
@@ -73,7 +73,8 @@ export function SurfaceSwitcher() {
         ))}
       </div>
       <div style={{marginTop:16,display:'flex',alignItems:'center',gap:12,fontFamily:monoFont,fontSize:13,color:V8.fgSecondary,minHeight:32,flexWrap:'wrap'}}>
-        {current.href ? (
+        {current.href && !current.copyable ? (
+          // Pure link surface (Storybook)
           <a
             href={current.href}
             target="_blank"
@@ -87,8 +88,9 @@ export function SurfaceSwitcher() {
             <ExternalLinkIcon />
           </a>
         ) : (
+          // Copyable surface: $ prompt + cmd text (CopyButton + optional link rendered below)
           <span style={{color:'#fff',fontVariantNumeric:'tabular-nums'}}>
-            {current.copyable && <span style={{color:V8.lime,marginRight:6}}>$</span>}
+            <span style={{color:V8.lime,marginRight:6}}>$</span>
             {current.cmd}
           </span>
         )}
@@ -96,6 +98,39 @@ export function SurfaceSwitcher() {
           <span style={{fontSize:10,color:V8.amber,padding:'2px 6px',borderRadius:9999,border:`1px solid rgba(255,171,0,.4)`,letterSpacing:'.12em',textTransform:'uppercase',whiteSpace:'nowrap'}}>{current.hedge}</span>
         )}
         {current.copyable && <CopyButton text={current.cmd} title={`copy: ${current.cmd}`} />}
+        {current.href && current.copyable && (
+          <a
+            href={current.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`open ${current.href}`}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              color: V8.fgSecondary,
+              textDecoration: 'none',
+              padding: '6px 8px',
+              borderRadius: 8,
+              fontFamily: monoFont,
+              fontSize: 10,
+              letterSpacing: '.1em',
+              textTransform: 'uppercase',
+              transition: `color .16s ${V8.easeOutQuint}, background .16s ${V8.easeOutQuint}`,
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.color = V8.lime;
+              e.currentTarget.style.background = 'rgba(145,158,171,.08)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.color = V8.fgSecondary;
+              e.currentTarget.style.background = 'transparent';
+            }}
+          >
+            <ExternalLinkIcon />
+            <span>open</span>
+          </a>
+        )}
       </div>
     </div>
   );
@@ -389,7 +424,8 @@ export function TrisurfaceCard({ tag, tagColor, title, desc, cta, cmd, hedge, co
         </div>
         <h3 style={{ fontFamily: secondaryFont, fontWeight: 700, fontSize: 24, margin: 0, letterSpacing: '-.01em' }}>{title}</h3>
         <p style={{ fontFamily: primaryFont, fontSize: 14, color: V8.fgSecondary, lineHeight: 1.55, margin: 0, flex: 1 }}>{desc}</p>
-        {href ? (
+        {href && !copyable ? (
+          // Pure link cmd (Storybook pattern)
           <a
             href={href}
             target="_blank"
@@ -405,6 +441,7 @@ export function TrisurfaceCard({ tag, tagColor, title, desc, cta, cmd, hedge, co
             <span style={{ color: V8.fgSecondary, display: 'inline-flex' }}><ExternalLinkIcon /></span>
           </a>
         ) : (
+          // Copy-able cmd with optional beta hedge. Works with or without separate CTA href.
           <div style={{ padding: '10px 12px', background: '#000', border: `1px solid ${V8.dividerSoft}`, borderRadius: 8, fontFamily: monoFont, fontSize: 11, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1, fontVariantNumeric: 'tabular-nums' }}>
               {copyable && <span style={{ color: V8.lime, marginRight: 4 }}>$</span>}

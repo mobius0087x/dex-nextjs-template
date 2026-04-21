@@ -220,6 +220,8 @@ export const V8_URLS = {
   storybook: 'https://storybook.liberfi.io',
   app: 'https://app.liberfi.io',
   github: 'https://github.com/liberfi-io',
+  cli: 'https://www.npmjs.com/package/@liberfi.io/cli',
+  skills: 'https://github.com/liberfi-io/liberfi-skills',
 } as const;
 
 // ----------------------------------------------------------------------
