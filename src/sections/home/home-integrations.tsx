@@ -8,7 +8,7 @@ import { V8 } from './_v8/primitives';
 import { IntegrationStrip } from './_v8/widgets';
 
 // ----------------------------------------------------------------------
-// V8 Integrations — "Every chain. One SDK." chain + partner logo strip.
+// V8 Integrations — "Every chain. One stack." chain + partner logo strip.
 // Replaces legacy HomeIntegrations (which was actually a "Grow Faster with
 // Data-Driven Insights" dashboard panel — redundant with V8 TaskEngine).
 // ----------------------------------------------------------------------
@@ -37,7 +37,7 @@ export function HomeIntegrations() {
               color: '#fff',
             }}
           >
-            Every chain. <span className="grad-accent">One SDK.</span>
+            Every chain. <span className="grad-accent">One stack.</span>
           </h2>
           <p
             style={{
@@ -49,7 +49,7 @@ export function HomeIntegrations() {
               lineHeight: 1.6,
             }}
           >
-            Liberfi routes spot through aggregators, perps through Hyperliquid, and prediction markets through UMA oracles. Same skill, same SDK, every market.
+            Liberfi routes spot through aggregators, perps through Hyperliquid, and prediction markets through UMA oracles. Same contracts, same skill, every market.
           </p>
         </div>
         <IntegrationStrip />

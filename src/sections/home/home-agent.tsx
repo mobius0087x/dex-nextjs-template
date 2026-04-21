@@ -23,17 +23,19 @@ export function HomeAgent() {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 64, alignItems: 'start' }}>
           <div>
             <p style={{ fontFamily: primaryFont, fontSize: 16, color: V8.fgSecondary, lineHeight: 1.65, margin: 0, maxWidth: 460 }}>
-              Your DEX as a skill — not an afterthought. Npm-published, MCP-native, agent-readable. From day one.
+              Your DEX as a skill — not an afterthought. Git-hosted, MCP-compatible, agent-readable. From day one.
             </p>
             <div style={{ marginTop: 28 }}>
               <div style={{ fontFamily: monoFont, fontSize: 10, letterSpacing: '.14em', color: V8.fgSecondary, textTransform: 'uppercase', marginBottom: 10 }}>Commands</div>
               {[
-                { cmd: '$ npm i @liberfi/sdk',        hedge: 'shipping Q2 · beta' },
+                { cmd: '$ npm i @liberfi.io/cli',     hedge: null },
                 { cmd: '$ liberfi-skill install dex', hedge: 'shipping Q2 · beta' },
               ].map((it) => (
                 <div key={it.cmd} style={{ padding: '10px 14px', background: '#050505', border: `1px solid ${V8.dividerSoft}`, borderRadius: 8, fontFamily: monoFont, fontSize: 12.5, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 8 }}>
                   <span style={{ fontVariantNumeric: 'tabular-nums' }}>{it.cmd}</span>
-                  <span style={{ fontSize: 9, color: V8.amber, padding: '1px 6px', borderRadius: 9999, border: `1px solid rgba(255,171,0,.4)`, letterSpacing: '.12em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{it.hedge}</span>
+                  {it.hedge && (
+                    <span style={{ fontSize: 9, color: V8.amber, padding: '1px 6px', borderRadius: 9999, border: `1px solid rgba(255,171,0,.4)`, letterSpacing: '.12em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{it.hedge}</span>
+                  )}
                 </div>
               ))}
             </div>

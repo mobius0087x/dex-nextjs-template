@@ -55,7 +55,7 @@ export function HomeHero({ sx, ...other }: StackProps) {
               maxWidth: 560,
             }}
           >
-            Launch a DEX from the web, an SDK, or an agent.
+            Launch a DEX from the web, a CLI, or an agent.
           </p>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
             <HeroBtn primary href={V8_URLS.storybook}>Start Building Free</HeroBtn>

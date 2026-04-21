@@ -3,13 +3,13 @@ import { HomeView } from 'src/sections/home/view';
 // ----------------------------------------------------------------------
 
 export const metadata = {
-  title: 'Build Your Own DEX in 10 Mins | Zero-Code DeFi Platform | Liberfi',
+  title: 'Liberfi — Build DeFi. Any surface. | No-code DeFi site builder',
   description:
-    'Deploy your branded DEX with built-in aggregation, smart signals, and growth tools. No coding required. Launch in 10 mins with automatic token economics and multi-chain trading.',
+    'Liberfi is a no-code defi site builder — the web3 landing page builder that ships a full trading stack (spot, perps, prediction) in ten minutes. Launch from the web, a CLI, or an agent.',
   openGraph: {
-    title: 'Liberfi - Build Your Own DEX in 10Mins',
+    title: 'Liberfi — Build DeFi. Any surface.',
     description:
-      'Deploy your branded DEX with built-in aggregation, smart signals, and growth tools. No coding required. Launch in 10 mins with automatic token economics and multi-chain trading.',
+      'The no-code defi site builder. Launch a DEX with spot, perps, and prediction markets from the web, a CLI, or an agent — in ten minutes.',
     url: 'https://liberfi.io',
     siteName: 'Liberfi',
     images: [
@@ -24,9 +24,9 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Liberfi - Build Your Full-stack DEX in 10 Minutes',
+    title: 'Liberfi — Build DeFi. Any surface.',
     description:
-      'Deploy your branded DEX with built-in aggregation, smart signals, and growth tools. No coding required. Launch in 10 mins with automatic token economics and multi-chain trading.',
+      'The no-code defi site builder. Ship a full trading stack (spot, perps, prediction) in ten minutes. Agent-native from day one.',
     images: ['https://liberfi.io/twitter-image.jpg'],
     creator: '@liberfi',
     site: '@liberfi',
