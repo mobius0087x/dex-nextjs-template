@@ -11,7 +11,7 @@ import { monoFont } from 'src/theme/core/typography';
 export function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReduced(mq.matches);
     const handler = () => setReduced(mq.matches);
@@ -29,7 +29,7 @@ export function useInView<T extends Element = HTMLDivElement>(threshold = 0.15) 
   const ref = useRef<T>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
-    if (!ref.current || seen) return;
+    if (!ref.current || seen) return undefined;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
