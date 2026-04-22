@@ -39,7 +39,7 @@ export function HomeThreeSurfaces() {
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 32px', width: '100%', boxSizing: 'border-box' }}>
         <div style={{ textAlign: 'center', marginBottom: 56 }}>
           <h2 style={{ fontFamily: secondaryFont, fontWeight: 800, fontSize: 'clamp(32px, 4vw, 48px)', lineHeight: 1.08, letterSpacing: '-.02em', margin: 0, color: '#fff' }}>
-            One DEX. <span className="grad-accent">Three surfaces.</span>
+            One DEX. <span className="grad-accent">Three ways to build.</span>
           </h2>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>

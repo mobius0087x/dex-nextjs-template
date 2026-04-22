@@ -25,7 +25,7 @@ import { AuthProvider } from 'src/auth/context/privy';
 export const metadata: Metadata = {
   metadataBase: new URL('https://liberfi.io'),
   title: {
-    default: 'Liberfi — Build DeFi. Any surface. | No-code DeFi site builder',
+    default: 'Liberfi — Your DEX, Live in Minutes | No-code DeFi site builder',
     template: `%s - ${CONFIG.site.name}`,
   },
   description:
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: 'https://liberfi.io',
-    title: 'Liberfi — Build DeFi. Any surface.',
+    title: 'Liberfi — Your DEX, Live in Minutes',
     description:
       'The no-code defi site builder. Launch a DEX with spot, perps, and prediction markets from the web, a CLI, or an agent — in ten minutes.',
     siteName: 'Liberfi',
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
         url: 'https://liberfi.io/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Liberfi — Build DeFi. Any surface.',
+        alt: 'Liberfi — Your DEX, Live in Minutes',
       },
     ],
   },
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@liberfi',
     creator: '@liberfi',
-    title: 'Liberfi — Build DeFi. Any surface.',
+    title: 'Liberfi — Your DEX, Live in Minutes',
     description:
       'The no-code defi site builder. Ship a full trading stack (spot, perps, prediction) in ten minutes. Agent-native from day one.',
     images: ['https://liberfi.io/twitter-image.jpg'],

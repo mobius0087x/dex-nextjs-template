@@ -11,8 +11,9 @@ import { V8, V8_URLS } from './_v8/primitives';
 import { CloseVideoBackdrop } from './_v8/widgets';
 
 // ----------------------------------------------------------------------
-// V8 Close — "Start Building. Any surface." bookend + ready.mp4 backdrop
-// Replaces the legacy marketing HomeAdvertisement.
+// V8 Close — "Your DEX, Live in Minutes" bookend (matching new Hero H1
+// after the "Any surface" revert) + ready.mp4 backdrop. Replaces the
+// legacy marketing HomeAdvertisement.
 // ----------------------------------------------------------------------
 
 export function HomeAdvertisement({ sx, ...other }: StackProps) {
@@ -37,15 +38,15 @@ export function HomeAdvertisement({ sx, ...other }: StackProps) {
             fontFamily: secondaryFont,
             fontWeight: 800,
             fontSize: 'clamp(40px, 6vw, 72px)',
-            lineHeight: 1.02,
+            lineHeight: 1.04,
             letterSpacing: '-.03em',
             margin: 0,
             color: '#fff',
           }}
         >
-          Start Building.
+          <span className="grad-accent">Your DEX,</span>
           <br />
-          <span className="grad-accent" style={{ fontStyle: 'italic' }}>Any surface.</span>
+          Live in <span className="grad-accent">Minutes</span>
         </h2>
         <p
           style={{
@@ -70,7 +71,7 @@ export function HomeAdvertisement({ sx, ...other }: StackProps) {
             maxWidth: 520,
           }}
         >
-          Dry deploy on devnet first, verify hashes, then pick a surface and ship.
+          Dry deploy on devnet first. Verify hashes. Then ship.
         </p>
         <div style={{ marginTop: 36, display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
           <CloseBtn primary href={V8_URLS.dashboard}>Start Building Free</CloseBtn>

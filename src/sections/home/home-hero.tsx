@@ -11,7 +11,10 @@ import { V8, V8_URLS } from './_v8/primitives';
 import { SurfaceSwitcher, HeroVideoBackdrop } from './_v8/widgets';
 
 // ----------------------------------------------------------------------
-// V8 Hero — Build DeFi. Any surface. + top.mp4 backdrop + surface switcher
+// V8 Hero — "Your DEX, Live in Minutes" (reverted from the "Any surface"
+// positioning after internal review flagged semantic overlap with the
+// Microsoft Surface product line). Keeps V8's top.mp4 backdrop + surface
+// switcher below the H1/CTAs.
 // ----------------------------------------------------------------------
 
 export function HomeHero({ sx, ...other }: StackProps) {
@@ -35,15 +38,15 @@ export function HomeHero({ sx, ...other }: StackProps) {
             fontFamily: secondaryFont,
             fontWeight: 800,
             fontSize: 'clamp(56px, 10vw, 112px)',
-            lineHeight: 1,
+            lineHeight: 1.04,
             letterSpacing: '-.035em',
             margin: 0,
             color: '#fff',
           }}
         >
-          Build DeFi.
+          <span className="grad-accent">Your DEX,</span>
           <br />
-          <span className="grad-accent" style={{ fontStyle: 'italic' }}>Any surface.</span>
+          Live in <span className="grad-accent">Minutes</span>
         </h1>
         <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 64, marginTop: 56, alignItems: 'end' }}>
           <p
