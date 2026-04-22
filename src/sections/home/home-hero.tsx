@@ -48,11 +48,7 @@ export function HomeHero({ sx, ...other }: StackProps) {
           <br />
           Live in <span className="grad-accent">Minutes</span>
         </h1>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 64, marginTop: 56, alignItems: 'end' }}>
-          <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-start', flexWrap: 'wrap' }}>
-            <HeroBtn primary href={V8_URLS.dashboard}>Start Building Free</HeroBtn>
-            <HeroBtn href={V8_URLS.dex}>Launch App</HeroBtn>
-          </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 64, marginTop: 56, alignItems: 'end' }}>
           <p
             style={{
               fontFamily: primaryFont,
@@ -60,13 +56,15 @@ export function HomeHero({ sx, ...other }: StackProps) {
               color: V8.fgSecondary,
               lineHeight: 1.6,
               margin: 0,
-              marginLeft: 'auto',
               maxWidth: 560,
-              textAlign: 'right',
             }}
           >
             Launch a DEX from the web, a CLI, or an agent.
           </p>
+          <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+            <HeroBtn primary href={V8_URLS.dashboard}>Start Building Free</HeroBtn>
+            <HeroBtn href={V8_URLS.dex}>Launch App</HeroBtn>
+          </div>
         </div>
         <SurfaceSwitcher />
       </div>
