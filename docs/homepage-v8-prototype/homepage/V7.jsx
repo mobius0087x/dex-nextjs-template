@@ -156,11 +156,11 @@ function V7Hero() {
           <span style={{fontFamily:'var(--font-mono)',fontSize:10,color:'#22C55E',letterSpacing:'.12em',padding:'3px 8px',background:'rgba(34,197,94,.12)',borderRadius:9999,whiteSpace:'nowrap'}}>● REPRODUCIBLE BUILD</span>
         </div>
         <h1 style={{fontFamily:'var(--font-display)',fontWeight:800,fontSize:112,lineHeight:1,letterSpacing:'-.035em',margin:0}}>
-          Build DeFi.<br/><span className="grad-accent" style={{fontStyle:'italic'}}>Any surface.</span>
+          Your DEX,<br/><span className="grad-accent" style={{fontStyle:'italic'}}>Live in Minutes.</span>
         </h1>
         <div style={{display:'grid',gridTemplateColumns:'1.2fr 1fr',gap:64,marginTop:64,alignItems:'end'}}>
           <p style={{fontFamily:'var(--font-sans)',fontSize:18,color:'var(--fg-secondary)',lineHeight:1.6,margin:0,maxWidth:560}}>
-            Launch a DEX from the web, an SDK, or an agent.
+            Launch a DEX from the web, a CLI, or an agent.
           </p>
           <div style={{display:'flex',gap:10,justifyContent:'flex-end',flexWrap:'wrap'}}>
             <Btn primary size="lg">Start Building Free</Btn>

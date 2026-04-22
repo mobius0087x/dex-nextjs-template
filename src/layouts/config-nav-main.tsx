@@ -1,14 +1,8 @@
-import { paths } from 'src/routes/paths';
-
-import { Iconify } from 'src/components/iconify';
-
+// ----------------------------------------------------------------------
+// Marketing nav items (shared by desktop + mobile drawer).
+// V8 homepage is CTA-led — Platform/Dashboard links live in the header's
+// right-side CTA group ("Start Building Free" → /dashboard) instead of a
+// center nav, so this array is intentionally empty.
 // ----------------------------------------------------------------------
 
-export const navData = [
-  { title: 'Platform', path: '/', icon: <Iconify width={22} icon="solar:home-2-bold-duotone" /> },
-  {
-    title: 'Dashboard',
-    path: paths.dashboard.root,
-    icon: <Iconify width={22} icon="solar:widget-5-bold-duotone" />,
-  },
-];
+export const navData: Array<{ title: string; path: string; icon?: React.ReactNode }> = [];

@@ -65,7 +65,7 @@
 ### V7 · `relight` — V5/V6 content, V1/V4 restraint (2026-04-20)
 - **Arc:** Problem → Solution + Trisurface + DeFi execution surface
 - **Why added:** V5/V6 correctly introduced perps + prediction + discover + portfolio (the Gate 2 moat), but drifted heavy — sticky pillars with manifests (V5) and five functional UI mocks (V6, incl. live-ticker) broke the engineer tone.
-- **Hero:** Locked H1 `Build DeFi. Any surface.` (italic on "Any surface"). Subhead `Launch a DEX from the web, an SDK, or an agent.` `·` attribute strip. Two CTAs: `Start Building Free` + `Watch Demo`. **Deploy pipeline 4-station ribbon** below — ambient 24s, reduced-motion freezes at `Live`.
+- **Hero:** Locked to the selected A-v preview: H1 `Your DEX, Live in Minutes.` (italic on `Live in Minutes`). Subhead `Launch a DEX from the web, a CLI, or an agent.` `·` attribute strip. Two CTAs: `Start Building Free` + `Launch App`. **Deploy pipeline 4-station ribbon** below — ambient 24s, reduced-motion freezes at `Live`.
 - **Structure (7 sections):** Hero → Trisurface (Web / SDK / Skill) → Execution surface (Swap w/ `● REAL TXN` badge · Perps · Prediction — wireframe tiles, no charts) → Growth (Task engine · Discover · Portfolio — 3 flat blocks, no live table) → Proof + Live MAS counter → 10-minute deploy timeline + CLI → Close (`Start Building. Any surface.` + Template hover teaser).
 - **Lime usage:** target ≤ 5% / viewport (stricter than system default).
 - **Defense moments hit:** §2 Deploy pipeline · §3 Live MAS counter · §4 Task-engine REAL TXN · §1 Template hover — 4 of 5.
