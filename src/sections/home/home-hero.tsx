@@ -35,8 +35,24 @@ export function HomeHero({ sx, ...other }: StackProps) {
       <HeroVideoBackdrop src="/assets/video/top.mp4" />
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 32px', position: 'relative', zIndex: 1, width: '100%', boxSizing: 'border-box' }}>
         <HeroHeadline />
-        <HeroBody />
-        <SurfaceSwitcher />
+        <div
+          style={{
+            marginTop: 40,
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+            columnGap: 48,
+            rowGap: 32,
+          }}
+        >
+          <div style={{ flex: '1 1 520px', minWidth: 0 }}>
+            <HeroBody />
+          </div>
+          <div style={{ flex: '0 1 auto' }}>
+            <SurfaceSwitcher />
+          </div>
+        </div>
       </div>
     </Stack>
   );
@@ -76,13 +92,13 @@ function HeroBody() {
           fontSize: 19,
           color: V8.fgSecondary,
           lineHeight: 1.6,
-          margin: '40px 0 0',
+          margin: 0,
           maxWidth: 620,
         }}
       >
         Launch a DEX from the web, a CLI, or an agent.
       </p>
-      <div style={{ display: 'flex', gap: 10, marginTop: 32, marginBottom: 24, flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: 10, marginTop: 32, flexWrap: 'wrap' }}>
         <HeroBtn primary href={V8_URLS.dashboard}>Start Building Free</HeroBtn>
         <HeroBtn href={V8_URLS.dex}>Launch App</HeroBtn>
       </div>

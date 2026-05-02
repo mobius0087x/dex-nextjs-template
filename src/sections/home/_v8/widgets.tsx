@@ -45,34 +45,8 @@ export function SurfaceSwitcher() {
   }, [reduced, surfaces.length]);
   const current = surfaces[i];
   return (
-    <div style={{marginTop:48}}>
-      <div style={{display:'inline-flex',padding:3,background:'#0B0B0B',border:`1px solid ${V8.divider}`,borderRadius:9999,gap:2}}>
-        {surfaces.map((s, idx) => (
-          <button
-            key={s.key}
-            type="button"
-            onClick={() => setI(idx)}
-            style={{
-              border: 0,
-              cursor: 'pointer',
-              fontFamily: monoFont,
-              fontSize: 11,
-              fontWeight: 600,
-              letterSpacing: '.1em',
-              padding: '8px 14px',
-              borderRadius: 9999,
-              whiteSpace: 'nowrap',
-              background: idx === i ? V8.lime : 'transparent',
-              color: idx === i ? '#000' : V8.fgSecondary,
-              textTransform: 'uppercase',
-              transition: `background .24s ${V8.easeOutQuint}, color .24s ${V8.easeOutQuint}`,
-            }}
-          >
-            {s.label}
-          </button>
-        ))}
-      </div>
-      <div style={{marginTop:16,display:'flex',alignItems:'center',gap:12,fontFamily:monoFont,fontSize:13,color:V8.fgSecondary,minHeight:32,flexWrap:'wrap'}}>
+    <div style={{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:32}}>
+      <div style={{display:'flex',alignItems:'center',gap:14,fontFamily:monoFont,fontSize:19,fontWeight:500,color:V8.fgSecondary,minHeight:32,flexWrap:'wrap',justifyContent:'flex-end'}}>
         {current.href && !current.copyable ? (
           // Pure link surface (Storybook)
           <a
@@ -88,10 +62,11 @@ export function SurfaceSwitcher() {
             <ExternalLinkIcon />
           </a>
         ) : (
-          // Copyable surface: $ prompt + cmd text (CopyButton + optional link rendered below)
-          <span style={{color:'#fff',fontVariantNumeric:'tabular-nums'}}>
-            <span style={{color:V8.lime,marginRight:6}}>$</span>
-            {current.cmd}
+          // Copyable surface: $ prompt + cmd text + blinking cursor
+          <span style={{color:'#fff',fontVariantNumeric:'tabular-nums',display:'inline-flex',alignItems:'baseline'}}>
+            <span style={{color:V8.lime,marginRight:10,fontWeight:700}}>$</span>
+            <span>{current.cmd}</span>
+            <span className="v8-cursor" aria-hidden="true" />
           </span>
         )}
         {current.hedge && (
@@ -131,6 +106,33 @@ export function SurfaceSwitcher() {
             <span>open</span>
           </a>
         )}
+      </div>
+      <div style={{display:'inline-flex',padding:4,background:'#0B0B0B',border:`1px solid ${V8.divider}`,borderRadius:9999,gap:2}}>
+        {surfaces.map((s, idx) => (
+          <button
+            key={s.key}
+            type="button"
+            onClick={() => setI(idx)}
+            style={{
+              border: 0,
+              cursor: 'pointer',
+              fontFamily: monoFont,
+              fontSize: 13,
+              fontWeight: 600,
+              letterSpacing: '.12em',
+              padding: '14px 26px',
+              borderRadius: 9999,
+              whiteSpace: 'nowrap',
+              background: idx === i ? V8.lime : 'transparent',
+              color: idx === i ? '#000' : V8.fgSecondary,
+              textTransform: 'uppercase',
+              boxShadow: idx === i ? '0 0 24px rgba(202,253,92,.28)' : 'none',
+              transition: `background .24s ${V8.easeOutQuint}, color .24s ${V8.easeOutQuint}, box-shadow .24s ${V8.easeOutQuint}`,
+            }}
+          >
+            {s.label}
+          </button>
+        ))}
       </div>
     </div>
   );
