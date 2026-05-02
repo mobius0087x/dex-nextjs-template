@@ -127,12 +127,12 @@ export const _socials = [
   {
     value: 'twitter',
     name: 'Twitter',
-    path: 'https://www.twitter.com/caitlyn.kerluke',
+    path: 'https://x.com/liberfi_io',
   },
   {
     value: 'github',
     name: 'GitHub',
-    path: 'https://www.github.com/caitlyn.kerluke',
+    path: 'https://github.com/liberfi-io',
   },
   {
     value: 'telegram',

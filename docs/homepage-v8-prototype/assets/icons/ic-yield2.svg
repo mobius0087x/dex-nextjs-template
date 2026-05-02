@@ -1,0 +1,12 @@
+<svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="17.3577" y="17.3577" width="56.5714" height="56.5714" rx="12.3571" stroke="#CAFD5C" stroke-width="1.28571"></rect>
+<circle cx="45.642" cy="45.642" r="11.5714" stroke="#CAFD5C" stroke-width="1.28571"></circle>
+<circle cx="45.642" cy="17.3569" r="11.5714" stroke="#CAFD5C" stroke-width="1.28571"></circle>
+<circle cx="45.642" cy="73.9291" r="11.5714" stroke="#CAFD5C" stroke-width="1.28571"></circle>
+<circle cx="17.3569" cy="45.642" r="11.5714" stroke="#CAFD5C" stroke-width="1.28571"></circle>
+<circle cx="73.9291" cy="45.642" r="11.5714" stroke="#CAFD5C" stroke-width="1.28571"></circle>
+<line x1="29.5723" y1="45.6423" x2="33.4294" y2="45.6423" stroke="#CAFD5C" stroke-width="1.28571"></line>
+<line x1="57.8574" y1="45.6423" x2="61.7146" y2="45.6423" stroke="#CAFD5C" stroke-width="1.28571"></line>
+<line x1="45.6429" y1="57.8574" x2="45.6429" y2="61.7146" stroke="#CAFD5C" stroke-width="1.28571"></line>
+<line x1="45.6429" y1="29.5703" x2="45.6429" y2="33.4275" stroke="#CAFD5C" stroke-width="1.28571"></line>
+</svg>

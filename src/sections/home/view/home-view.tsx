@@ -7,15 +7,22 @@ import { ScrollProgress, useScrollProgress } from 'src/components/animate/scroll
 
 import { HomeHero } from '../home-hero';
 import { HomeFAQs } from '../home-faqs';
-import { HomeMinimal } from '../home-minimal';
+import { HomeAgent } from '../home-agent';
+import { HomeDeploy } from '../home-deploy';
+import { HomeMarkets } from '../home-markets';
+import { HomeTaskEngine } from '../home-task-engine';
+import { HomeTemplates as HomeTemplatesPlaceholder } from './home-templates-placeholder';
+import { HomeWhereWeWin } from '../home-where-we-win';
 import { HomeIntegrations } from '../home-integrations';
 import { HomeAdvertisement } from '../home-advertisement';
-import { HomeCases } from '../home-cases';
-import { HomeGrowth } from '../home-growth';
-import { HomeHighlightFeatures } from '../home-highlight-features';
-import { HomeLberfi } from '../home-lberfi';
-import { HomeDeploy } from '../home-deploy';
+import { HomeThreeSurfaces } from '../home-three-surfaces';
 
+// ----------------------------------------------------------------------
+// V8 Homepage composition.
+// Order: Hero → Three Surfaces → Markets → Where We Win → Agent
+//        → Task Engine → Deploy (legacy) → Integrations (legacy)
+//        → Templates (placeholder) → FAQs (legacy) → Advertisement (V8 Close).
+// Legacy sections still render their old prod content until their V8 ports land.
 // ----------------------------------------------------------------------
 
 export function HomeView() {
@@ -34,27 +41,23 @@ export function HomeView() {
       <HomeHero />
 
       <Stack sx={{ position: 'relative', bgcolor: 'background.default' }}>
-        <HomeMinimal />
+        <HomeThreeSurfaces />
 
-        <HomeHighlightFeatures />
+        <HomeMarkets />
 
-        <HomeGrowth />
+        <HomeWhereWeWin />
 
-        {/* <HomeForDesigner /> */}
+        <HomeAgent />
 
+        <HomeTaskEngine />
 
+        <HomeDeploy />
 
         <HomeIntegrations />
-        <HomeDeploy />
-        <HomeLberfi />
-        <HomeCases />
-        {/* <HomePricing /> */}
 
-        {/* <HomeTestimonials /> */}
+        <HomeTemplatesPlaceholder />
 
         <HomeFAQs />
-
-        {/* <HomeZoneUI /> */}
 
         <HomeAdvertisement />
       </Stack>

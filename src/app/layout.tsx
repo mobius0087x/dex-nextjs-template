@@ -25,12 +25,23 @@ import { AuthProvider } from 'src/auth/context/privy';
 export const metadata: Metadata = {
   metadataBase: new URL('https://liberfi.io'),
   title: {
-    default: 'Build Your Own DEX in 10 Mins | Zero-Code DeFi Platform | Liberfi',
+    default: 'Liberfi — Your DEX, Live in Minutes | No-code DeFi site builder',
     template: `%s - ${CONFIG.site.name}`,
   },
   description:
-    'Deploy your branded DEX with built-in aggregation, smart signals, and growth tools. No coding required. Launch in 10 mins with automatic token economics and multi-chain trading.',
-  keywords: ['DEX', 'DeFi', 'Decentralized Exchange', 'Zero-Code', 'Blockchain', 'Trading Platform'],
+    'Liberfi is a no-code defi site builder — the web3 landing page builder that ships a full trading stack (spot, perps, prediction) in ten minutes. Launch from the web, a CLI, or an agent.',
+  keywords: [
+    'no-code defi',
+    'defi site builder',
+    'web3 landing page builder',
+    'DEX builder',
+    'agent-native DeFi',
+    'perpetual DEX',
+    'prediction markets',
+    'Solana DEX',
+    'Hyperliquid perps',
+    'UMA oracle',
+  ],
   authors: [{ name: 'Liberfi' }],
   robots: {
     index: true,
@@ -39,9 +50,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: 'https://liberfi.io',
-    title: 'Liberfi - Build Your Own DEX in 10Mins',
+    title: 'Liberfi — Your DEX, Live in Minutes',
     description:
-      'Deploy your branded DEX with built-in aggregation, smart signals, and growth tools. No coding required. Launch in 10 mins with automatic token economics and multi-chain trading.',
+      'The no-code defi site builder. Launch a DEX with spot, perps, and prediction markets from the web, a CLI, or an agent — in ten minutes.',
     siteName: 'Liberfi',
     locale: 'en_US',
     images: [
@@ -49,7 +60,7 @@ export const metadata: Metadata = {
         url: 'https://liberfi.io/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Liberfi - Build Your Own DEX in 10Mins',
+        alt: 'Liberfi — Your DEX, Live in Minutes',
       },
     ],
   },
@@ -57,9 +68,9 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@liberfi',
     creator: '@liberfi',
-    title: 'Liberfi - Build Your Full-stack DEX in 10 Minutes',
+    title: 'Liberfi — Your DEX, Live in Minutes',
     description:
-      'Deploy your branded DEX with built-in aggregation, smart signals, and growth tools. No coding required. Launch in 10 mins with automatic token economics and multi-chain trading.',
+      'The no-code defi site builder. Ship a full trading stack (spot, perps, prediction) in ten minutes. Agent-native from day one.',
     images: ['https://liberfi.io/twitter-image.jpg'],
   },
 };

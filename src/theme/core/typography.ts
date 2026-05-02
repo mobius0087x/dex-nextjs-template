@@ -26,6 +26,9 @@ export const primaryFont = setFont(defaultFont);
 
 export const secondaryFont = setFont('Barlow');
 
+// Mono — numerals / labels / terminal / eyebrows. Required by V8 port.
+export const monoFont = setFont('JetBrains Mono');
+
 // ----------------------------------------------------------------------
 
 export const typography: TypographyOptions = {

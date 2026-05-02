@@ -1,144 +1,155 @@
+'use client';
+
 import type { StackProps } from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
 
-import { m } from 'framer-motion';
-
-import Box from '@mui/material/Box';
+import Link from 'next/link';
 import Stack from '@mui/material/Stack';
-import Button from '@mui/material/Button';
-import { useTheme } from '@mui/material/styles';
-import Container from '@mui/material/Container';
 
-import { CONFIG } from 'src/config-global';
+import { secondaryFont, primaryFont } from 'src/theme/core/typography';
 
-import { SvgColor } from 'src/components/svg-color';
-import { varFade, MotionViewport } from 'src/components/animate';
+import { V8, V8_URLS } from './_v8/primitives';
+import { CloseVideoBackdrop } from './_v8/widgets';
 
-import { FloatLine, FloatPlusIcon } from './components/svg-elements';
-import { SectionTitle } from './components/section-title';
-
+// ----------------------------------------------------------------------
+// V8 Close — "Your DEX, Live in Minutes" bookend (matching new Hero H1
+// after the "Any surface" revert) + ready.mp4 backdrop. Replaces the
+// legacy marketing HomeAdvertisement.
 // ----------------------------------------------------------------------
 
 export function HomeAdvertisement({ sx, ...other }: StackProps) {
-
-
-  const renderDescription = (
-    <Stack spacing={{ xs: 3, md: 5 }} sx={{ zIndex: 9, width: '100%', textAlign: { xs: 'center', md: 'center' } }}>
-      <SectionTitle
-        title=""
-        center
-        txtGradient="Ready to Build Your DEX ?"
-        description="Join hundreds of projects launching their own trading platforms. Zero upfront costs, full ownership, launch in 10 minutes."
-        sx={{ textAlign: 'center' }}
-      />
-      <Stack
-        spacing={2}
-        direction={{ xs: 'column', sm: 'row' }}
-        flexWrap="wrap"
-        justifyContent={{ xs: 'center', md: 'center' }}
-        sx={{ width: '100%' }}
-      >
-        <m.div variants={varFade({ distance: 24 }).inRight} style={{ width: '100%', maxWidth: '100%' }}>
-          <Button
-            color="primary"
-            size="large"
-            sx={{
-              borderRadius: '9999px',
-              width: { xs: '100%', sm: 220 },
-              fontSize: { xs: '0.875rem', md: '1rem' },
-              py: { xs: 1.25, md: 1.5 },
-            }}
-            variant="contained"
-          >
-            Start Building Free →
-          </Button>
-        </m.div>
-
-        <m.div variants={varFade({ distance: 24 }).inRight} style={{ width: '100%', maxWidth: '100%' }}>
-          <Button
-            color="primary"
-            size="large"
-            variant="outlined"
-            sx={{
-              borderRadius: '9999px',
-              width: { xs: '100%', sm: 220 },
-              fontSize: { xs: '0.875rem', md: '1rem' },
-              py: { xs: 1.25, md: 1.5 },
-            }}
-          >
-            Schedule Demo
-          </Button>
-        </m.div>
-      </Stack>
-      <Stack
-        direction={{ xs: 'column', sm: 'row' }}
-        spacing={{ xs: 2, sm: 3 }}
-        justifyContent="center"
-        alignItems="center"
-        flexWrap="wrap"
-      >
-        <Stack spacing={1.5} direction="row" alignItems="center">
-          <Box sx={{ width: { xs: 8, md: 10 }, height: { xs: 8, md: 10 }, backgroundColor: 'primary.main', borderRadius: '50%', flexShrink: 0 }} />
-          <Typography sx={{ fontSize: { xs: '0.875rem', md: '1rem' } }}>
-            No Code
-          </Typography>
-        </Stack>
-        <Stack spacing={1.5} direction="row" alignItems="center">
-          <Box sx={{ width: { xs: 8, md: 10 }, height: { xs: 8, md: 10 }, backgroundColor: 'primary.main', borderRadius: '50%', flexShrink: 0 }} />
-          <Typography sx={{ fontSize: { xs: '0.875rem', md: '1rem' } }}>
-            10 Minutes
-          </Typography>
-        </Stack>
-        <Stack spacing={1.5} direction="row" alignItems="center">
-          <Box sx={{ width: { xs: 8, md: 10 }, height: { xs: 8, md: 10 }, backgroundColor: 'primary.main', borderRadius: '50%', flexShrink: 0 }} />
-          <Typography sx={{ fontSize: { xs: '0.875rem', md: '1rem' } }}>
-            Full Support
-          </Typography>
-        </Stack>
-      </Stack>
+  return (
+    <Stack
+      component="section"
+      sx={{
+        position: 'relative',
+        overflow: 'hidden',
+        bgcolor: 'background.default',
+        borderTop: `1px solid ${V8.dividerSoft}`,
+        pt: { xs: 14, md: '160px' },
+        pb: { xs: 12, md: '120px' },
+        ...sx,
+      }}
+      {...other}
+    >
+      <CloseVideoBackdrop src="/assets/video/ready.mp4" />
+      <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 32px', position: 'relative', zIndex: 1, textAlign: 'center', width: '100%', boxSizing: 'border-box' }}>
+        <h2
+          style={{
+            fontFamily: secondaryFont,
+            fontWeight: 800,
+            fontSize: 'clamp(40px, 6vw, 72px)',
+            lineHeight: 1.04,
+            letterSpacing: '-.03em',
+            margin: 0,
+            color: '#fff',
+          }}
+        >
+          <span className="grad-accent">Your DEX,</span>
+          <br />
+          Live in <span className="grad-accent">Minutes</span>
+        </h2>
+        <p
+          style={{
+            fontFamily: primaryFont,
+            fontSize: 18,
+            color: '#fff',
+            lineHeight: 1.55,
+            margin: '36px auto 0',
+            maxWidth: 560,
+            fontWeight: 600,
+          }}
+        >
+          Free tier. No credit card. Live in 10 minutes.
+        </p>
+        <p
+          style={{
+            fontFamily: primaryFont,
+            fontSize: 14,
+            color: V8.fgSecondary,
+            lineHeight: 1.65,
+            margin: '12px auto 0',
+            maxWidth: 520,
+          }}
+        >
+          Dry deploy on devnet first. Verify hashes. Then ship.
+        </p>
+        <div style={{ marginTop: 36, display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
+          <CloseBtn primary href={V8_URLS.dashboard}>Start Building Free</CloseBtn>
+          <CloseBtn href={V8_URLS.dex}>Launch App</CloseBtn>
+        </div>
+        <div
+          style={{
+            marginTop: 96,
+            fontFamily: 'var(--font-mono-stack, ui-monospace, Menlo, Consolas, monospace)',
+            fontSize: 11,
+            color: V8.fgSecondary,
+            letterSpacing: '.08em',
+          }}
+        >
+          · Powered by Liberfi ·
+        </div>
+      </div>
     </Stack>
   );
+}
 
-
+function CloseBtn({
+  children,
+  primary,
+  href,
+}: {
+  children: React.ReactNode;
+  primary?: boolean;
+  href: string;
+}) {
+  const isExternal = /^https?:\/\//.test(href);
+  const style: React.CSSProperties = {
+    height: 52,
+    padding: '0 32px',
+    borderRadius: 9999,
+    fontFamily: primaryFont,
+    fontWeight: 700,
+    fontSize: 15,
+    cursor: 'pointer',
+    background: primary ? V8.lime : 'transparent',
+    color: primary ? '#000' : '#fff',
+    boxShadow: primary ? `0 0 32px rgba(202,253,92,.22)` : 'none',
+    whiteSpace: 'nowrap',
+    borderWidth: primary ? 0 : 1,
+    borderStyle: primary ? 'none' : 'solid',
+    borderColor: primary ? 'transparent' : 'rgba(145,158,171,.28)',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    textDecoration: 'none',
+    transition: `background .16s ${V8.easeOutQuint}, color .16s ${V8.easeOutQuint}, border-color .16s ${V8.easeOutQuint}, box-shadow .16s ${V8.easeOutQuint}`,
+  };
+  const onMouseEnter = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!primary) {
+      e.currentTarget.style.borderColor = 'rgba(202,253,92,.5)';
+      e.currentTarget.style.color = V8.lime;
+    } else {
+      e.currentTarget.style.boxShadow = `0 0 40px rgba(202,253,92,.4)`;
+    }
+  };
+  const onMouseLeave = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!primary) {
+      e.currentTarget.style.borderColor = 'rgba(145,158,171,.28)';
+      e.currentTarget.style.color = '#fff';
+    } else {
+      e.currentTarget.style.boxShadow = `0 0 32px rgba(202,253,92,.22)`;
+    }
+  };
+  if (isExternal) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" style={style} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
+        {children}
+      </a>
+    );
+  }
   return (
-    <Stack component="section" sx={{ position: 'relative', ...sx }} {...other}>
-      <Box
-        component="video"
-        autoPlay
-        loop
-        muted
-        playsInline
-        sx={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: { xs: '100%', md: 'auto' },
-          objectFit: 'cover',
-        }}
-      >
-        <source src={`${CONFIG.site.basePath}/assets/video/ready.mp4`} type="video/mp4" />
-      </Box>
-      <MotionViewport>
-        <Container sx={{ position: 'relative', zIndex: 9 }}>
-          <Stack
-            spacing={{ xs: 3, md: 5 }}
-            alignItems="center"
-            direction={{ xs: 'column', md: 'row' }}
-            sx={{
-              py: { xs: 6, md: 10 },
-              px: { xs: 2, md: 5 },
-              borderRadius: 3,
-              overflow: 'hidden',
-              position: 'relative',
-              textAlign: { xs: 'center', md: 'center' },
-            }}
-          >
-
-            {renderDescription}
-          </Stack>
-        </Container>
-      </MotionViewport>
-    </Stack>
+    <Link href={href} style={style} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
+      {children}
+    </Link>
   );
 }

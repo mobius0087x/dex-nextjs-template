@@ -1,0 +1,281 @@
+/* ============================================================
+   Liberfi Design System — Colors & Type
+   Black canvas · fluorescent lime signal · terminal-grade UI
+   ============================================================ */
+
+/* ---------- Webfonts (from codebase: Public Sans + Barlow) ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Public+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ---------- Signal (brand) ---------- */
+  /* Fluorescent lime = Liberfi's signal color. Used for CTA, live, hover,
+     state-change flashes. Max 8% of any single viewport. */
+  --signal-primary:        #CAFD5C;   /* hero lime — brand main */
+  --signal-primary-light:  #E0FF8F;
+  --signal-primary-lighter: #F0FFC7;
+  --signal-primary-dark:   #A5D04A;
+  --signal-primary-darker: #7FA338;
+  --signal-primary-contrast: #000000;
+
+  /* Secondary (cryptographic / special state only — not decorative) */
+  --signal-secondary:      #8E33FF;   /* violet — rare, specialized */
+  --signal-secondary-light: #C684FF;
+
+  /* ---------- Neutrals (canvas → type scale) ---------- */
+  --neutral-0:   #000000;   /* page canvas */
+  --neutral-1:   #0B0B0B;   /* card low */
+  --neutral-2:   #131411;   /* card high (from home-lberfi gradient) */
+  --neutral-3:   #1C252E;   /* grey 800 — elevated surface */
+  --neutral-4:   #141A21;   /* grey 900 */
+  --neutral-5:   #454F5B;   /* grey 700 — borders */
+  --neutral-6:   #637381;   /* grey 600 — muted text */
+  --neutral-7:   #919EAB;   /* grey 500 — secondary text */
+  --neutral-8:   #C4CDD5;   /* grey 400 */
+  --neutral-9:   #DFE3E8;   /* grey 300 */
+  --neutral-10:  #FFFFFF;   /* primary text on dark */
+
+  /* Divider derived from grey-500 @ 20% */
+  --divider:           rgba(145,158,171,0.20);
+  --divider-dashed:    rgba(145,158,171,0.24);
+  --border-lime-faint: rgba(119,145,65,0.5);  /* lime-tinted border from hero stat card */
+  --border-lime:       rgba(202,253,92,0.24);
+
+  /* ---------- Foreground semantics ---------- */
+  --fg-primary:    #FFFFFF;
+  --fg-secondary:  #919EAB;
+  --fg-disabled:   #637381;
+  --fg-on-signal:  #000000;   /* text on lime */
+
+  /* ---------- Background semantics ---------- */
+  --bg-canvas:    #000000;
+  --bg-paper:     #1C252E;    /* MUI "paper" for dark */
+  --bg-neutral:   #28323D;
+  --bg-card-grad: linear-gradient(180deg, #131411 0%, #0B0B0B 100%);
+  --bg-lime-tint: linear-gradient(180deg, rgba(202,253,92,0.10) 0%, rgba(87,110,37,0.10) 100%);
+  --bg-lime-chip: rgba(202,253,92,0.15);
+
+  /* ---------- Semantic verdicts (trading-critical — NEVER reconfigure) ---------- */
+  --verdict-success:     #22C55E;   /* executed / confirmed / price up */
+  --verdict-success-bg:  rgba(34,197,94,0.12);
+  --verdict-pending:     #FFAB00;   /* pending / warning / tx in-flight */
+  --verdict-pending-bg:  rgba(255,171,0,0.12);
+  --verdict-error:       #FF5630;   /* failed / reverted / price down */
+  --verdict-error-bg:    rgba(255,86,48,0.12);
+  --verdict-info:        #00B8D9;   /* info / neutral status */
+  --verdict-info-bg:     rgba(0,184,217,0.12);
+
+  /* ---------- Gradients (USE SPARINGLY — type gradient only for H1/H2 accent) ---------- */
+  --grad-headline: linear-gradient(to right, #FFFFFF 0%, #CAFC60 100%);
+  --grad-lime-violet: linear-gradient(135deg, #CAFD5C 0%, #8E33FF 100%);
+  --grad-card-dark: linear-gradient(180deg, #131411 0%, #0B0B0B 100%);
+
+  /* ---------- Type scale ---------- */
+  /* Primary sans — body/UI. Source: @fontsource/public-sans */
+  --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Display sans — h1/h2/h3 (display geometric feel). Source: @fontsource/barlow */
+  --font-display: 'Barlow', 'Public Sans', sans-serif;
+  /* Mono — numerals, labels, terminal, code. Used everywhere numbers appear. */
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 800;
+
+  /* Modular 16px × 1.25 scale (8pt grid) */
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 16px;
+  --text-md:   18px;
+  --text-lg:   20px;
+  --text-xl:   24px;
+  --text-2xl:  32px;
+  --text-3xl:  40px;
+  --text-4xl:  48px;
+  --text-5xl:  64px;
+  --text-6xl:  72px;    /* hero headline @ lg */
+
+  /* ---------- Spacing (8pt grid) ---------- */
+  --s-0: 0;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 40px;
+  --s-8: 48px;
+  --s-9: 64px;
+  --s-10: 80px;
+  --s-11: 112px;       /* py-28 — section padding canonical */
+  --s-12: 160px;
+
+  /* ---------- Radius ---------- */
+  --r-xs:  4px;
+  --r-sm:  8px;
+  --r-md:  12px;   /* card inner */
+  --r-lg:  16px;   /* card canonical */
+  --r-xl:  24px;
+  --r-pill: 9999px;
+
+  /* ---------- Elevation (dark-first) ---------- */
+  --shadow-card:  0 4px 16px rgba(0,0,0,0.35);
+  --shadow-float: 0 12px 40px rgba(0,0,0,0.55);
+  --shadow-glow:  0 0 24px rgba(202,253,92,0.25);   /* signal glow on hover */
+  --shadow-glow-strong: 0 0 40px rgba(202,253,92,0.45);
+  --shadow-inset-hairline: inset 0 0 0 1px rgba(145,158,171,0.12);
+
+  /* ---------- Motion (terminal-grade — short & hard) ---------- */
+  --dur-instant: 80ms;
+  --dur-fast:    120ms;
+  --dur-base:    160ms;
+  --dur-slow:    200ms;
+  --dur-ambient: 24s;       /* ambient loops */
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out:       cubic-bezier(0, 0, 0.2, 1);
+  --ease-linear:    linear;
+}
+
+/* ============================================================
+   Semantic type classes — use these, not raw sizes
+   ============================================================ */
+
+html { color-scheme: dark; }
+
+body {
+  background: var(--bg-canvas);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Tabular numerals — REQUIRED anywhere numbers appear */
+.tabular,
+.mono,
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.mono { font-family: var(--font-mono); white-space: nowrap; }
+
+/* Every mono-family, tabular, pill, chip, or eyebrow element should stay on one line
+   unless the author explicitly opts out. Prevents "SOL-\nUSD", wrapped labels etc. */
+.tabular, .num, .eyebrow, .overline, .chip-lime { white-space: nowrap; }
+[style*="var(--font-mono)"] { white-space: nowrap; }
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-black);
+  font-size: var(--text-5xl);
+  line-height: 1.125;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+h2, .h2 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-black);
+  font-size: var(--text-4xl);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+h3, .h3 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--text-2xl);
+  line-height: 1.25;
+  margin: 0;
+}
+
+h4, .h4 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-bold);
+  font-size: var(--text-lg);
+  line-height: 1.4;
+  margin: 0;
+}
+
+h5, .h5 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-bold);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  margin: 0;
+}
+
+h6, .h6 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  margin: 0;
+}
+
+p, .body { font-size: var(--text-base); line-height: 1.6; color: var(--fg-primary); }
+.body-sm { font-size: var(--text-sm); line-height: 1.55; color: var(--fg-secondary); }
+.caption { font-size: var(--text-xs); line-height: 1.5; color: var(--fg-secondary); }
+
+/* Overline / eyebrow — mono, uppercase, tracked, used for section numbering like "02 / LIVE" */
+.overline, .eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--fg-secondary);
+}
+
+/* Gradient accent — allowed ONLY once per section, on the h1/h2 one-word accent.
+   padding-right + negative margin-right extend the background-clip box so italic
+   glyphs' right-side overhang renders (without the pair the slanted edge is clipped).
+   Pair cancels out on non-italic use so there is no visible layout impact. */
+.grad-accent {
+  background: var(--grad-headline);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding-right: 0.12em;
+  margin-right: -0.12em;
+}
+
+/* Lime "chip" subtitle (from section-title.tsx — .MuiStack with bg rgba(202,253,92,.15)) */
+.chip-lime {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--r-lg);
+  background: var(--bg-lime-chip);
+  color: var(--signal-primary);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+
+code, .code {
+  font-family: var(--font-mono);
+  font-size: 0.925em;
+  background: rgba(145,158,171,0.10);
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

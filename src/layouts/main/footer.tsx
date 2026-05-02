@@ -110,7 +110,14 @@ export function Footer({ layoutQuery, sx }: FooterProps) {
               }}
             >
               {_socials.map((social) => (
-                <IconButton key={social.name}>
+                <IconButton
+                  key={social.name}
+                  component="a"
+                  href={social.path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.name}
+                >
                   <SocialIcon icon={social.name} />
                 </IconButton>
               ))}
@@ -180,7 +187,7 @@ export function Footer({ layoutQuery, sx }: FooterProps) {
             fontSize: { xs: '0.875rem', md: '0.875rem' },
           }}
         >
-          © All rights reserved.
+          © 2026 Liberfi. All rights reserved.
         </Typography>
       </Container>
     </Box>
@@ -208,7 +215,7 @@ export function HomeFooter({ sx }: HomeFooterProps) {
       <Container>
         <Logo />
         <Box sx={{ mt: 1, typography: 'caption' }}>
-          © All rights reserved.
+          © 2026 Liberfi. All rights reserved.
         </Box>
       </Container>
     </Box>

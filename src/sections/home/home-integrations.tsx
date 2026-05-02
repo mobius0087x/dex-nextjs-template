@@ -1,83 +1,59 @@
-import type { StackProps } from '@mui/material/Stack';
+'use client';
 
-import { m } from 'framer-motion';
-
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import Container from '@mui/material/Container';
-import Grid from '@mui/material/Unstable_Grid2';
 
-import { CONFIG } from 'src/config-global';
+import { secondaryFont, primaryFont } from 'src/theme/core/typography';
 
-import { varScale, MotionViewport } from 'src/components/animate';
-
-import { SectionTitle } from './components/section-title';
-import { FloatLine, FloatDotIcon } from './components/svg-elements';
+import { V8 } from './_v8/primitives';
+import { IntegrationStrip } from './_v8/widgets';
 
 // ----------------------------------------------------------------------
+// V8 Integrations — "Every chain. One stack." chain + partner logo strip.
+// Replaces legacy HomeIntegrations (which was actually a "Grow Faster with
+// Data-Driven Insights" dashboard panel — redundant with V8 TaskEngine).
+// ----------------------------------------------------------------------
 
-export function HomeIntegrations({ sx, ...other }: StackProps) {
-
-
-  const renderDescription = (
-    <SectionTitle
-      title="Grow Faster with"
-      txtGradient="Data-Driven Insights"
-      description={
-        <>
-          <Box component="span" sx={{ mb: 1, display: 'block' }}>
-            Advanced dashboard for DEX metrics, referral performance, and platform insights.
-          </Box>
-          {/* <Box
-            component="span"
-            sx={{ fontStyle: 'italic', color: 'text.disabled', typography: 'caption' }}
-          >
-            * Only includes authentication methods.
-            <br />* Database not included.
-          </Box> */}
-        </>
-      }
-      sx={{ textAlign: { xs: 'center', md: 'left' } }}
-    />
-  );
-
-  const renderImg = (
-    <Box
-      component={m.img}
-      variants={{ ...varScale().in, initial: { scale: 0.8, opacity: 0 } }}
-      alt="Integration"
-      src={`${CONFIG.site.basePath}/assets/illustrations/illustration-integration.png`}
-      sx={{ maxWidth: '100%', objectFit: 'cover', aspectRatio: '1/1' }}
-    />
-  );
-
+export function HomeIntegrations() {
   return (
-    <Stack component="section" sx={{ pt: 10, ...sx }} {...other}>
-      <MotionViewport>
-        <Container>
-          <Grid disableEqualOverflow container spacing={{ xs: 5, md: 8 }}>
-            <Grid xs={12} md={6} lg={6} sx={{ position: 'relative' }}>
-              {renderDescription}
-              <Box sx={{ 
-                background: 'url(/assets/illustrations/grow-bg.png) no-repeat center center', 
-                backgroundSize: 'cover', 
-                backgroundPosition: 'center', 
-                backgroundRepeat: 'no-repeat', 
-                width: { xs: '280px', md: '650px' }, 
-                height: { xs: '160px', md: '375px' }, 
-                position: 'absolute', 
-                top: { xs: 120, md: 200 }, 
-                right: 0,
-                display: { xs: 'block', md: 'block' }
-              }} />
-            </Grid>
-
-            <Grid xs={12} md={6} lg={6} sx={{ textAlign: { xs: 'center', md: 'right' } }}>
-              {renderImg}
-            </Grid>
-          </Grid>
-        </Container>
-      </MotionViewport>
+    <Stack
+      component="section"
+      sx={{
+        py: 14,
+        borderTop: `1px solid ${V8.dividerSoft}`,
+        bgcolor: 'background.default',
+      }}
+    >
+      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 32px', width: '100%', boxSizing: 'border-box' }}>
+        <div style={{ textAlign: 'center', marginBottom: 48 }}>
+          <h2
+            style={{
+              fontFamily: secondaryFont,
+              fontWeight: 800,
+              fontSize: 'clamp(32px, 4vw, 48px)',
+              lineHeight: 1.08,
+              letterSpacing: '-.02em',
+              margin: '0 auto',
+              maxWidth: 800,
+              color: '#fff',
+            }}
+          >
+            Every chain. <span className="grad-accent">One stack.</span>
+          </h2>
+          <p
+            style={{
+              fontFamily: primaryFont,
+              fontSize: 15,
+              color: V8.fgSecondary,
+              margin: '16px auto 0',
+              maxWidth: 560,
+              lineHeight: 1.6,
+            }}
+          >
+            Liberfi routes spot through aggregators, perps through Hyperliquid, and prediction markets through UMA oracles. Same contracts, same skill, every market.
+          </p>
+        </div>
+        <IntegrationStrip />
+      </div>
     </Stack>
   );
 }
